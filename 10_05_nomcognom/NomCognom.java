@@ -10,12 +10,10 @@ public class NomCognom {
         // obté el nom
         System.out.println("Nom?");
         String nom = "Renat";
-        System.out.println(nom);
 
         // obté el cognom
-        System.out.println("cognom?");
+        System.out.println("Primer cognom?");
         String cognom = "Taner";
-        System.out.println(cognom);
 
         // Mostra resultat
         System.out.println("Ei " + nom + ", tinc una amiga que també és " +  cognom);
