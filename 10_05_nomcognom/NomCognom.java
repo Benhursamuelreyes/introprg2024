@@ -9,11 +9,11 @@ public class NomCognom {
 
         // obté el nom
         System.out.println("Nom?");
-        String nom = "Renat";
+        String nom = Entrada.readLine();
 
         // obté el cognom
         System.out.println("Primer cognom?");
-        String cognom = "Taner";
+        String cognom = Entrada.readLine();
 
         // Mostra resultat
         System.out.println("Ei " + nom + ", tinc una amiga que també és " +  cognom + ".");
