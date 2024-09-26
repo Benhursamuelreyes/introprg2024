@@ -1,0 +1,44 @@
+// la teva edat és superior als 18 anys
+int edat = 20;
+boolean esMajor = edat > 18;
+
+// tens menys de 5 germans
+int germans = 3;
+boolean menysDeCincGermans = germans < 5;
+
+// la suma de 2 més 5 és igual a 7
+boolean sumaIgualSet = (2 + 5) == 7;
+
+// la suma de 2 més 5 és diferent de 7
+boolean sumaDiferentSet = (2 + 5) != 7;
+
+// l'any que ve seràs major d'edat
+int anyActual = 2024;
+int anyNaixement = 2006;
+boolean seraMajor = (anyActual - anyNaixement + 1) >= 18;
+
+// l'any passat encara no eres major d'edat
+boolean noEraMajor = (anyActual - anyNaixement - 1) < 18;
+
+// tens com a molt 35 companys a classe
+int companysClasse = 30;
+boolean comAMolt35Companys = companysClasse <= 35;
+
+// tens tants companys a classe com anys
+boolean tantsCompanysComAnys = companysClasse == edat;
+
+// el Renat té quatre potes
+int potesRenat = 4;
+boolean renatTeQuatrePotes = potesRenat == 4;
+
+// estem a més de 28 graus
+double temperatura = 30.5;
+boolean mesDe28Graus = temperatura > 28;
+
+// tens més de 10 llibres a casa
+int llibresCasa = 15;
+boolean mesDe10Llibres = llibresCasa > 10;
+
+// el teu cotxe pot anar a més de 120 km/h
+int velocitatMaximaCotxe = 150;
+boolean cotxeMesDe120 = velocitatMaximaCotxe > 120;
