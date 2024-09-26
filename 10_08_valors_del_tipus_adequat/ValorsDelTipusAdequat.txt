@@ -1,0 +1,20 @@
+// Talla de sabates (enter)
+int tallaSabates = 40;
+
+// Data del teu aniversari (String)
+String dataAniversari = "06/03/2003";
+
+// El teu nom (String)
+String nom = "Ben-hur";
+
+// Color de fons del teu escriptori (String)
+String colorFonsEscriptori = "blau";
+
+// Si t'agrada o no el gust de la llimona (booleà)
+boolean agradaLlimona = False;
+
+// Lletra de la teva cançó preferida (String)
+String lletraCancoPreferida = "You made me a, you made me a believer, believer";
+
+// Llista de pel·lícules i llibres que més t'han marcat (String)
+String pelisLlibresPreferits = "Star wars, Dune, Dragons i masmors";
