@@ -1,0 +1,34 @@
+La Clara és més jove que tu:
+Clara < Tu
+
+La Clara i el Marc són més joves que tu:
+Clara < Tu && Marc < Tu
+
+La Clara és més jove que tu i tu ets més jove que el Marc:
+Clara < Tu && Tu < Marc
+
+La Clara no és més jove que el Marc:
+!(Clara < Marc)
+// o
+Clara >= Marc
+
+No és cert que el Marc sigui més jove que la Clara:
+!(Marc < Clara)
+// o
+Marc >= Clara
+
+Ni el Marc és més jove que la Clara ni tu ets més jove que el Marc:
+!(Marc < Clara) && !(Tu < Marc)
+// o
+Marc >= Clara && Tu >= Marc
+
+Tu ets més gran que la Clara i el Marc junts o bé la Clara i el Marc tenen la mateixa edat:
+Tu > Clara + Marc || Clara == Marc
+
+Ara, afegeixo dues afirmacions noves:
+
+La temperatura a Barcelona és més alta que a Madrid:
+TempBarcelona > TempMadrid
+
+El pes de l’Anna és igual al pes del Joan o el pes del Joan és més gran que el de l’Anna:
+PesAnna == PesJoan || PesJoan > PesAnnass
