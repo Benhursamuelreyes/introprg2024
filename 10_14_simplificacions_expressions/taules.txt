@@ -1,0 +1,13 @@
+boolean A;
+boolean B;
+!(A || !B)
+!(A || !B);
+(!A && B);
+!(A || !B) == (!A && B);
+B= true
+!(A || !B) == (!A && B);
+B= false
+A = true
+!(A || !B) == (!A && B);
+B= true
+!(A || !B) == (!A && B);
