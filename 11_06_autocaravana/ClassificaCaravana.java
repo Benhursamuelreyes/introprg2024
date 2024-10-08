@@ -3,11 +3,11 @@ public class ClassificaCaravana {
         int numero = Integer.parseInt(args[0]);
 
         if (numero < 50000) {
-            System.out.println("econòmica");
+            System.out.println("Econòmica");
         } else if ((numero > 50000) && (numero < 175000)) {
-            System.out.println("general");
+            System.out.println("General");
         }  else {
-            System.out.println("de luxe");
+            System.out.println("Luxe");
         }
     }
 }
