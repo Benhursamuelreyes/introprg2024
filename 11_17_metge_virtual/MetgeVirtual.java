@@ -6,20 +6,24 @@ public class MetgeVirtual {
         if (esternuts.equals("sí")) {
             System.out.println("mal de cap? (sí o no)");
             String malCap = Entrada.readLine();
+
             if (malCap.equals("sí")) {
                 System.out.println("problemes d'estómac? (sí o no)");
                 String problemesEstómac = Entrada.readLine();
+
                 if (problemesEstómac.equals("sí")) {
-                    System.out.println("Pren paracetamol");
+                    System.out.println("pren paracetamol");
                 } else {
-                    System.out.println("Pren una aspirina");
+                    System.out.println("pren una aspirina");
                 }
             } else {
                 System.out.println("tos? (sí o no)");
                 String tos = Entrada.readLine();
+
                 if (tos.equals("sí")) {
                     System.out.println("edat?");
                     int edat = Integer.parseInt(Entrada.readLine());
+
                     if (edat < 12) {
                         System.out.println("Pren un caramel de mel.");
                     } else {
@@ -31,10 +35,12 @@ public class MetgeVirtual {
             }
         } else {
             System.out.println("tos? (sí o no)");
-                String tos = Entrada.readLine();
+            String tos = Entrada.readLine();
+
             if (tos.equals("sí")) {
                 System.out.println("edat?");
                 int edat = Integer.parseInt(Entrada.readLine());
+
                 if (edat < 12) {
                     System.out.println("Pren un caramel de mel.");
                 } else {
