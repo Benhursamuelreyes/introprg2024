@@ -25,12 +25,12 @@ public class MetgeVirtual {
                     int edat = Integer.parseInt(Entrada.readLine());
 
                     if (edat < 12) {
-                        System.out.println("pren un caramel de mel.");
+                        System.out.println("pren un caramel de mel");
                     } else {
-                        System.out.println("pren un caramel d'eucaliptus.");
+                        System.out.println("pren un caramel d'eucaliptus");
                     }
                 } else {
-                    System.out.println("vine a la consulta.");
+                    System.out.println("vine a la consulta");
                 }
             }
         } else {
@@ -42,12 +42,12 @@ public class MetgeVirtual {
                 int edat = Integer.parseInt(Entrada.readLine());
 
                 if (edat < 12) {
-                    System.out.println("pren un caramel de mel.");
+                    System.out.println("pren un caramel de mel");
                 } else {
-                    System.out.println("pren un caramel d'eucaliptus.");
+                    System.out.println("pren un caramel d'eucaliptus");
                 }
             } else {
-                System.out.println("vine a la consulta.");
+                System.out.println("vine a la consulta");
             }
         }
     }
