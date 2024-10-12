@@ -14,7 +14,7 @@ public class MetgeVirtual {
                 if (problemesEstómac.equals("sí")) {
                     System.out.println("pren paracetamol");
                 } else {
-                    System.out.println("pren una aspirina");
+                    System.out.println("pren aspirina");
                 }
             } else {
                 System.out.println("tos? (sí o no)");
