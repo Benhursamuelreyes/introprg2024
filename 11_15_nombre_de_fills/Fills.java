@@ -11,7 +11,7 @@ public class Fills {
             System.out.println("Compte de no mimar-lo massa!");
         } else if (fills > 1 && fills < 5) {
             System.out.println("No t'avorreixes a casa, eh?");
-        } else if (fills >= 6) {
+        } else if (fills >= 5) {
             System.out.println("Tu sí fas país!");
         }
     }
