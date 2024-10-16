@@ -1,3 +1,7 @@
+/*
+ * programa que me dice el dia de la semana con if-else.
+ */
+
 public class DiaSetmana {
     public static void main(String[] args) {
         int numero = Integer.parseInt(args[0]);
