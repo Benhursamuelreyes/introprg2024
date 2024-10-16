@@ -1,3 +1,7 @@
+/*
+ * programa que me dice el dia de la semana con switch.
+ */
+
 public class DiaSetmanaSwitch {
     public static void main(String[] args) {
         int numero = Integer.parseInt(args[0]);
