@@ -1,3 +1,7 @@
+/*
+ * programa que me dice el mes y año
+ */
+
 public class MesosAnys {
     public static void main(String args[]) {
 
