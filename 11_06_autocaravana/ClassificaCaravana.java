@@ -1,3 +1,7 @@
+/*
+ * programa para el precio classificar caravanas.
+ */
+
 public class ClassificaCaravana {
     public static void main(String[] args) {
         int numero = Integer.parseInt(args[0]);
