@@ -1,3 +1,9 @@
+/* 
+ * en este programa nos preguntará nuestro nombre y edad.
+ * si la edad es mayor o igual a 18, nos dirá que ya podemos ir a prición.
+ * sino nos dirá que no.
+ */
+
 public class Preso {
     public static void main(String[] args) {
         System.out.println("Com us dieu?");
