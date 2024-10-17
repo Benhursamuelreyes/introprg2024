@@ -1,3 +1,7 @@
+/*
+ * * programa que simula hacer las cosa de un ascensor. 
+ */
+
 public class Ascensor {
     public static void main(String[] args) {
         System.out.println("pis?");
