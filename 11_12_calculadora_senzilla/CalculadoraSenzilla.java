@@ -1,3 +1,7 @@
+/*
+ *  programa que hace de una calculadora senzilla.
+ */
+
 public class CalculadoraSenzilla {
     public static void main(String[] args) {
         double operand1;
