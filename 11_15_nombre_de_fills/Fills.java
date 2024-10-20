@@ -1,3 +1,7 @@
+/*
+ * programa que te pregunta ¿cuantos hijos/as tienes?
+ */
+
 public class Fills {
     public static void main(String[] args) {
         System.out.println("Quants fills tens?");
