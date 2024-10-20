@@ -1,3 +1,8 @@
+/*
+ * programa que simula hacer las cosa de una caja 
+ * registradora. 
+ */
+
 public class Pagament {
     public static void main(String[] args) {
         int preu;
