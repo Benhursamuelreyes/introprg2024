@@ -1,3 +1,7 @@
+/*
+ *  programa que ordena de menor a mayor tres numeros.
+ */
+
 public class TresEnOrdre {
     public static void main(String[] args) {
         System.out.println("Primer?");
