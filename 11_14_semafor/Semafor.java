@@ -1,3 +1,7 @@
+/*
+ * programa que simula ser un semaforo.
+ */
+
 public class Semafor {
     public static void main(String[] args) {
         System.out.println("Color?");
