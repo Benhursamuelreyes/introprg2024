@@ -1,3 +1,7 @@
+/*
+ *  programa que simula hacer las cosa de un medico. 
+ */
+
 public class MetgeVirtual {
     public static void main(String[] args) {
         System.out.println("esternuts? (sí o no)");
