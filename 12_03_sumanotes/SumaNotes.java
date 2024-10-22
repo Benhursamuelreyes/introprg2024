@@ -10,12 +10,14 @@ public class SumaNotes {
 
         while (nota >= 0 && nota <= 100) {
             int suma = 0;
+            if (nota >= 0) {
+                System.out.println("Introdueix una nota");
+                nota = Integer.parseInt(Entrada.readLine());
 
-            System.out.println("Introdueix una nota");
-            nota = Integer.parseInt(Entrada.readLine());
-
-            nota = nota + suma;
+                nota = nota + suma;
+            }
         }
+        
         System.out.println("La suma de les notes vàlides és " + nota);
     }
 }
