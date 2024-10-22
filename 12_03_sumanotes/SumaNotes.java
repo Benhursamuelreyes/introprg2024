@@ -21,7 +21,10 @@ public class SumaNotes {
                 suma = suma + nota;
             }
         }
-        
-        System.out.println("La suma de les notes vàlides és " + nota);
+        if (nota >= 0) {
+            System.out.println("La suma de les notes vàlides és " + nota);
+        } else {
+            System.out.println("La suma de les notes vàlides és 0");
+        }
     }
 }
