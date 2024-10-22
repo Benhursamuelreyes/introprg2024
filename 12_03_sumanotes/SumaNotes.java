@@ -8,12 +8,16 @@ public class SumaNotes {
     public static void main(String[] args) {
         int nota = 0;
 
+        System.out.println("Introdueix una nota");
+            nota = Integer.parseInt(Entrada.readLine());
+
         while (nota >= 0 && nota <= 100) {
             int suma = 0;
-            if (nota >= 0) {
-                System.out.println("Introdueix una nota");
-                nota = Integer.parseInt(Entrada.readLine());
+            
+            System.out.println("Introdueix una nota");
+            nota = Integer.parseInt(Entrada.readLine());
 
+            if (nota >= 0) {        
                 nota = nota + suma;
             }
         }
