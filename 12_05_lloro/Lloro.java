@@ -7,7 +7,7 @@
 
 public class Lloro {
    public static void main(String[] args) {
-        String palabra ="";
+        String palabra = "";
 
         System.out.println("El lloro espera paraula:");
         palabra = Entrada.readLine();
