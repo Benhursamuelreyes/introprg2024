@@ -7,22 +7,20 @@
 
 public class TrobaMaxim {
     public static void main(String[] args) {
-        int valorActual = 0;
-        int valorNou = 0;
+        int valor = 0;
+        int maxim = 0;
 
         System.out.println("Introdueix un valor");
-        valorActual = Integer.parseInt(Entrada.readLine());
+        valor = Integer.parseInt(Entrada.readLine());
 
-        while (valorActual >= 0) {
-            if (valorActual > valorNou) {
-                valorNou = valorActual;
-            } else if (valorActual < valorNou) {
-                valorNou = valorActual;
-            }
+        while (valor >= 0) {
+            if (valor > maxim) {
+                maxim = valor;
+            } 
 
             System.out.println("Introdueix un valor");
-            valorActual = Integer.parseInt(Entrada.readLine());
+            valor = Integer.parseInt(Entrada.readLine());
         }
-        System.out.println("El màxim és " + valorNou);
+        System.out.println("El màxim és " + maxim);
     }
 }
