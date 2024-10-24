@@ -12,7 +12,7 @@ public class Lloro {
         System.out.println("El lloro espera paraula:");
         palabra = Entrada.readLine();
 
-        while (!palabra.isEmpty()) {
+        while (!palabra.isBlank()) {
             System.out.println("El lloro repeteix: " + palabra);
 
             System.out.println("El lloro espera paraula:");
