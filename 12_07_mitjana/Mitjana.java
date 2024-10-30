@@ -26,7 +26,7 @@ public class Mitjana {
 
         if (nota >= 0 && nota <= 100) {
             double mitjana = sumaNotes / nNotes;
-            System.out.println("La mitjana de les notes vàlides és " + sumaNotes);
+            System.out.println("La mitjana de les notes vàlides és " + mitjana);
         } else {
             System.out.println("Cap nota vàlida introduïda");
         }
