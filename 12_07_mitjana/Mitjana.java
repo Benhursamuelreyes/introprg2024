@@ -17,12 +17,12 @@ public class Mitjana {
             if (nota <= 100) {
                 nNotes++;
             }
-            sumaNotes = (nota + nota) / nNotes;
+            sumaNotes = (sumaNotes + nota) / nNotes;
 
             System.out.println("Introdueix un valor");
             nota = Integer.parseInt(Entrada.readLine());
         }
-        if (nota >= 0 && nota <= 100) {
+        if (nNotes >= 0 && nNotes <= 100) {
             System.out.println("La mitjana de les notes vàlides és " + sumaNotes);
         } else {
             System.out.println("Cap nota vàlida introduïda");
