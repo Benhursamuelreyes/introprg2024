@@ -14,7 +14,7 @@ public class Mitjana {
         nota = Integer.parseInt(Entrada.readLine());
 
         while (nota >= 0 && nota <= 100) {
-            if (nota <= 100) {
+            if (nota >= 0 && nota <= 100) {
                 nNotes++;
             }
             sumaNotes = (sumaNotes + nota) / nNotes;
