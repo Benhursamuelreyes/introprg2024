@@ -13,16 +13,14 @@ public class SequenciaCreixent {
         int numAnterior = 0;
         int numActual = 0;
 
-        numAnterior = numActual;
+        
 
         do {
             System.out.println("Introdueix un valor:");
             numActual = Integer.parseInt(Entrada.readLine());
-
-            if (numActual > numAnterior) {
-                numCreixent++;
-                numAnterior = numActual;
-            }
+            
+            numCreixent++;
+            numAnterior = numActual;
         } while (numActual > numAnterior);
 
         System.out.println("Longitud de la següència creixent: " + numCreixent);
