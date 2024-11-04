@@ -10,12 +10,13 @@ public class Estadistiques {
     public static void main(String[] args) {
         int valor = 0;
         int valorMax = 0;
-        int valorMin = 0;
+        int valorMin;
         int suma = 0;
         int nValor = 0;
 
         System.out.println("Introdueix un valor");
         valor = Integer.parseInt(Entrada.readLine());
+        valorMin = valor;
 
         while (valor >= 0) {
             suma = valor + valor;
