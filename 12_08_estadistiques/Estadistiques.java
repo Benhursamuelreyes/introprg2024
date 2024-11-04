@@ -18,7 +18,7 @@ public class Estadistiques {
         valor = Integer.parseInt(Entrada.readLine());
 
         while (valor >= 0) {
-            suma += valor;
+            suma = valor + valor;
             nValor++;
 
             if (valor > valorMax) {
