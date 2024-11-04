@@ -13,7 +13,7 @@ public class SequenciaCreixent {
         int numAnterior = 0;
         int numActual = 0;
 
-        System.out.println("Introdueix un valor:"); numActual = Integer.parseInt(Entrada.readLine()); numAnterior = numActual;
+        numAnterior = numActual;
 
         do {
             System.out.println("Introdueix un valor:");
