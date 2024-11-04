@@ -33,7 +33,7 @@ public class Estadistiques {
             valor = Integer.parseInt(Entrada.readLine());
         }
         if (nValor > 0) {
-            double mitjana = suma / nValor;
+            double mitjana = (double) suma / nValor;
             System.out.println("El mínim és: " + valorMin);
             System.out.println("La mitjana és: " + mitjana);
             System.out.println("El màxim és: " + valorMax);
