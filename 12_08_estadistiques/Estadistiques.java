@@ -19,7 +19,7 @@ public class Estadistiques {
         valorMin = valor;
 
         while (valor >= 0) {
-            suma = valor + valor;
+            suma += valor;
             nValor++;
 
             if (valor > valorMax) {
