@@ -3,7 +3,7 @@ public class EndevinaNombre {
         int nombrePensat = Integer.parseInt(args[0]);
         int valor = 0;
         String entrada;
-
+        System.out.println("");
         System.out.println("Introdueix un valor");
         entrada = Entrada.readLine();
 
