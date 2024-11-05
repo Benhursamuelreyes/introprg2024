@@ -15,11 +15,12 @@ public class EndevinaNombre {
         int nombrePensat = Integer.parseInt(args[0]);
         int valor = 0;
         String entrada;
+
         System.out.println("Ves introduint enters entre 1 i 100 fins que encertis el que jo he pensat");
+
         System.out.println("Introdueix un valor");
         entrada = Entrada.readLine();
 
-        // Bucle mentre el valor introduït no sigui igual a nombrePensat i l'entrada no sigui buida
         while (!entrada.isEmpty() && (valor = Integer.parseInt(entrada)) != nombrePensat) {
             if (valor < 1) {
                 System.out.println("Com a mínim 1");
@@ -35,9 +36,8 @@ public class EndevinaNombre {
             entrada = Entrada.readLine();
         }
 
-        // Comprovem si s'ha sortit del bucle perquè l'entrada era buida
         if (entrada.isEmpty()) {
-            System.out.println("Cancel·lat");
+            System.out.println("Cancel·lat!");
         } else {
             System.out.println("Has encertat!");
         }
