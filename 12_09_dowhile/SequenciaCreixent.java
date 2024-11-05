@@ -10,17 +10,18 @@
 public class SequenciaCreixent {
     public static void main(String[] args) {
         int numCreixent = 0;
-        int numAnterior = 0;
+        int numAnterior;
         int numActual = 0;
 
+        System.out.println("Introdueix un valor:");
+        numActual = Integer.parseInt(Entrada.readLine());
         
-
         do {
+            numAnterior = numActual;
+            numCreixent++;
+
             System.out.println("Introdueix un valor:");
             numActual = Integer.parseInt(Entrada.readLine());
-            
-            numCreixent++;
-            numAnterior = numActual;
         } while (numActual > numAnterior);
 
         System.out.println("Longitud de la següència creixent: " + numCreixent);
