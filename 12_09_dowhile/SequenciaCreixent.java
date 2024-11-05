@@ -15,7 +15,7 @@ public class SequenciaCreixent {
 
         System.out.println("Introdueix un valor:");
         numActual = Integer.parseInt(Entrada.readLine());
-        
+
         do {
             numAnterior = numActual;
             numCreixent++;
@@ -24,6 +24,6 @@ public class SequenciaCreixent {
             numActual = Integer.parseInt(Entrada.readLine());
         } while (numActual > numAnterior);
 
-        System.out.println("Longitud de la següència creixent: " + numCreixent);
+        System.out.println("Longitud de la seqüència creixent: " + numCreixent);
     }
 }
