@@ -13,29 +13,31 @@
 public class EndevinaNombre {
     public static void main(String[] args) {
         int nombrePensat = Integer.parseInt(args[0]);
-        int valor = 0;
-        String entrada;
+        String entrada = "";
+        int num = 0;
 
         System.out.println("Ves introduint enters entre 1 i 100 fins que encertis el que jo he pensat");
-
         System.out.println("Introdueix un valor");
         entrada = Entrada.readLine();
-
-        while (!entrada.isEmpty() && (valor = Integer.parseInt(entrada)) != nombrePensat) {
-            if (valor < 1) {
+        if (!entrada.isEmpty()) {
+            num = Integer.parseInt(entrada);
+        }
+        while (!entrada.isEmpty() && num != nombrePensat) {
+            if (num < 1) {
                 System.out.println("Com a mínim 1");
-            } else if (valor > 100) {
+            } else if (num >100) {
                 System.out.println("Com a màxim 100");
-            } else if (valor > nombrePensat) {
-                System.out.println("És més petit que " + valor);
+            } else if (num > nombrePensat) {
+                System.out.println("És més petit que " + num);
             } else {
-                System.out.println("És més gran que " + valor);
+                System.out.println("És més gran que " + num);
             }
-            
             System.out.println("Introdueix un valor");
             entrada = Entrada.readLine();
+            if (!entrada.isEmpty()) {
+                num = Integer.parseInt(entrada);
+            }
         }
-
         if (entrada.isEmpty()) {
             System.out.println("Cancel·lat!");
         } else {
