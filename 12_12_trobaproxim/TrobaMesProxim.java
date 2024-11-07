@@ -36,7 +36,7 @@ public class TrobaMesProxim {
                 }
             }
         }    
-        if (mesProxim == -1) {
+        if (mesProxim < 0) {
             System.out.println("No s'ha introduït cap valor positiu");
         } else {
             System.out.println("El valor introduït més pròxim a " + ancora + " és " + mesProxim);
