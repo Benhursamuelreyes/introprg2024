@@ -6,43 +6,40 @@
  */
 
 public class TrobaMesProxim {
-    public static void main(String[] args) {
-        //variables 
-        int ancora = 0;
-        int valor = 0;
-        int mesProxim;
-        int distancia;
-        int minimaDistancia = 0;
-        // llegir ancora
-        System.out.println("Introdueix l'àncora");
-        ancora = Integer.parseInt(Entrada.readLine());
+    public static void main(String[] args) {        
+        System.out.println("Introdueix l'àncora:");
+        int ancora = Integer.parseInt(Entrada.readLine());
+        
         if (ancora <= 0) {
             System.out.println("Àncora no vàlida");
-            return;
+            return; 
         }
-        //llegir valor
-        System.out.println("Introdueix un valor");
-        valor = Integer.parseInt(Entrada.readLine()); 
-        //iniciar tractament
-        mesProxim = valor;
 
-        while (valor >= 0) {
-            //tracta element
+        int valor;
+        int mesProxim = -1;
+        int minimaDistancia = Integer.MAX_VALUE;
+
+        while (true) {
+            System.out.println("Introdueix un valor:");
+            valor = Integer.parseInt(Entrada.readLine());
+            
+            if (valor < 0) {
+                break;
+            }
+
             if (valor > 0) {
-                distancia = Math.abs(valor - ancora); 
+                int distancia = Math.abs(valor - ancora);
+                
                 if (distancia < minimaDistancia || (distancia == minimaDistancia && valor < mesProxim)) {
-                    minimaDistancia = distancia; mesProxim = valor; 
+                    minimaDistancia = distancia;
+                    mesProxim = valor;
                 }
             }
-            //avançar
-            System.out.println("Introdueix un valor");
-            valor = Integer.parseInt(Entrada.readLine());
-            mesProxim = valor;
-        }
+        }    
         if (mesProxim == -1) {
-         System.out.println("No s'ha introduït cap valor positiu");
+            System.out.println("No s'ha introduït cap valor positiu");
         } else {
-            System.out.println("El valor introduït més pròxim a " + ancora + " és " + mesProxim); 
+            System.out.println("El valor introduït més pròxim a " + ancora + " és " + mesProxim);
         }
     }
 }
