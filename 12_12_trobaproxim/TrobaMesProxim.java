@@ -18,6 +18,7 @@ public class TrobaMesProxim {
         ancora = Integer.parseInt(Entrada.readLine());
         if (ancora <= 0) {
             System.out.println("Àncora no vàlida");
+            return;
         }
         //llegir valor
         System.out.println("Introdueix un valor");
