@@ -8,7 +8,7 @@ public class Naturals {
     public static void main(String[] args) {
         int valor = Integer.parseInt(args[0]);
         int numero = 1;
-        if (valor <= 1) {
+        if (valor <= 0) {
             System.out.println("Cap valor creixent entre 1 i " + valor);
         }
         while (numero <= valor) {
