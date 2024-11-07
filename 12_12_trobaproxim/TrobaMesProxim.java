@@ -7,7 +7,7 @@
 
 public class TrobaMesProxim {
     public static void main(String[] args) {        
-        System.out.println("Introdueix l'àncora:");
+        System.out.println("Introdueix l'àncora");
         int ancora = Integer.parseInt(Entrada.readLine());
         
         if (ancora <= 0) {
