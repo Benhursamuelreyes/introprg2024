@@ -20,7 +20,7 @@ public class TrobaMesProxim {
         int minimaDistancia = Integer.MAX_VALUE;
 
         while (true) {
-            System.out.println("Introdueix un valor:");
+            System.out.println("Introdueix un valor");
             valor = Integer.parseInt(Entrada.readLine());
             
             if (valor < 0) {
