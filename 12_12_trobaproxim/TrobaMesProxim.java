@@ -6,7 +6,12 @@
  */
 
 public class TrobaMesProxim {
-    public static void main(String[] args) {        
+    public static void main(String[] args) {
+        int valor;
+        int mesProxim = -1;
+        int minimaDistancia = Integer.MAX_VALUE;
+        int distancia;
+
         System.out.println("Introdueix l'àncora");
         int ancora = Integer.parseInt(Entrada.readLine());
         
@@ -14,31 +19,32 @@ public class TrobaMesProxim {
             System.out.println("Àncora no vàlida");
             return; 
         }
+        System.out.println("Introdueix un valor");
+        valor = Integer.parseInt(Entrada.readLine());
 
-        int valor;
-        int mesProxim = -1;
-        int minimaDistancia = Integer.MAX_VALUE;
+        if (valor < ancora) {
+            distancia = ancora - valor;
+        } else {
+            distancia = valor - ancora;
+        }
 
-        while (true) {
+        while (valor >= 0) {
+            if (distancia < minimaDistancia || (distancia == minimaDistancia && valor < mesProxim)) {
+                minimaDistancia = distancia;
+                mesProxim = valor;
+            }
             System.out.println("Introdueix un valor");
             valor = Integer.parseInt(Entrada.readLine());
-            
-            if (valor < 0) {
-                break;
+            if (valor < ancora) {
+                distancia = ancora - valor;
+            } else {
+                distancia = valor - ancora;
             }
-
-            if (valor > 0) {
-                int distancia = Math.abs(valor - ancora);
-                
-                if (distancia < minimaDistancia || (distancia == minimaDistancia && valor < mesProxim)) {
-                    minimaDistancia = distancia;
-                    mesProxim = valor;
-                }
-            }
-        }    
+        }
         if (mesProxim < 0) {
             System.out.println("No s'ha introduït cap valor positiu");
-        } else {
+        }
+        if (mesProxim >= 0) {
             System.out.println("El valor introduït més pròxim a " + ancora + " és " + mesProxim);
         }
     }
