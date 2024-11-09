@@ -10,7 +10,7 @@ public class NaturalsParells {
         int valor = Integer.parseInt(args[0]);
         int numero = 2;
         if (valor <= 0) {
-            System.out.println("Cap valor creixent entre 1 i " + valor);
+            System.out.println("Cap valor parell creixent entre 1 i " + valor);
         }
         while (numero <= valor) {
             System.out.println(numero);
