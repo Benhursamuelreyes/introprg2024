@@ -9,7 +9,7 @@ public class NaturalsDecreixents {
     public static void main(String[] args) {
         int valor = Integer.parseInt(args[0]);
         if (valor <= 0) {
-            System.out.println("Cap valor decreixent entre -1 i " + valor);
+            System.out.println("Cap valor decreixent entre -1 i -1");
         }
         int numero = valor;
         while (numero > 0) {
