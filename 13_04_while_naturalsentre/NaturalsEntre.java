@@ -11,7 +11,7 @@ public class NaturalsEntre {
         System.out.println("Valor inicial?");
         numeroAlfa = Integer.parseInt(Entrada.readLine());
         if (numeroAlfa < 0) {
-            System.out.println("Valor no válid");
+            System.out.println("Valor no vàlid");
             return;
         }
 
@@ -19,7 +19,7 @@ public class NaturalsEntre {
         numeroOmaga = Integer.parseInt(Entrada.readLine());
         
         if (numeroOmaga < 0 || numeroAlfa > numeroOmaga) {
-            System.out.println("Valor no válid");
+            System.out.println("Valor no vàlid");
             return;
         }
         System.out.println("Salt?"); 
