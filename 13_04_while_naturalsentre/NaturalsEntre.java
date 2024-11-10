@@ -1,5 +1,8 @@
 /*
- * 
+ * Desenvolupa el programa NaturalsEntre que demani tres 
+ * nombres enters no negatius, i escrigui els valors entre 
+ * el primer i el segon saltant d'un al següent amb el 
+ * tercer.
  */
 
 public class NaturalsEntre {
