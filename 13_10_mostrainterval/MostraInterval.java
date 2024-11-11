@@ -16,7 +16,7 @@ public class MostraInterval {
                 System.out.println(i);
             }
         } else {
-            for (int i = inici; i <= fin; i--) {
+            for (int i = inici; i >= fin; i--) {
                 System.out.println(i);
             }
         }
