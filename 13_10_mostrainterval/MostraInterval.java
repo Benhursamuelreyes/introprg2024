@@ -11,8 +11,12 @@ public class MostraInterval {
         int inici = Integer.parseInt(Entrada.readLine());
         System.out.println("final?");
         int fin = Integer.parseInt(Entrada.readLine());
-        if (inici >= 0) {
+        if (inici >= fin) {
             for (int i = inici; i <= fin; i++) {
+                System.out.println(i);
+            }
+        } else {
+            for (int i = inici; i <= fin; i--) {
                 System.out.println(i);
             }
         }
