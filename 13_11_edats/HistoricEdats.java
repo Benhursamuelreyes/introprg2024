@@ -18,6 +18,8 @@ public class HistoricEdats {
         any = Integer.parseInt(Entrada.readLine());
         if (nom.isBlank() || edat < 0 || any < 2000 || any > 2024) {
            System.out.println("Entrada incorrecta");
+        } else if (edat == 0) {
+            System.out.println("Entrada incorrecta");
         } else {
             if (edat > 0) {
                 //calcular any que vaig neixer
