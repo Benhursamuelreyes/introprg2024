@@ -15,7 +15,8 @@ public class HistoricEdats {
         System.out.println("edat?");
         edat = Integer.parseInt(Entrada.readLine());
         if (edat < 0) {
-           System.out.println("Entrada incorrecta"); 
+           System.out.println("Entrada incorrecta");
+           return;
         }
         System.out.println("any actual?");
         any = Integer.parseInt(Entrada.readLine());
