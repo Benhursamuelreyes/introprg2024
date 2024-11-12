@@ -20,7 +20,10 @@ public class HistoricEdats {
         }
         System.out.println("any actual?");
         any = Integer.parseInt(Entrada.readLine());
-        
+        if (any < 0) {
+            System.out.println("Entrada incorrecta");
+            return;
+         }
         if (edat > 0) {
             //calcular any que vaig neixer
             int anyNeixer = any - edat;
