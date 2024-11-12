@@ -14,13 +14,12 @@ public class HistoricEdats {
         nom = Entrada.readLine();
         System.out.println("edat?");
         edat = Integer.parseInt(Entrada.readLine());
-        if (edat < 0) {
+        System.out.println("any actual?");
+        any = Integer.parseInt(Entrada.readLine());
+        if ((edat < 0 && any >= 2024) || (edat < 0 || any >= 2050)) {
            System.out.println("Entrada incorrecta");
         } else {
-            System.out.println("any actual?");
-            any = Integer.parseInt(Entrada.readLine());
-        
-    	        if (edat > 0) {
+            if (edat > 0) {
                 //calcular any que vaig neixer
                 int anyNeixer = any - edat;
                 //treure missatge any que vaig neixer
@@ -31,12 +30,12 @@ public class HistoricEdats {
                     if (i != 1) {
                         System.out.println("El " + anyNeixer + " teníeu " + i + " anys");
                     } else {
-                        System.out.println("El " + anyNeixer + " teníeu " +  i + " any");
+                        System.out.println("El " + anyNeixer + " teníeu " + i + " any");
                     }
                     anyNeixer++;
                 }
-            }
-        } 
+            }   
+        }
         System.out.println("Adéu " + nom);
     }
 }
