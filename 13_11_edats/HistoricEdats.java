@@ -26,15 +26,14 @@ public class HistoricEdats {
                 int anyNeixer = any - edat;
                 //treure missatge any que vaig neixer
                 System.out.println("El " + anyNeixer + " vau néixer");
-                anyNeixer++;
                 //bucle per treure edats
                 for (int i = 1; i < edat; i++) {
+                    anyNeixer++;
                     if (i != 1) {
                         System.out.println("El " + anyNeixer + " teníeu " + i + " anys");
                     } else {
                         System.out.println("El " + anyNeixer + " teníeu " + i + " any");
                     }
-                    anyNeixer++;
                 }
             }
             System.out.println("Adéu " + nom);
