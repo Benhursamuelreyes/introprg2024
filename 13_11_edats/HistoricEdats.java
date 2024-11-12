@@ -22,15 +22,15 @@ public class HistoricEdats {
         if (anyNeixer > 0) {
             System.out.println("El " + anyNeixer + " vau néixer");
             anyNeixer++;
-        }
-        //bucle per treure edats
-        for (int i = 1; i < edat; i++) {
-            if (i != 1) {
-                System.out.println("El " + anyNeixer + " teníeu " + i + " anys");
-            } else {
-                System.out.println("El " + anyNeixer + " teníeu " + i + " any");
+            //bucle per treure edats
+            for (int i = 1; i < edat; i++) {
+                if (i != 1) {
+                    System.out.println("El " + anyNeixer + " teníeu " + i + " anys");
+                } else {
+                    System.out.println("El " + anyNeixer + " teníeu " + i + " any");
+                }
+                anyNeixer++;
             }
-            anyNeixer++;
         }
         System.out.println("Adéu " + nom);
     }
