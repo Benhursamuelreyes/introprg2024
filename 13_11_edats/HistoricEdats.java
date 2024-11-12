@@ -35,7 +35,7 @@ public class HistoricEdats {
                     anyNeixer++;
                 }
             }
+            System.out.println("Adéu " + nom);
         }
-        System.out.println("Adéu " + nom);
     }
 }
