@@ -16,10 +16,11 @@ public class HistoricEdats {
         edat = Integer.parseInt(Entrada.readLine());
         System.out.println("any actual?");
         any = Integer.parseInt(Entrada.readLine());
-        //calcular any que vaig neixer
-        int anyNeixer = any - edat;
-        //treure missatge any que vaig neixer
-        if (anyNeixer > 0) {
+        
+        if (edat > 0) {
+            //calcular any que vaig neixer
+            int anyNeixer = any - edat;
+            //treure missatge any que vaig neixer
             System.out.println("El " + anyNeixer + " vau néixer");
             anyNeixer++;
             //bucle per treure edats
