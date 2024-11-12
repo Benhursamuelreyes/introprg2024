@@ -19,8 +19,10 @@ public class HistoricEdats {
         //calcular any que vaig neixer
         int anyNeixer = any - edat;
         //treure missatge any que vaig neixer
-        System.out.println("El " + anyNeixer + " vau néixer");
-        anyNeixer++;
+        if (anyNeixer > 0) {
+            System.out.println("El " + anyNeixer + " vau néixer");
+            anyNeixer++;
+        }
         //bucle per treure edats
         for (int i = 1; i < edat; i++) {
             if (i != 1) {
