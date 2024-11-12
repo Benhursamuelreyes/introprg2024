@@ -16,30 +16,27 @@ public class HistoricEdats {
         edat = Integer.parseInt(Entrada.readLine());
         if (edat < 0) {
            System.out.println("Entrada incorrecta");
-           return;
-        }
-        System.out.println("any actual?");
-        any = Integer.parseInt(Entrada.readLine());
-        if (any < 0) {
-            System.out.println("Entrada incorrecta");
-            return;
-         }
-        if (edat > 0) {
-            //calcular any que vaig neixer
-            int anyNeixer = any - edat;
-            //treure missatge any que vaig neixer
-            System.out.println("El " + anyNeixer + " vau néixer");
-            anyNeixer++;
-            //bucle per treure edats
-            for (int i = 1; i < edat; i++) {
-                if (i != 1) {
-                    System.out.println("El " + anyNeixer + " teníeu " + i + " anys");
-                } else {
-                    System.out.println("El " + anyNeixer + " teníeu " + i + " any");
-                }
+        } else {
+            System.out.println("any actual?");
+            any = Integer.parseInt(Entrada.readLine());
+        
+    	        if (edat > 0) {
+                //calcular any que vaig neixer
+                int anyNeixer = any - edat;
+                //treure missatge any que vaig neixer
+                System.out.println("El " + anyNeixer + " vau néixer");
                 anyNeixer++;
+                //bucle per treure edats
+                for (int i = 1; i < edat; i++) {
+                    if (i != 1) {
+                        System.out.println("El " + anyNeixer + " teníeu " + i + " anys");
+                    } else {
+                        System.out.println("El " + anyNeixer + " teníeu " +  i + " any");
+                    }
+                    anyNeixer++;
+                }
             }
-        }
+        } 
         System.out.println("Adéu " + nom);
     }
 }
