@@ -33,8 +33,8 @@ public class HistoricEdats {
                         System.out.println("El " + anyNeixer + " teníeu " + i + " any");
                     }
                 }
-                System.out.println("Adéu " + nom);
             }
+            System.out.println("Adéu " + nom);
         }
     }
 }
