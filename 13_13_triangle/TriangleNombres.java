@@ -9,12 +9,16 @@ public class TriangleNombres {
     public static void main(String[] args) {
         System.out.println("Nombre?");
         int nombre = Integer.parseInt(Entrada.readLine());
-        for (int i = 1; i <= nombre; i++) {
-            //System.out.print("linia " + i + " ");
-            for (int j = i; j >= 1; j--) {
-                System.out.print(j);
+        if (nombre < 1 || nombre > 9) {
+            System.out.println("Valor inadequat");
+        } else {
+            for (int i = 1; i <= nombre; i++) {
+                //System.out.print("linia " + i + " ");
+                for (int j = i; j >= 1; j--) {
+                    System.out.print(j);
+                }
+                System.out.println();
             }
-            System.out.println();
         }
     }
 }
