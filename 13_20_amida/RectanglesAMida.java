@@ -4,7 +4,7 @@ public class RectanglesAMida {
         int numRectangles = 0;
         int totalPunts = 0;
 
-        while (!num.isBlank()) {
+        while (!num.isBlank() || num.matches("-?\\d+")) {
             int numFilaAnt = Integer.parseInt(num);
             System.out.println(numFilaAnt + " x ?");
             int numFilaPost = Integer.parseInt(Entrada.readLine());
@@ -25,10 +25,10 @@ public class RectanglesAMida {
                     }
                     System.out.println();
                 }
+                totalPunts += numFilaAnt * numFilaPost;
+                numRectangles++;
+                numFilaAnt = numFilaPost;
             }
-            totalPunts += numFilaAnt * numFilaPost;
-            numRectangles++;
-            numFilaAnt = numFilaPost;
         }
         if (numRectangles > 0) {
             System.out.println("Rectangles: " + numRectangles);
