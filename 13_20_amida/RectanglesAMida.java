@@ -8,24 +8,24 @@ public class RectanglesAMida {
             int numFilaAnt = Integer.parseInt(num);
             System.out.println(numFilaAnt + " x ?");
             int numFilaPost = Integer.parseInt(Entrada.readLine());
-
-            for (int i = 0; i < numFilaPost; i++) {
-                System.out.print(i % 10);
-            }
+            if (numFilaPost != 0) {
+                for (int i = 0; i < numFilaPost; i++) {
+                    System.out.print(i % 10);
+                }
                 
-            System.out.println();
-            for (int fila = 0; fila < numFilaAnt; fila++) {
-                if (fila >= 0) {
-                    System.out.print(fila % 10 + " ");
-                }
-                for (int col = 0; col < numFilaPost; col++) {
-                    if (col >= 0) {
-                        System.out.print("*");
-                    }
-                }
                 System.out.println();
+                for (int fila = 0; fila < numFilaAnt; fila++) {
+                    if (fila > 0) {
+                        System.out.print(fila % 10 + " ");
+                    }
+                    for (int col = 0; col < numFilaPost; col++) {
+                        if (col > 0) {
+                            System.out.print("*");
+                        }
+                    }
+                    System.out.println();
+                }
             }
-
             totalPunts += numFilaAnt * numFilaPost;
             numRectangles++;
             numFilaAnt = numFilaPost;
