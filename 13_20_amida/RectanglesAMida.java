@@ -23,6 +23,7 @@ public class RectanglesAMida {
                         System.out.print("*");
                     }
                 }
+                System.out.println();
             }
 
             totalPunts += numFilaAnt * numFilaPost;
