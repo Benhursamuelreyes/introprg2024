@@ -12,7 +12,7 @@ public class RectanglesAMida {
         }
         
         while (!entrada.isBlank() && numColumna > 0) {            
-            System.out.print("   ");
+            System.out.print("  ");
             for (int i = 0; i < numColumna; i++) {
                 System.out.print(i % 10);
             }
