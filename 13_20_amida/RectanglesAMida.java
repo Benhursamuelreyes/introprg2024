@@ -3,12 +3,13 @@ public class RectanglesAMida {
         int numFila = 1;
         int numRectangles = 0;
         int totalPunts = 0;
-
+        
         System.out.println(numFila + " x ?");
         String entrada = Entrada.readLine();
 
         while (!entrada.isBlank()) {
             int numColumna = Integer.parseInt(entrada);
+            
 
             if (numColumna > 0) {
                 System.out.print("   ");
