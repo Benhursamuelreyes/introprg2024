@@ -10,11 +10,14 @@ public class RectanglesAMida {
         while (!entrada.isBlank()) {
             int numColumna = Integer.parseInt(entrada);
 
-            System.out.print("   ");
-            for (int i = 0; i < numColumna; i++) {
-                System.out.print(i % 10);
+            if (numColumna > 0) {
+                System.out.print("   ");
+                for (int i = 0; i < numColumna; i++) {
+                    System.out.print(i % 10);
+                }
+                System.out.println();
             }
-            System.out.println();
+
             for (int fila = 0; fila < numFila; fila++) {
                 System.out.print(fila % 10 + " ");
                 for (int col = 0; col < numColumna; col++) {
@@ -22,6 +25,7 @@ public class RectanglesAMida {
                 }
                 System.out.println();
             }
+
             totalPunts += numFila * numColumna;
             numRectangles++;
             numFila = numColumna;
