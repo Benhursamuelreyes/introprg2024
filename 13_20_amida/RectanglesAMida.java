@@ -3,21 +3,21 @@ public class RectanglesAMida {
         int numFila = 1;
         int numRectangles = 0;
         int totalPunts = 0;
+        int numColumna = 0;
         
         System.out.println(numFila + " x ?");
         String entrada = Entrada.readLine();
-
-        while (!entrada.isBlank()) {
-            int numColumna = Integer.parseInt(entrada);
-            
-
-            if (numColumna > 0) {
-                System.out.print("   ");
-                for (int i = 0; i < numColumna; i++) {
-                    System.out.print(i % 10);
-                }
-                System.out.println();
+        if (!entrada.isEmpty()) {
+            numColumna = Integer.parseInt(entrada);
+        }
+        
+        while (!entrada.isBlank() && numColumna > 0) {            
+            System.out.print("   ");
+            for (int i = 0; i < numColumna; i++) {
+                System.out.print(i % 10);
             }
+                System.out.println();
+            
 
             for (int fila = 0; fila < numFila; fila++) {
                 System.out.print(fila % 10 + " ");
@@ -33,6 +33,9 @@ public class RectanglesAMida {
 
             System.out.println(numFila + " x ?");
             entrada = Entrada.readLine();
+            if (!entrada.isEmpty()) {
+                numColumna = Integer.parseInt(entrada);
+            }
         }
         if (numRectangles > 0) {
             System.out.println("Rectangles: " + numRectangles);
