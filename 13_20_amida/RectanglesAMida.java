@@ -1,3 +1,9 @@
+/*
+ * En aquesta ocasió desenvoluparàs un programa anomenat RectanglesAMida que anirà demanant 
+ * nombres enters fins rebre'n un de negatiu o bé una cadena buida o només formada per espais 
+ * en blanc.
+ */
+
 public class RectanglesAMida {
     public static void main(String[] args) {
         int numFila = 1;
