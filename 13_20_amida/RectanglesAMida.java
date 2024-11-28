@@ -39,7 +39,7 @@ public class RectanglesAMida {
 
             System.out.println(numFila + " x ?");
             entrada = Entrada.readLine();
-            if (!entrada.isEmpty()) {
+            if (!entrada.isBlank()) {
                 numColumna = Integer.parseInt(entrada);
             }
         }
