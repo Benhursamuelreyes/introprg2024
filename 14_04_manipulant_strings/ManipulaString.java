@@ -14,9 +14,7 @@ public class ManipulaString {
             System.out.println("La segona lletra és '" + paraula.charAt(1) + "'");
         } else {
             System.out.println("La paraula és massa curta per tenir una segona lletra.");
-        }
-
-        
+        }        
 
         // Mostra la darrera lletra de la paraula
         System.out.println("La darrera lletra és '" + paraula.charAt(paraula.length() - 1) + "'");
