@@ -14,7 +14,7 @@ public class ManipulaString {
         
 
         // Mostra la darrera lletra de la paraula
-        System.out.println("La darrera lletra és '" + paraula.endsWith(paraula) + "'");
+        System.out.println("La darrera lletra és '" + paraula.charAt(paraula.length() - 1) + "'");
 
         // Mostra la penúltima lletra de la paraula
        System.out.println("la penúltima lletra '" + paraula.charAt(paraula.length() - 2) + "'");
