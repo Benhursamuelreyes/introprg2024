@@ -10,7 +10,12 @@ public class ManipulaString {
         System.out.println("La longitud és " + paraula.length());
 
         // Mostra la segona lletra de la paraula
-        System.out.println("La segona lletra és '" + paraula.charAt(1) + "'");
+        if (paraula.length() >= 2) {
+            System.out.println("La segona lletra és '" + paraula.charAt(1) + "'");
+        } else {
+            System.out.println("La paraula és massa curta per tenir una segona lletra.");
+        }
+
         
 
         // Mostra la darrera lletra de la paraula
