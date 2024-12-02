@@ -21,9 +21,10 @@ public class ManipulaString {
 
         // Mostra la penúltima lletra de la paraula
         if (paraula.length() >= 2) {
-            
+            System.out.println("La penúltima lletra és '" + paraula.charAt(paraula.length() - 2) + "'");
+        } else {
+            System.out.println("La paraula és massa curta per tenir una segona lletra.");
         }
-        System.out.println("La penúltima lletra és '" + paraula.charAt(paraula.length() - 2) + "'");
 
         // Mostra la paraula amb totes les lletres en majúscules
         System.out.println("La paraula en majúscules és \"" + paraula.toUpperCase() + "\"");
