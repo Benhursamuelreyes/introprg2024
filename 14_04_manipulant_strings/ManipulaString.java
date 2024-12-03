@@ -13,7 +13,7 @@ public class ManipulaString {
         if (paraula.length() >= 2) {
             System.out.println("La segona lletra és '" + paraula.charAt(1) + "'");
         } else {
-            System.out.println("La paraula és massa curta per tenir una segona lletra.");
+            return;
         }        
 
         // Mostra la darrera lletra de la paraula
@@ -43,7 +43,7 @@ public class ManipulaString {
             }
             System.out.println("La composició de quatre primeres és \"" + composicio + "\"");
         } else {
-            System.out.println("La paraula és massa curta per aquesta composició.");
+            return;
         }
 
         // Mostra una composició formada per la darrera lletra de la paraula,
@@ -61,7 +61,7 @@ public class ManipulaString {
             }
             System.out.println("La composició de quatre és \"" + composicio + "\"");
         } else {
-            System.out.println("La paraula és massa curta per aquesta composició.");
+            return;
         }
 
         // Com en el cas anterior però ara corregint les majúscules i
@@ -71,16 +71,14 @@ public class ManipulaString {
             String composicio = "";
             for (int i = 0; i < 4; i++) {
                 if (i == 0) {
-                    // Primera lletra: agafem la última de la paraula i la posem en majúscula
                     composicio += Character.toUpperCase(paraula.charAt(paraula.length() - 1));
                 } else {
-                    // Les següents tres lletres: agafem les primeres i les posem en minúscula
                     composicio += Character.toLowerCase(paraula.charAt(i - 1));
                 }
             }
             System.out.println("La composició de quatre corregint majúscules és \"" + composicio + "\"");
         } else {
-            System.out.println("La paraula és massa curta per aquesta composició.");
+            return;
         }        
     }
 }
