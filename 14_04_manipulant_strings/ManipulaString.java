@@ -52,13 +52,10 @@ public class ManipulaString {
         if (paraula.length() >= 4) {
             String composicio = "";
             for (int i = 0; i < 4; i++) {
-                if (i == 0) {
-                    composicio += Character.toLowerCase(paraula.charAt(i));
-                } else {
-                    composicio += Character.toUpperCase(paraula.charAt(i));
-                }
+                composicio += Character.toUpperCase(paraula.charAt(paraula.length()-1));
+                composicio += Character.toUpperCase(paraula.charAt(i));
             }
-            System.out.println("La composició de quatre primeres és \"" + composicio + "\"");
+            System.out.println("La composició de quatre és \"" + composicio + "\"");
         } else {
             System.out.println("La paraula és massa curta per aquesta composició.");
         }
