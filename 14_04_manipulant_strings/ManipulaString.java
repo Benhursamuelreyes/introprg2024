@@ -45,18 +45,28 @@ public class ManipulaString {
         } else {
             System.out.println("La paraula és massa curta per aquesta composició.");
         }
-        
 
         // Mostra una composició formada per la darrera lletra de la paraula,
         // seguida de les tres primeres. (ex. si la paraula és «Nekane»
         // mostrarà «eNek»)
-        String resultado = paraula.substring(paraula.length() - 1) + paraula.substring(0, 3);
-        System.out.println("La composició de quatre és \"" + resultado + "\"");
+        if (paraula.length() >= 4) {
+            String composicio = "";
+            for (int i = 0; i < 4; i++) {
+                if (i == 0) {
+                    composicio += Character.toLowerCase(paraula.charAt(i));
+                } else {
+                    composicio += Character.toUpperCase(paraula.charAt(i));
+                }
+            }
+            System.out.println("La composició de quatre primeres és \"" + composicio + "\"");
+        } else {
+            System.out.println("La paraula és massa curta per aquesta composició.");
+        }
 
         // Com en el cas anterior però ara corregint les majúscules i
         // minúscules de manera que la primera sigui majúscules i la resta en
         // minúscules.  (ex. si la paraula és «Nekane» mostrarà «Enek»)
-        resultado = paraula.substring(paraula.length() - 1).toUpperCase() + paraula.substring(0, 3).toLowerCase();
+        String resultado = paraula.substring(paraula.length() - 1).toUpperCase() + paraula.substring(0, 3).toLowerCase();
         System.out.println("La composició de quatre corregint majúscules és \"" + resultado + "\"");
     }
 }
