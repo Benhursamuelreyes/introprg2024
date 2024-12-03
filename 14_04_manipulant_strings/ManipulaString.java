@@ -51,8 +51,8 @@ public class ManipulaString {
         // mostrarà «eNek»)
         if (paraula.length() >= 4) {
             String composicio = "";
+            composicio += Character.toUpperCase(paraula.charAt(paraula.length()-1));
             for (int i = 0; i < 4; i++) {
-                composicio += Character.toUpperCase(paraula.charAt(paraula.length()-1));
                 composicio += Character.toUpperCase(paraula.charAt(i));
             }
             System.out.println("La composició de quatre és \"" + composicio + "\"");
