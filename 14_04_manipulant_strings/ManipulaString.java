@@ -12,8 +12,6 @@ public class ManipulaString {
         // Mostra la segona lletra de la paraula
         if (paraula.length() >= 2) {
             System.out.println("La segona lletra és '" + paraula.charAt(1) + "'");
-        } else {
-            return;
         }        
 
         // Mostra la darrera lletra de la paraula
