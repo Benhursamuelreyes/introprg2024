@@ -9,7 +9,7 @@ public class IniciaVocal {
             char c = palabra.charAt(palabra.length() -1);
             
             if (c =='a' || c == 'e' || c =='i' || c =='o' || c =='u') {
-                System.out.println("El lloro diu: " + palabra);
+                System.out.println("El lloro diu: " + c);
             }
             System.out.println("El lloro pregunta paraula que comenci amb vocal en minúscules");
             palabra = Entrada.readLine();
