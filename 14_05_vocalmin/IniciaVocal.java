@@ -6,7 +6,7 @@ public class IniciaVocal {
         palabra = Entrada.readLine();
 
         while (!palabra.isBlank()) {
-            char c = palabra.charAt(palabra.length());
+            char c = palabra.charAt(palabra.length() -1);
             
             if (c =='a' || c == 'e' || c =='i' || c =='o' || c =='u') {
                 System.out.println("El lloro diu: " + palabra);
