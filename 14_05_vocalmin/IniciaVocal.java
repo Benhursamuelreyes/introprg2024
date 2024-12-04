@@ -1,3 +1,8 @@
+/*
+ * Desenvolupa una nova versió del programa del Lloro que, en aquest cas només repeteixi les 
+ * paraules que comencen per una vocal en minúscules i s'aturi quan rebi una cadena en blanc.
+ */
+
 public class IniciaVocal {
     public static void main(String[] args) {
         String palabra = "";
