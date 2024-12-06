@@ -7,7 +7,7 @@ public class LloroAcabaLletra {
 
         while (!palabra.isBlank()) {
             char c = palabra.charAt(palabra.length() - 1);
-            
+            c = Character.toLowerCase(c);
             
             if ((c == 'a') || (c == 'e') || (c == 'i') || (c == 'o') || (c == 'u')) {
                 System.out.println("Repeteixo: " + palabra);
