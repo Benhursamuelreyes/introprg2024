@@ -6,15 +6,10 @@ public class LloroAcabaLletra {
         palabra = Entrada.readLine();
 
         while (!palabra.isBlank()) {
-            char ultimaLletra = palabra.charAt(palabra.length() - 1);
-
-            // Convertim a minúscula per fer la comprovació
-            char ultimaMinuscula = Character.toLowerCase(ultimaLletra);
-
-            // Comprovem si no és una vocal (a, e, i, o, u)
-            if (ultimaMinuscula != 'a' && ultimaMinuscula != 'e' 
-                    && ultimaMinuscula != 'i' && ultimaMinuscula != 'o' 
-                    && ultimaMinuscula != 'u') {
+            char c = palabra.charAt(palabra.length() - 1);
+            c = Character.toLowerCase(c);
+            
+            if (!(c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u')) {
                 System.out.println("Repeteixo: " + palabra);
             }
             System.out.println("Paraula?");
