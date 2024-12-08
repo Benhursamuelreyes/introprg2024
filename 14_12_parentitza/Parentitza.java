@@ -9,7 +9,12 @@ public class Parentitza {
         String text = Entrada.readLine();
         String resultat = "";
         for (int i = 0; i < text.length(); i++) {
-            resultat += "(" + text.charAt(i) + ")";
+            char c = text.charAt(i);
+            if (Character.isLetter(c)) {
+                resultat += "(" + c + ")";
+            } else {
+                resultat += c;
+            }
         }
         System.out.println(resultat);
     }
