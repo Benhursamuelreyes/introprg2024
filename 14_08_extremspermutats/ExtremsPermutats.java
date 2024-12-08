@@ -8,7 +8,7 @@ public class ExtremsPermutats {
                 texto = Entrada.readLine();
                 continue;
             }
-            String str = texto.toLowerCase();
+            String str = texto.replaceAll("[^a-zA-Z]", "").toLowerCase();
             if (str.length() >= 4) {
                 char primera = str.charAt(0);
                 char segona = str.charAt(1);
