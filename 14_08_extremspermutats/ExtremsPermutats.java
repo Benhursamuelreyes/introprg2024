@@ -18,8 +18,6 @@ public class ExtremsPermutats {
                 if ((primera == penultima && segona == ultima) || 
                     (primera == ultima && segona == penultima)) {
                     System.out.println("Repeteix: " + texto);
-                } else {
-                    System.out.println("(rar)");
                 }
             } else {
                 System.out.println("Repeteix: " + texto);
