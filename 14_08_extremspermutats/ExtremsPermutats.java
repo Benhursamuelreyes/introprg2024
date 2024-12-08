@@ -5,8 +5,8 @@ public class ExtremsPermutats {
 
         while (!texto.isBlank()) {
             if (texto.length() == 1) {
-                System.out.println("Adéu");
-                break;
+                texto = Entrada.readLine();
+                continue;
             }
             String str = texto.toLowerCase();
             if (str.length() >= 4) {
