@@ -19,7 +19,7 @@ public class ExtremsPermutats {
             } else {
                 System.out.println("(rar)");
             }
-            
+            texto = Entrada.readLine();
         }
         System.out.println("Adéu");
     }
