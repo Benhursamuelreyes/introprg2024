@@ -4,11 +4,12 @@ public class ExtremsPermutats {
         String texto = Entrada.readLine();
 
         while (!texto.isBlank()) {
+            String str = texto.toLowerCase();
             if (texto.length() >= 4) {
-                char primera = texto.charAt(0);
-                char segona = texto.charAt(1);
-                char penultima = texto.charAt(texto.length() - 2);
-                char ultima = texto.charAt(texto.length() - 1);
+                char primera = str.charAt(0);
+                char segona = str.charAt(1);
+                char penultima = str.charAt(str.length() - 2);
+                char ultima = str.charAt(str.length() - 1);
 
                 if ((primera == penultima && segona == ultima) || 
                     (primera == ultima && segona == penultima)) {
