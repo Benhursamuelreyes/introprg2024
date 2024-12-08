@@ -19,6 +19,7 @@ public class ExtremsPermutats {
             } else {
                 System.out.println("(rar)");
             }
+            
         }
         System.out.println("Adéu");
     }
