@@ -5,7 +5,7 @@ public class ExtremsPermutats {
 
         while (!texto.isBlank()) {
             String str = texto.toLowerCase();
-            if (texto.length() >= 4) {
+            if (str.length() >= 4) {
                 char primera = str.charAt(0);
                 char segona = str.charAt(1);
                 char penultima = str.charAt(str.length() - 2);
