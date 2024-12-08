@@ -4,6 +4,10 @@ public class ExtremsPermutats {
         String texto = Entrada.readLine();
 
         while (!texto.isBlank()) {
+            if (texto.length() == 1) {
+                System.out.println("Adéu");
+                break;
+            }
             String str = texto.toLowerCase();
             if (str.length() >= 4) {
                 char primera = str.charAt(0);
