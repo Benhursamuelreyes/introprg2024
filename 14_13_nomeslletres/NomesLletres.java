@@ -7,7 +7,7 @@ public class NomesLletres {
             char c = Text.charAt(i);
             if (Character.isLetter(c)) {
                 if (!resultat.isEmpty()) {
-                    resultat += ",";
+                    resultat += ", ";
                 }
                 resultat += c;
             }
