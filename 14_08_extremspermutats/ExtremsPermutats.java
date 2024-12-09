@@ -6,15 +6,12 @@ public class ExtremsPermutats {
         while (!texto.isBlank()) {
             String str = texto;
             if (texto.length() == 1 && texto.length() == 2 && texto.length() == 3) {
-                if (str.length() >= 4) {
-                    char primera = Character.toUpperCase(str.charAt(0));
-                    char ultima = Character.toUpperCase(str.charAt(str.length() - 1));
+                char primera = Character.toUpperCase(str.charAt(0));
+                char ultima = Character.toUpperCase(str.charAt(str.length() - 1));
     
-    
-                    if (Character.isLetter(primera) && Character.isLetter(ultima)) {
-                        if (primera == ultima) {
-                                System.out.println("Repeteix: " + texto);
-                        }
+                if (Character.isLetter(primera) && Character.isLetter(ultima)) {
+                    if (primera == ultima) {
+                            System.out.println("Repeteix: " + texto);
                     }
                 }
             }
