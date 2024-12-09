@@ -15,12 +15,13 @@ public class ExtremsPermutats {
                 char penultima = Character.toUpperCase(str.charAt(str.length() - 2));
                 char ultima = Character.toUpperCase(str.charAt(str.length() - 1));
 
-                if ((primera == penultima && segona == ultima) || 
-                    (primera == ultima && segona == penultima)) {
-                    System.out.println("Repeteix: " + texto);
-                }
-            } else {
-                System.out.println("Repeteix: " + texto);
+
+                if (Character.isLetter(primera) && Character.isLetter(segona) && 
+                    Character.isLetter(penultima) && Character.isLetter(ultima)) {
+                    if ((primera == penultima && segona == ultima) || 
+                        (primera == ultima && segona == penultima)) {
+                            System.out.println("Repeteix: " + texto);
+                }}
             }
             texto = Entrada.readLine();
         }
