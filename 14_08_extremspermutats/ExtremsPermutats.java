@@ -8,12 +8,12 @@ public class ExtremsPermutats {
                 texto = Entrada.readLine();
                 continue;
             }
-            String str = texto.replaceAll("[^a-zA-Z]", "").toLowerCase();
+            String str = texto;
             if (str.length() >= 4) {
-                char primera = str.charAt(0);
-                char segona = str.charAt(1);
-                char penultima = str.charAt(str.length() - 2);
-                char ultima = str.charAt(str.length() - 1);
+                char primera = Character.toUpperCase(str.charAt(0));
+                char segona = Character.toUpperCase(str.charAt(1));
+                char penultima = Character.toUpperCase(str.charAt(str.length() - 2));
+                char ultima = Character.toUpperCase(str.charAt(str.length() - 1));
 
                 if ((primera == penultima && segona == ultima) || 
                     (primera == ultima && segona == penultima)) {
