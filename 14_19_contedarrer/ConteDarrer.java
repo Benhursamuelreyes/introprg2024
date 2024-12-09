@@ -26,6 +26,8 @@ public class ConteDarrer {
             }
             text = Entrada.readLine();
         }
-        System.out.println("Adéu");
+        if (text.isBlank()) {
+            System.out.println("Adéu");
+        }
     }
 }
