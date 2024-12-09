@@ -1,22 +1,30 @@
 public class ConteDarrer {
     public static void main(String[] args) {
-        String textAnterior = null;
-        String textActual;
 
         System.out.println("Introdueix texts (enter sol per finalitzar)");
-        textActual = Entrada.readLine();
-        while (!textActual.isBlank()) {
-            if (textAnterior != null) {
-            char darrerCaractereAnterior = textAnterior.charAt(textAnterior.length() - 1);
-            boolean contéCaractere = false; for (int i = 0; i < textActual.length(); i++) {
-                if (textActual.charAt(i) == darrerCaractereAnterior) {
-                    contéCaractere = true; 
-                    break;
+        String text = Entrada.readLine();
+        char darrerCaracter = '\0';
+        while (!text.isBlank()) {
+            if (darrerCaracter == '\0') {
+                System.out.println("bé");
+            } else {
+                boolean trobat = false;
+
+                for (int i = 0; i < text.length(); i++) {
+                    if (text.charAt(i) == darrerCaracter) {
+                        trobat = true;
+                        break;
                     }
                 }
+                if (trobat) {
+                    System.out.println("bé");
+                } else {
+                    System.out.println("Adéu");
+                    break;
+                }
+                darrerCaracter = text.charAt(text.length() - 1);
             }
-            textAnterior = textActual;
-            System.out.println("bé");
+            text = Entrada.readLine();
         }
         System.out.println("Adéu");
     }
