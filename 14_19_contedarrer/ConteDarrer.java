@@ -16,6 +16,7 @@ public class ConteDarrer {
                 }
             }
             textAnterior = textActual;
+            System.out.println("bé");
         }
         System.out.println("Adéu");
     }
