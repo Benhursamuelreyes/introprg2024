@@ -13,20 +13,24 @@ public class ConteDarrer {
         }
         
         while (!text.isBlank()) {
+            boolean conteUltima = false;
             char ultima = Character.toLowerCase(textAnterior.charAt(textAnterior.length() - 1));
             //aquesta lletra està a text?
             for (int i =0; i< text.length(); i++) {
                 char c = Character.toLowerCase(text.charAt(i));
                 if (c == ultima) {
                     System.out.println("bé");
+                    conteUltima = true;
                     break;
                     
                 }
             }
-
-
-            textAnterior = text;
-            text = Entrada.readLine();
+            if (conteUltima){
+                textAnterior = text;
+                text = Entrada.readLine();
+            } else {
+                break;
+            }
 
         }
         System.out.println("Adéu");
