@@ -14,7 +14,7 @@ public class ConteDarrer {
                 System.out.println("bé");
             } else {
                 boolean trobat = false;
-                for (int i =  0; i <= text.length(); i++) {
+                for (int i =  0; i < text.length(); i++) {
                     if (text.charAt(i) == contador) {
                         trobat = true;
                         break;
