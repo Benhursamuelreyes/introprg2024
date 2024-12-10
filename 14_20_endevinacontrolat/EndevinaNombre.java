@@ -2,8 +2,6 @@ public class EndevinaNombre {
     public static void main(String[] args) {
         int nombrePensat = Integer.parseInt(args[0]);
         boolean partidaActiva = true;
-
-        System.out.println("Endevina el nombre (entre 1 i 100)");
         while (partidaActiva) {
             System.out.println("Nombre?");
             String entrada = Entrada.readLine();
