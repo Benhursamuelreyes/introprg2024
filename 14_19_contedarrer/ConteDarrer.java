@@ -6,8 +6,9 @@ public class ConteDarrer {
 
         System.out.println("Introdueix texts (enter sol per finalitzar)");
         text = Entrada.readLine();
+        
         while (!text.isBlank()) {
-            text.toLowerCase();
+            text.toLowerCase(); //prohibit
 
             if (contador == '\0') {
                 System.out.println("bé");
