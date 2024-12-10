@@ -1,4 +1,4 @@
-public class EndevinaControlat {
+public class EndevinaNombre {
     public static void main(String[] args) {
         int nombrePensat = Integer.parseInt(args[0]);
         boolean partidaActiva = true;
