@@ -38,7 +38,7 @@ public class EndevinaNombre {
             } else if (nombre > nombrePensat) {
                 System.out.println("Massa gran");
             } else {
-                System.out.println("Correcte! El nombre era " + nombrePensat);
+                System.out.println("Encertat!");
                 partidaActiva = false;
             }
         }
