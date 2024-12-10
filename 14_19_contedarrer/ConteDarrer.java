@@ -4,18 +4,25 @@ public class ConteDarrer {
     public static void main(String[] args) {
         String textAnterior;
         String text="";
-        char contador = '\0';
 
         System.out.println("Introdueix texts (enter sol per finalitzar)");
         textAnterior = Entrada.readLine(); 
-        if (!text.isEmpty()){
+        if (!textAnterior.isEmpty()){
             System.out.println("bé");
             text = Entrada.readLine(); 
         }
         
         while (!text.isBlank()) {
-            char ultima = Character.toLowerCase(textAnterior.charAt(text.length() - 1));
+            char ultima = Character.toLowerCase(textAnterior.charAt(textAnterior.length() - 1));
             //aquesta lletra està a text?
+            for (int i =0; i< text.length(); i++) {
+                char c = Character.toLowerCase(text.charAt(i));
+                if (c == ultima) {
+                    System.out.println("bé");
+                    break;
+                    
+                }
+            }
 
 
             textAnterior = text;
