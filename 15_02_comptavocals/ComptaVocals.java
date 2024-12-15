@@ -1,3 +1,8 @@
+/*
+ * Desenvolupa un programa anomenat ComptaVocals que demani un text i compti quantes vocals 
+ * conté.
+ */
+
 public class ComptaVocals {
     public static void main(String[] args) {
         String vocals = "aeiouàèéíïòóúüAEIOUÀÈÉÍÏÒÓÚÜ";
