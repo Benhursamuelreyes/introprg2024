@@ -6,7 +6,7 @@ public class ComptaVocals {
         String text = Entrada.readLine();
         for (int i = 0; i < text.length(); i++) {
             char c = text.charAt(i);
-            if (vocals.indexOf(c) != 1) {
+            if (vocals.indexOf(c) != -1) {
                 contador++;
             }
         }
