@@ -10,6 +10,6 @@ public class VocalsMajuscules {
                 }
             }
         }
-
+        System.out.println(text);
     }
 }
