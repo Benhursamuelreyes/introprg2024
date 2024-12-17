@@ -20,7 +20,8 @@ public class Quadrats {
             System.out.print(" X");
         }
     }
+    
     public static void main(String[] args) {
-        
+        dibuixaQuadrats();
     }
 }
