@@ -5,10 +5,10 @@
 
 public class LloroQuadrat {
     public static void main(String[] args) {
-        System.out.println(" El lloro espera paraula:");
+        System.out.println("El lloro espera paraula:");
         String paraula = Entrada.readLine();
         while (!paraula.isBlank()) {
-            if (paraula.equals(" dibuixa quadrat")) {
+            if (paraula.equals("dibuixa quadrat")) {
                 dibuixaQuadrat();
             } else if (paraula.equals("dibuixa rectangle")) {
                 dibuixaRectangle();
