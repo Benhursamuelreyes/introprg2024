@@ -7,14 +7,17 @@ public class Quadrat {
     public static void main(String[] args) {
         int num = Integer.parseInt(args[0]);
         char c = args[1].charAt(0);
-        dibuixaLinia(num, c);;
+        dibuixaQuadrat(num, c);
         
     }
     public static void dibuixaLinia(int num, char c) {
+        for (int k = 1; k <= num; k++) {
+            System.out.print(" " + c);
+        }
+    }
+    public static void dibuixaQuadrat(int num, char c) {
         for (int i = 1; i <= num; i++) {
-            for (int j = 1; j <= num; j++) {
-                System.out.print(" " + c);
-            }
+            dibuixaLinia(num, c);
             System.out.println();
         }
     }
