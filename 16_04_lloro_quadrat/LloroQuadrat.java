@@ -13,9 +13,9 @@ public class LloroQuadrat {
             } else if (paraula.equals("dibuixa rectangle")) {
                 dibuixaRectangle();
             } else {
-                System.out.println(" El lloro repeteix: " + paraula);
+                System.out.println("El lloro repeteix: " + paraula);
             }
-            System.out.println(" El lloro espera paraula:");
+            System.out.println("El lloro espera paraula:");
             paraula = Entrada.readLine();
         }
         System.out.println("Adéu");
