@@ -15,6 +15,8 @@ public class LloroQuadrat {
             } else {
                 System.out.println(" El lloro repeteix: " + paraula);
             }
+            System.out.println(" El lloro espera paraula:");
+            paraula = Entrada.readLine();
         }
         System.out.println("Adéu");
     }
