@@ -7,20 +7,21 @@
 
 public class VocalsMajuscules {
     public static void majusculitzaVocals(String text) {
+        String resultat = "";
         if (!text.isBlank()) {
             for (int i = 0; i < text.length(); i++) {
                 char c = text.charAt(i);
                 if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u') {
-                    text += Character.toUpperCase(c);
+                    resultat += Character.toUpperCase(c);
                 } else if (c == 'A' || c == 'E' || c == 'I' || c == 'O' || c == 'U') {
-                    text += c;
+                    resultat += c;
                 } else {
-                    text += Character.toLowerCase(c);
+                    resultat += Character.toLowerCase(c);
                 }
 
             }
         }
-        System.out.println(text);
+        System.out.println(resultat);
     }
     public static void main(String[] args) {
         System.out.println("Text?");
