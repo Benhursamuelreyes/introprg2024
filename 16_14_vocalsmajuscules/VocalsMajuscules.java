@@ -25,5 +25,6 @@ public class VocalsMajuscules {
         System.out.println("Text?");
         String text = Entrada.readLine();
         majusculitzaVocals(text);
+        System.out.println(text);
     }
 }
