@@ -14,7 +14,7 @@ public class InformeText {
         int altresCaracters = 0;
 
         for (int i = 0; i < text.length(); i++) {
-            char c =text.charAt(i);
+            char c = text.charAt(i);
             if (Character.isUpperCase(c)) {
                 lletresMajuscules++;
                 if (vocalsMajuscules.indexOf(c) >= 0) {
@@ -31,11 +31,12 @@ public class InformeText {
                 altresCaracters++;
             }
         }
-        
+
         int totalLletres = lletresMajuscules + lletresMinuscules;
         int totalVocals = vocalsMaj + vocalsMin;
         int totalCaracters = text.length();
 
+        // Sortida de l'informe
         System.out.println("Informe");
         System.out.println("=======");
         System.out.printf("lletres en majúscules: %d (%.2f%%)%n", lletresMajuscules, 100.0 * lletresMajuscules / totalCaracters);
