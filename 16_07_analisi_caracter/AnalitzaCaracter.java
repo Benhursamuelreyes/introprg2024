@@ -33,7 +33,7 @@ public class AnalitzaCaracter {
 
         int longitud = text.length();
         if (posicio < 0) {
-            posicio = longitud + posicio;
+            posicio = (longitud + posicio) % longitud;
         } else {
             posicio = posicio % longitud;
         }
