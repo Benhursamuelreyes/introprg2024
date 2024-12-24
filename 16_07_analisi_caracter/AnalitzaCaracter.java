@@ -33,7 +33,7 @@ public class AnalitzaCaracter {
 
         int longitud = text.length();
         if (posicio < 0) {
-            posicio = (longitud + posicio) % longitud;
+            posicio = ((posicio % longitud) + longitud) % longitud;
         } else {
             posicio = posicio % longitud;
         }
@@ -44,7 +44,6 @@ public class AnalitzaCaracter {
     }
 
     public static void analitzaCaracter(char caracter) {
-        // Determina la categoria del caràcter
         if (Character.isUpperCase(caracter)) {
             System.out.println("'" + caracter + "' és una lletra majúscula");
         } else if (Character.isLowerCase(caracter)) {
