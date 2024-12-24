@@ -52,7 +52,7 @@ public class AnalitzaCaracter {
         } else if (Character.isDigit(caracter)) {
             System.out.println("'" + caracter + "' és un dígit");
         } else {
-            System.out.println("'" + caracter + "' és un altre");
+            System.out.println("'" + caracter + "' és una altra cosa");
         }
     }
 }
