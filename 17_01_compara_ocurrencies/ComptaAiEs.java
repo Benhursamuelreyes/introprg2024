@@ -18,16 +18,18 @@ public class ComptaAiEs {
     }
     // reemplazar comparaAiEs() por comparaOcurrencies().
     public static void comparaOcurrencies(String text, char lletra1, char lletra2) {
+        int comptadorA = 0;
+        int comptadorE = 0;
         for (int i=0; i < text.length(); i++) {
-            if (text.charAt(i) == 'a') {
-                lletra1 += 1;
-            } else if (text.charAt(i) == 'e') {
-                lletra2 += 1;
+            if (text.charAt(i) == lletra1) {
+                comptadorA += 1;
+            } else if (text.charAt(i) == lletra2) {
+                comptadorE += 1;
             }
         }
-        if (lletra1 > lletra2) {
+        if (comptadorA > comptadorE) {
             System.out.println("Hi ha més 'a's que 'e's");
-        } else if (lletra1 < lletra2) {
+        } else if (comptadorA < comptadorE) {
             System.out.println("Hi ha menys 'a's que 'e's");
         } else {
             System.out.println("Hi ha tantes 'a's com 'e's");
