@@ -2,8 +2,14 @@ public class Semafor {
     public static void main(String[] args) {
         System.out.println("Ets major d'edat?");
         String entrada = Entrada.readLine();
+        for (int i = 0; i < entrada.length(); i++) {
+            char c = entrada.charAt(i);
+            if (c == ' ') {
+                continue;
+            }
+        }
         boolean esMajor = UtilitatsConfirmacio.respostaABoolean(entrada);
-
+        
         if (esMajor == true) {
             System.out.println("Color?");
             String color = Entrada.readLine();
