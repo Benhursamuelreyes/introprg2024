@@ -5,7 +5,7 @@ public class Semafor {
         for (int i = 0; i < entrada.length(); i++) {
             char c = entrada.charAt(i);
             if (c == ' ') {
-                continue;
+                return;
             }
         }
         boolean esMajor = UtilitatsConfirmacio.respostaABoolean(entrada);
