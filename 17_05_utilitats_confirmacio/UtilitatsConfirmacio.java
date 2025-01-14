@@ -16,7 +16,7 @@ public class UtilitatsConfirmacio {
         if (null == resposta) {     // si la resposta és null, la donem com a false
             return false;
         }
-        resposta = resposta.toLowerCase();
+        resposta = resposta.toLowerCase().strip();
         if (resposta.equals("s") || resposta.equals("y")) {
             return true;
         }
