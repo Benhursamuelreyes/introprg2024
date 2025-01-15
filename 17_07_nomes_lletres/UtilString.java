@@ -12,8 +12,11 @@ public class UtilString {
 
     public static String lletresSeparades(String text) {
         String resultat = "";
-        if (!text.isEmpty()) {
-            resultat += ", ";
+        for (int i = 0; i < text.length(); i++) {
+            resultat += text.charAt(i);
+            if (i < text.length() - 1) {
+                resultat += ", ";
+            }
         }
         return resultat;
     }
