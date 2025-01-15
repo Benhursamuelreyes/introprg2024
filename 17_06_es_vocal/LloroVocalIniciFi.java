@@ -7,23 +7,24 @@
  public class LloroVocalIniciFi {
     public static void main(String[] args) {
         System.out.println("El lloro demana paraula amb vocal a l'inici o/i final");
-        String palabra = Entrada.readLine();
+        while (true) {
+            String palabra = Entrada.readLine();
 
-        while (!palabra.isBlank()) {
-            if (UtilString.esVocal(palabra.charAt(0)) || UtilString.esVocal(palabra.charAt(palabra.length() - 1))) {
+            if (palabra.isBlank()) {
+                System.out.println("El lloro demana confirmació per finalitzar");
+                String confirmacion = Entrada.readLine();
+                if (UtilitatsConfirmacio.respostaABoolean(confirmacion)) {
+                    System.out.println("Adéu");
+                    break;
+                } else {
+                    System.out.println("El lloro demana paraula amb vocal a l'inici o/i final");
+                }
+            } else if (UtilString.esVocal(palabra.charAt(0)) || UtilString.esVocal(palabra.charAt(palabra.length() - 1))) {
                 System.out.println("El lloro diu: " + palabra);
+                System.out.println("El lloro demana paraula amb vocal a l'inici o/i final");
+            } else {
+                System.out.println("El lloro demana paraula amb vocal a l'inici o/i final");
             }
-
-            System.out.println("El lloro demana paraula amb vocal a l'inici o/i final");
-            palabra = Entrada.readLine();
-        }
-
-        System.out.println("El lloro demana confirmació per finalitzar");
-        String confirmacio = Entrada.readLine();
-        if (UtilitatsConfirmacio.respostaABoolean(confirmacio)) {
-            System.out.println("Adéu");
-        } else {
-            System.out.println("El lloro demana paraula amb vocal a l'inici o/i final");
         }
     }
 }
