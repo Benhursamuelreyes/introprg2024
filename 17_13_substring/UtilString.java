@@ -17,6 +17,12 @@ public class UtilString {
         return resultat;
     }
     public static boolean esSubstring(String text, String subtext, boolean estricte) {
+        if (text.isEmpty()){
+            return false;
+        }
+        if (subtext.length() > text.length()) {
+            return false;
+        }
         if (estricte == false) {
             text = normalitzarCaracter(text);
             text = text.toLowerCase();
@@ -27,6 +33,13 @@ public class UtilString {
 
     }
     public static boolean esSubstring(String text, String subtext) {
+        if (text.isEmpty()){
+            return false;
+        }
+    
+        if (subtext.length() > text.length()) {
+            return false;
+        }
         for (int i = 0; i < text.length() - subtext.length() - 1; i++) {
             boolean esSubcadena = true;
             for (int j = 0; j < subtext.length(); j++) {
