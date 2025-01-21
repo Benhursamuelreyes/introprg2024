@@ -40,7 +40,7 @@ public class UtilString {
         if (subtext.length() > text.length()) {
             return false;
         }
-        for (int i = 0; i < text.length() - subtext.length() - 1; i++) {
+        for (int i = 0; i < text.length() - subtext.length() + 1; i++) {
             boolean esSubcadena = true;
             for (int j = 0; j < subtext.length(); j++) {
                 if (subtext.charAt(j) != text.charAt(i + j)) {
@@ -58,5 +58,6 @@ public class UtilString {
         System.out.println("text?");
         String text = Entrada.readLine();
         System.out.println(normalitzarCaracter(text));
+
     }
 }
