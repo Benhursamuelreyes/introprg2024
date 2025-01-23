@@ -22,7 +22,7 @@ public class EntersEntreComes {
         System.out.println("Valor 5?");
         numeros[4] = Integer.parseInt(Entrada.readLine());
 
-        System.out.println(numeros[0]);
+        System.out.print(numeros[0]);
         for (int i = 1; i < numeros.length; i++) {
             System.out.print(", " + numeros[i]);
         }
