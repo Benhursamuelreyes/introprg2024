@@ -16,7 +16,7 @@ public class EntersEntreComes {
         int[] numeros = new int[numVoltas];
 
         for (int i = 0; i < numVoltas; i++) {
-            System.out.println("valor " + (i + 1) + "?");
+            System.out.println("Valor " + (i + 1) + "?");
             numeros[i] = Integer.parseInt(Entrada.readLine());
         }
 
