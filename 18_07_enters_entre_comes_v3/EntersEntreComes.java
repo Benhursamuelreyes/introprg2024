@@ -23,6 +23,8 @@ public class EntersEntreComes {
                 System.out.print(", " + numeros[i]);
             }
             System.out.println();
+        } else {
+            System.out.println("Res a fer");
         }
     }
 }
