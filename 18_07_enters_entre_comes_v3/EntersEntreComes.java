@@ -12,7 +12,7 @@ public class EntersEntreComes {
     public static void main(String[] args) {
         System.out.println("Quants?");
         int numVoltas = Integer.parseInt(Entrada.readLine());
-        if (numVoltas >= 0) {
+        if (numVoltas >= 1) {
             int[] numeros = new int[numVoltas];
             for (int i = 0; i < numVoltas; i++) {
                 System.out.println("Valor " + (i + 1) + "?");
