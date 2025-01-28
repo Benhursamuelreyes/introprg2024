@@ -17,15 +17,19 @@ public class EntersEntreComes {
         System.out.println("Quants?");
         int quants = llegirEnter();
         System.out.println("Separador?");
-        char separador = Entrada.readLine().charAt(0);
-        
-        int[] valors = new int[quants];
-        for (int i = 0; i < quants; i++) {
-            System.out.println("Valor " + (i + 1) + "?");
-            valors[i] = llegirEnter();
-        }
+        String str = Entrada.readLine();
+        if (str.isBlank()) {
+            System.out.println("no");
+        } else {
+            char separador = str.charAt(0);
+            int[] valors = new int[quants];
+            for (int i = 0; i < quants; i++) {
+                System.out.println("Valor " + (i + 1) + "?");
+                valors[i] = llegirEnter();
+            }
 
-        String resultat = UtilString.entreComes(valors, separador);
-        System.out.println(resultat);
+            String resultat = UtilString.entreComes(valors, separador);
+            System.out.println(resultat);
+        }
     }
 }
