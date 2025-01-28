@@ -20,7 +20,7 @@ public class EntersEntreComes {
         char separador = Entrada.readLine().charAt(0);
         int[] valors = new int[quants];
         for (int i = 0; i < quants; i++) {
-            System.out.print("Valor " + (i + 1) + "? ");
+            System.out.println("Valor " + (i + 1) + "?");
             valors[i] = llegirEnter();
         }
 
