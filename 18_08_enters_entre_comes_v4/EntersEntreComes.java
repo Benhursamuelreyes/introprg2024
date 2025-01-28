@@ -42,7 +42,7 @@ public class EntersEntreComes {
                 System.out.println(resultat);
             }
         } else {
-            System.out.println("no");
+            System.out.println("Res a fer");
         }
     }
 }
