@@ -18,6 +18,7 @@ public class EntersEntreComes {
         int quants = llegirEnter();
         System.out.println("Separador?");
         char separador = Entrada.readLine().charAt(0);
+        
         int[] valors = new int[quants];
         for (int i = 0; i < quants; i++) {
             System.out.println("Valor " + (i + 1) + "?");
