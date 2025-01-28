@@ -4,7 +4,7 @@
 
 public class EntersEntreComes {
     public static void main(String[] args) {
-        System.out.print("Quants? ");
+        System.out.println("Quants?");
         String entrada = Entrada.readLine();
         if (UtilString.esEnter(entrada)) {
             int quants = Integer.parseInt(entrada);
