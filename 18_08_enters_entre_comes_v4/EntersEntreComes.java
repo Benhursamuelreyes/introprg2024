@@ -8,9 +8,8 @@ public class EntersEntreComes {
         String entrada = Entrada.readLine();
         if (UtilString.esEnter(entrada)) {
             int quants = Integer.parseInt(entrada);
-            System.out.print("Separador? ");
+            System.out.println("Separador?");
             char separador = Entrada.readLine().charAt(0);
-
             int[] valors = new int[quants];
             for (int i = 0; i < quants; i++) {
                 System.out.print("Valor " + (i + 1) + "? ");
