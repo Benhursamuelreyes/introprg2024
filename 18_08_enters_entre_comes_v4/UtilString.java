@@ -7,7 +7,7 @@ public class UtilString {
         for (int i = 0; i < valors.length; i++) {
             resultat += valors[i];
             if (i < valors.length - 1) {
-                resultat += separador;
+                resultat += (separador + " ");
             }
         }
         return resultat;
@@ -30,9 +30,9 @@ public class UtilString {
         }
         for (int i = inicio; i < entrada.length(); i++) {
             if (!Character.isDigit(entrada.charAt(i))) {
-                return true;
+                return false;
             }
         }
-        return false;
+        return true;
     }
 }
