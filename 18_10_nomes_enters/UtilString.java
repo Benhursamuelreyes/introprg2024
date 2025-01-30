@@ -1,4 +1,4 @@
-public record UtilString() {
+public class UtilString {
     public static boolean esEnter(String entrada) {
         if (entrada == null) {
             return false;
