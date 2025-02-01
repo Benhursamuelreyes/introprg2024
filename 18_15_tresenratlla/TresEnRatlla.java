@@ -30,7 +30,7 @@ public class TresEnRatlla {
             int columna = entrada.charAt(1) - '0';
 
             if (fila < 0 || fila >= 3 || columna < 0 || columna >= 3) {
-                System.out.println("Format incorrecte");
+                System.out.println("Coordenades no vàlides");
                 continue;
             }
 
