@@ -43,7 +43,7 @@ public class TresEnRatlla {
 
             if (jugadorGuanya(taulell, jugadorActual)) {
                 mostraTaulell(taulell);
-                System.out.println(jugadorActual + " Guanya");
+                System.out.println(jugadorActual + " guanya");
                 break;
             }
 
