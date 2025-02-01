@@ -33,11 +33,14 @@ public class TresEnRatlla {
         int columna = Integer.parseInt(Entrada.readLine());
 
         // marquem el nou moviment
-        if (fila >= 0 && fila < 3 && columna >= 0 && columna < 3 && taulell[fila][columna] == '·') {
-            taulell[fila][columna] = 'X';
-        } else {
+        if (fila < 0 || fila >= 3 || columna < 0 || columna >= 3) {
+            System.out.println("Coordenades incorrectes");
+        } else if (taulell[fila][columna] != '·') {
             System.out.println("Posició ocupada");
+        } else {
+            taulell[fila][columna] = 'X';
         }
+
 
         // tornem a mostrar el taulell
         System.out.println("La posició final del taulell:");
