@@ -22,7 +22,7 @@ public class TresEnRatlla {
             }
 
             if (entrada.length() != 2 || !Character.isDigit(entrada.charAt(0)) || !Character.isDigit(entrada.charAt(1))) {
-                System.out.println("Format incorrecte");
+                System.out.println("Coordenades no vàlides");
                 continue;
             }
 
