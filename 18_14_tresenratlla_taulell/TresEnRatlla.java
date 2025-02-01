@@ -34,9 +34,9 @@ public class TresEnRatlla {
 
         // marquem el nou moviment
         if (fila >= 0 && fila < 3 && columna >= 0 && columna < 3 && taulell[fila][columna] == '·') {
-            taulell[fila][columna] = 'X'; // Marquem el moviment
+            taulell[fila][columna] = 'X';
         } else {
-            System.out.println("Moviment no vàlid.");
+            System.out.println("Posició ocupada");
         }
 
         // tornem a mostrar el taulell
