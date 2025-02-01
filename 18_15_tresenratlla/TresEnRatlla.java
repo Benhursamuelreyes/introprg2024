@@ -17,7 +17,7 @@ public class TresEnRatlla {
             String entrada = Entrada.readLine();
 
             if (entrada.equalsIgnoreCase("a")) {
-                System.out.println(jugadorActual + " Abandona");
+                System.out.println(jugadorActual + " abandona");
                 break;
             }
 
