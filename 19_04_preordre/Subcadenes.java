@@ -3,7 +3,6 @@ public class Subcadenes {
         System.out.println("Text?");
         String text = Entrada.readLine();
         String textNormalitzada = normalitzaCadena(text);
-        System.out.printf("%4d: %s%n", textNormalitzada.length(), textNormalitzada);
         mostraSubcadenes(textNormalitzada);
     }
 
