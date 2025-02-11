@@ -10,9 +10,9 @@ public class Subcadenes {
         if (text.isEmpty()) {
             return "";
         }
-        char firstChar = text.charAt(0);
-        if (Character.isLetter(firstChar)) {
-            return Character.toLowerCase(firstChar) + normalizeText(text.substring(1));
+        char primer = text.charAt(0);
+        if (Character.isLetter(primer)) {
+            return primer + normalizeText(text.substring(1));
         } else {
             return normalizeText(text.substring(1));
         }
