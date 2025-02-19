@@ -1,7 +1,7 @@
 public class UtilString {
     public static boolean esVocal(char c) {
         String vocales = "aeiouàèéíïòóúü";
-     8   c = Character.toLowerCase(c);
+        c = Character.toLowerCase(c);
         for (int i = 0; i < vocales.length(); i++) {
             if (c == vocales.charAt(i)) {
                 return true;
