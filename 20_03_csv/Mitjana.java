@@ -14,6 +14,7 @@ public class Mitjana {
         FileReader fileReader = new FileReader(fitxer);
         BufferedReader input = new BufferedReader(fileReader);
         input.readLine();
+        System.out.println("Càlcul de la mitjana de notes per  exàmens");
         while (true) {
             String linia = input.readLine();
             if (null == linia) break;
@@ -27,7 +28,6 @@ public class Mitjana {
                 count++;
             }
             double total = (count > 0) ? suma / count : 0;
-            System.out.println("Càlcul de la mitjana de notes per " + count + " exàmens");
             System.out.printf("%s (%.2f)\n", valorsString[0], total);
         }
         input.close();
