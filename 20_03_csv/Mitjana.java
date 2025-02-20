@@ -8,7 +8,7 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 
-public class NotesAlumnes {
+public class Mitjana {
     public static void main(String[] args) throws IOException {
         int nNotes = 6;
 
