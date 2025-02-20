@@ -10,8 +10,6 @@ import java.io.IOException;
 
 public class Mitjana {
     public static void main(String[] args) throws IOException {
-        int nNotes = 6;
-
         String fitxer = "notes.csv";
         FileReader fileReader = new FileReader(fitxer);
         BufferedReader input = new BufferedReader(fileReader);
@@ -21,12 +19,14 @@ public class Mitjana {
             if (null == linia) break;
             String[] valorsString = linia.split(",");
             double suma = 0;
+            int count = 0;
             for (int i = 1; i < valorsString.length; i++) {
                 if (valorsString[i].equals("NP")) continue;
                 int numero = Integer.parseInt(valorsString[i]);
                 suma += numero;
+                count++;
             }
-            double total = suma / nNotes;
+            double total = (count > 0) ? suma / count : 0;
             System.out.printf("%s %.2f\n", valorsString[0], total);
         }
         input.close();
