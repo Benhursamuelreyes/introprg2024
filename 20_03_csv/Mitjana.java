@@ -22,10 +22,10 @@ public class Mitjana {
             double suma = 0;
             int count = 0;
             for (int i = 1; i < valorsString.length; i++) {
+                count++;
                 if (valorsString[i].equals("NP")) continue;
                 int numero = Integer.parseInt(valorsString[i]);
                 suma += numero;
-                count++;
             }
             double total = (count > 0) ? suma / count : 0;
             System.out.printf("%s (%.2f)\n", valorsString[0], total);
