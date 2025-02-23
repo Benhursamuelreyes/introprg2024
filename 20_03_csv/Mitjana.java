@@ -28,7 +28,7 @@ public class Mitjana {
                 count++;
             }
             double total = suma / count;
-            System.out.printf("%s\t(%.2f)\n", valorsString[0], total);
+            System.out.printf("%s(%.2f)\n", valorsString[0], total);
         }
         input.close();
     }
