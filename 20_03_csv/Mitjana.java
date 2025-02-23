@@ -29,6 +29,9 @@ public class Mitjana {
             }
             double total = (count > 0) ? suma / count : 0;
             System.out.printf("%s (%.2f)\n", valorsString[0], total);
+            if (count == 0 && null == linia) {
+                System.out.println("El fitxer notes.csv no conté cap nota.");
+            }
         }
         input.close();
     }
