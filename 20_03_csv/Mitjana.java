@@ -11,7 +11,7 @@ import java.io.IOException;
 public class Mitjana {
     public static void main(String[] args) throws IOException {
         String fitxer = "notes.csv";
-        int numStudents = 0;
+        int numAlumnes = 0;
         FileReader fileReader = new FileReader(fitxer);
         BufferedReader input = new BufferedReader(fileReader);
         input.readLine();
@@ -21,21 +21,21 @@ public class Mitjana {
             if (null == linia) break;
             String[] valorsString = linia.split(",");
             double suma = 0;
-            int count = 0;
+            int nNotes = 0;
             for (int i = 1; i < valorsString.length; i++) {
-                count++;
+                nNotes++;
                 if (valorsString[i].equals("NP")) continue;
                 int numero = Integer.parseInt(valorsString[i]);
                 suma += numero;
             }
-            if (count > 0) { // Solo procesar si hay notas válidas
-                double total = suma / count;
+            if (nNotes > 0) {
+                double total = suma / nNotes;
                 System.out.printf("%s (%.2f)\n", valorsString[0], total);
-                numStudents++;
+                numAlumnes++;
             } 
         }
-        if (numStudents == 0) {
-            System.out.println("El fitxer notes.csv no conté cap nota.");
+        if (numAlumnes == 0) {
+            System.out.println("El fitxer " + fitxer + " no conté cap nota.");
         }
         input.close();
     }
