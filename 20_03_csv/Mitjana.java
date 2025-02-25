@@ -11,8 +11,7 @@ import java.io.IOException;
 public class Mitjana {
     public static void main(String[] args) throws IOException {
         //ARGUMENT opcional AMB EL NOMBRE DE NOTES
-        int nNotesPorDefecto = 6;
-        int nNotes = nNotesPorDefecto;
+        int nNotes = 6;
         if (args.length > 0) { //si hi ha un argument
             nNotes = Integer.parseInt(args[0]);
             if (nNotes <= 0) {
@@ -20,6 +19,9 @@ public class Mitjana {
                 return;
             }
         }
+         if (args.length > 1) {
+            System.out.println("error");
+         }
         String fitxer = "notes.csv";
         int numAlumnes = 0;
         FileReader fileReader = new FileReader(fitxer);
@@ -30,18 +32,19 @@ public class Mitjana {
             String linia = input.readLine();
             if (null == linia) break;
             String[] valorsString = linia.split(",");
+            String nom = valorsString[0];
             if (valorsString.length < 2) continue;
             double suma = 0;
             int contador = 0;
-            for (int i = 1; i < valorsString.length; i++) {
+            for (int i = 1; i < valorsString.length + 1; i++) {
                 contador++;
                 if (valorsString[i].equals("NP")) continue;
                 int numero = Integer.parseInt(valorsString[i]);
                 suma += numero;
             }
             if (contador > 0) {
-                double total = suma / contador;
-                System.out.printf("%s (%.2f)\n", valorsString[0], total);
+                double total = suma / nNotes;
+                System.out.printf("%s (%.2f)\n", nom, total);
                 numAlumnes++;
             } 
         }
