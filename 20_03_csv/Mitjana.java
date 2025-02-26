@@ -46,7 +46,7 @@ public class Mitjana {
                 contador++;
             }
             if (contador > 0) {
-                double total = suma / nNotes;
+                double total = suma / contador;
                 System.out.printf("%s (%.2f)\n", nom, total);
                 numAlumnes++;
             } 
