@@ -12,18 +12,18 @@ public class Mitjana {
     public static void main(String[] args) throws IOException {
         //ARGUMENT opcional AMB EL NOMBRE DE NOTES
         int nNotes = 6;
-        if (args.length > 0) { //si hi ha un argument
-            String arg = args[0].trim();
-            if (!esNumeroPositivo(arg)) {
-                System.out.println("El nombre de notes ha de ser un enter positiu.");
-                return;
-            }
-            nNotes = Integer.parseInt(arg);
-        }
-         if (args.length > 1) {
+        if (args.length > 1) {
             System.out.println("error");
             return;
          }
+        if (args.length == 1) { //si hi ha un argument
+            String arg = args[0].trim();
+            if (esNumeroPositivo(arg)) {
+                nNotes = Integer.parseInt(arg);
+            }
+    
+        }
+
         String fitxer = "notes.csv";
         int numAlumnes = 0;
         FileReader fileReader = new FileReader(fitxer);
