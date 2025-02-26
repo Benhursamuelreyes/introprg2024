@@ -18,7 +18,7 @@ public class Mitjana {
          }
         if (args.length == 1) {
             String arg = args[0].trim();
-            if (esNumeroPositivo(arg)) {
+            if (esEnter(arg)) {
                 System.out.println("Error: L'argument ha de ser un número enter positiu.");
                 return;
             }
@@ -28,7 +28,6 @@ public class Mitjana {
                 return;
             }
         }
-
         String fitxer = "notes.csv";
         int numAlumnes = 0;
         FileReader fileReader = new FileReader(fitxer);
@@ -65,16 +64,27 @@ public class Mitjana {
         }
         input.close();
     }
-    public static boolean esNumeroPositivo(String str) {
-        if (str == null || str.isEmpty()) return false;
-
-        for (int i = 0; i < str.length(); i++) {
-            if (!Character.isDigit(str.charAt(i))) {
+    public static boolean esEnter(String entrada) {
+        if (entrada == null) {
+            return false;
+        }
+        if (entrada.isEmpty()) {
+            return false;
+        }
+        int inicio = 0;
+        char primerCaracter = entrada.charAt(0);
+        if (primerCaracter == '+' || primerCaracter == '-') {
+            inicio = 1;
+            //signe sense digits? "+" o "-"?
+            if (entrada.equals("+") || entrada.equals("-")) {
                 return false;
             }
         }
-
-        // Asegurarse de que el número sea mayor que cero
-        return Integer.parseInt(str) > 0;
+        for (int i = inicio; i < entrada.length(); i++) {
+            if (!Character.isDigit(entrada.charAt(i))) {
+                return false;
+            }
+        }
+        return true;
     }
 }
