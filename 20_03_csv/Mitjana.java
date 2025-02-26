@@ -4,6 +4,8 @@
  * més o menys estudiants i notes.
  */
 
+import static java.lang.Integer.parseInt;
+
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
@@ -22,7 +24,7 @@ public class Mitjana {
                 System.out.println("Error: L'argument ha de ser un número enter positiu.");
                 return;
             }
-            nNotes = Integer.parseInt(arg);
+            nNotes = parseInt(arg);
             if (nNotes <= 1) {
                 System.out.println("Com a mínim 2 exàmens.");
                 return;
@@ -52,7 +54,7 @@ public class Mitjana {
             for (int i = 1; i < Math.min(valorsString.length, nNotes  + 1); i++) {
                 String nota = valorsString[i].trim();
                 if (valorsString[i].equals("NP") || valorsString[i].isEmpty()) continue;
-                int numero = Integer.parseInt(nota);
+                int numero = parseInt(nota);
                 suma += numero;
             }
             double total = (nNotes > 0) ? suma / nNotes : 0.0;
