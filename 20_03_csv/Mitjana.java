@@ -15,17 +15,19 @@ public class Mitjana {
         if (args.length > 1) {
             System.out.println("error");
             return;
-        }
+         }
         if (args.length == 1) {
             String arg = args[0].trim();
-            if (!esEnter(arg)) {
+            if (esNumeroPositivo(arg)) {
                 nNotes = Integer.parseInt(arg);
+                 if (nNotes <= 1) {
+                    System.out.println("Com a mínim 2 exàmens.");
+                    return;
+                }
             }
-            if (nNotes <= 1) {
-                System.out.println("Com a mínim 2 exàmens.");
-                return;
-            }
+           
         }
+
         String fitxer = "notes.csv";
         int numAlumnes = 0;
         FileReader fileReader = new FileReader(fitxer);
@@ -53,7 +55,7 @@ public class Mitjana {
                 int numero = Integer.parseInt(nota);
                 suma += numero;
             }
-            double total = (nNotes > 0) ? suma / nNotes : 0.0;
+            double total = suma / nNotes;
             System.out.printf("%s (%.2f)\n", nom, total);
             numAlumnes++;
         }
@@ -62,24 +64,16 @@ public class Mitjana {
         }
         input.close();
     }
-    public static boolean esEnter(String entrada) {
-        if (entrada == null || entrada.isEmpty()){
-            return false;
-        }
-        int inicio = 0;
-        char primerCaracter = entrada.charAt(0);
-        if (primerCaracter == '+' || primerCaracter == '-') {
-            inicio = 1;
-            //signe sense digits? "+" o "-"?
-            if (entrada.equals("+") || entrada.equals("-")) {
+    public static boolean esNumeroPositivo(String str) {
+        if (str == null || str.isEmpty()) return false;
+
+        for (int i = 0; i < str.length(); i++) {
+            if (!Character.isDigit(str.charAt(i))) {
                 return false;
             }
         }
-        for (int i = inicio; i < entrada.length(); i++) {
-            if (!Character.isDigit(entrada.charAt(i))) {
-                return false;
-            }
-        }
-        return true;
+
+        // Asegurarse de que el número sea mayor que cero
+        return Integer.parseInt(str) > 0;
     }
 }
