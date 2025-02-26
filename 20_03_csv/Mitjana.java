@@ -35,12 +35,13 @@ public class Mitjana {
             linia = linia.trim(); 
             if (linia.isEmpty()) continue;
             String[] valorsString = linia.split(",");
-            if (valorsString.length < 2) {
+            if (valorsString.length < 2 ) {
                 double total = 0.0;
                 System.out.printf("%s (%.2f)\n", valorsString[0], total);
                 numAlumnes++;
                 continue;
             }
+            if (valorsString[0].trim().isEmpty()) continue;
             String nom = valorsString[0].trim();
             double suma = 0;
             for (int i = 1; i < Math.min(valorsString.length, nNotes  + 1); i++) {
