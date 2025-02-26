@@ -38,19 +38,14 @@ public class Mitjana {
             }
             String nom = valorsString[0];
             double suma = 0;
-            int contador = 0;
             for (int i = 1; i < Math.min(valorsString.length,nNotes  + 1); i++) {
-                
                 if (valorsString[i].equals("NP") || valorsString[i].isEmpty()) continue;
                 int numero = Integer.parseInt(valorsString[i]);
                 suma += numero;
-                contador++;
             }
-            if (contador > 0) {
-                double total = suma / contador;
-                System.out.printf("%s (%.2f)\n", nom, total);
-                numAlumnes++;
-            } 
+            double total = suma / nNotes;
+            System.out.printf("%s (%.2f)\n", nom, total);
+            numAlumnes++;
         }
         if (numAlumnes == 0) {
             System.out.println("El fitxer " + fitxer + " no conté cap nota.");
