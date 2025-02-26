@@ -21,13 +21,11 @@ public class Mitjana {
             if (esNumeroPositivo(arg)) {
                 nNotes = Integer.parseInt(arg);
             }
-            
-            if (nNotes <= 1) {
-                System.out.println("Com a mínim 2 exàmens.");
-                return;
-            }
         }
-
+    if (nNotes <= 1) {
+            System.out.println("Com a mínim 2 exàmens.");
+            return;
+        }
         String fitxer = "notes.csv";
         int numAlumnes = 0;
         FileReader fileReader = new FileReader(fitxer);
