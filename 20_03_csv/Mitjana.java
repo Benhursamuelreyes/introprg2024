@@ -15,52 +15,55 @@ public class Mitjana {
         if (args.length > 1) {
             System.out.println("error");
             return;
-        }
+         }
         if (args.length == 1) {
             String arg = args[0].trim();
             if (esNumeroPositivo(arg)) {
-                nNotes = Integer.parseInt(arg);
+                System.out.println("Error: L'argument ha de ser un número enter positiu.");
+                return;
+            }
+            nNotes = Integer.parseInt(arg);
+            if (nNotes <= 1) {
+                System.out.println("Com a mínim 2 exàmens.");
+                return;
             }
         }
-        if (!(nNotes <= 1)) {
-            String fitxer = "notes.csv";
-            int numAlumnes = 0;
-            FileReader fileReader = new FileReader(fitxer);
-            BufferedReader input = new BufferedReader(fileReader);
-            input.readLine();
-            System.out.println("Càlcul de la mitjana de notes per " + nNotes + " exàmens");
-            while (true) {
-                String linia = input.readLine();
-                if (null == linia) break;
-                linia = linia.trim(); 
-                if (linia.isEmpty()) continue;
-                String[] valorsString = linia.split(",");
-                if (valorsString.length < 2 ) {
-                    double total = 0.0;
-                    System.out.printf("%s (%.2f)\n", valorsString[0], total);
-                    numAlumnes++;
-                    continue;
-                }
-                if (valorsString[0].trim().isEmpty()) continue;
-                String nom = valorsString[0].trim();
-                double suma = 0;
-                for (int i = 1; i < Math.min(valorsString.length, nNotes  + 1); i++) {
-                    String nota = valorsString[i].trim();
-                    if (valorsString[i].equals("NP") || valorsString[i].isEmpty()) continue;
-                    int numero = Integer.parseInt(nota);
-                    suma += numero;
-                }
-                double total = suma / nNotes;
-                System.out.printf("%s (%.2f)\n", nom, total);
+
+        String fitxer = "notes.csv";
+        int numAlumnes = 0;
+        FileReader fileReader = new FileReader(fitxer);
+        BufferedReader input = new BufferedReader(fileReader);
+        input.readLine();
+        System.out.println("Càlcul de la mitjana de notes per " + nNotes + " exàmens");
+        while (true) {
+            String linia = input.readLine();
+            if (null == linia) break;
+            linia = linia.trim(); 
+            if (linia.isEmpty()) continue;
+            String[] valorsString = linia.split(",");
+            if (valorsString.length < 2 ) {
+                double total = 0.0;
+                System.out.printf("%s (%.2f)\n", valorsString[0], total);
                 numAlumnes++;
+                continue;
             }
-            if (numAlumnes == 0) {
-                System.out.println("El fitxer " + fitxer + " no conté cap nota.");
+            if (valorsString[0].trim().isEmpty()) continue;
+            String nom = valorsString[0].trim();
+            double suma = 0;
+            for (int i = 1; i < Math.min(valorsString.length, nNotes  + 1); i++) {
+                String nota = valorsString[i].trim();
+                if (valorsString[i].equals("NP") || valorsString[i].isEmpty()) continue;
+                int numero = Integer.parseInt(nota);
+                suma += numero;
             }
-            input.close();
-        } else {
-            System.out.println("Com a mínim 2 exàmens.");
+            double total = suma / nNotes;
+            System.out.printf("%s (%.2f)\n", nom, total);
+            numAlumnes++;
         }
+        if (numAlumnes == 0) {
+            System.out.println("El fitxer " + fitxer + " no conté cap nota.");
+        }
+        input.close();
     }
     public static boolean esNumeroPositivo(String str) {
         if (str == null || str.isEmpty()) return false;
