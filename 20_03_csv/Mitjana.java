@@ -19,7 +19,7 @@ public class Mitjana {
         if (args.length == 1) {
             if (esNumeroPositivo(args[0])) {
                 nNotes = Integer.parseInt(args[0]);
-                 if (nNotes <= 1) {
+                 if (nNotes < 2) {
                     System.out.println("Com a mínim 2 exàmens.");
                     return;
                 }
