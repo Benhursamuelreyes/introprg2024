@@ -34,6 +34,9 @@ public class Mitjana {
             if (null == linia) break;
             String[] valorsString = linia.split(",");
             if (valorsString.length < 2) {
+                double total = 0.0;
+                System.out.printf("%s (%.2f)\n", valorsString[0], total);
+                numAlumnes++;
                 continue;
             }
             String nom = valorsString[0];
