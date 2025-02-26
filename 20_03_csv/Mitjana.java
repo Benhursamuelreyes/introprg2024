@@ -45,8 +45,9 @@ public class Mitjana {
             String nom = valorsString[0].trim();
             double suma = 0;
             for (int i = 1; i < Math.min(valorsString.length, nNotes  + 1); i++) {
+                String nota = valorsString[i].trim();
                 if (valorsString[i].equals("NP") || valorsString[i].isEmpty()) continue;
-                int numero = Integer.parseInt(valorsString[i]);
+                int numero = Integer.parseInt(nota);
                 suma += numero;
             }
             double total = suma / nNotes;
