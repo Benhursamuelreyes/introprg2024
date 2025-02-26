@@ -13,11 +13,12 @@ public class Mitjana {
         //ARGUMENT opcional AMB EL NOMBRE DE NOTES
         int nNotes = 6;
         if (args.length > 0) { //si hi ha un argument
-            nNotes = Integer.parseInt(args[0]);
-            if (nNotes <= 0) {
+            String arg = args[0].trim();
+            if (!esNumeroPositivo(arg)) {
                 System.out.println("El nombre de notes ha de ser un enter positiu.");
                 return;
             }
+            nNotes = Integer.parseInt(arg);
         }
          if (args.length > 1) {
             System.out.println("error");
@@ -58,5 +59,17 @@ public class Mitjana {
             System.out.println("El fitxer " + fitxer + " no conté cap nota.");
         }
         input.close();
+    }
+    public static boolean esNumeroPositivo(String str) {
+        if (str == null || str.isEmpty()) return false;
+
+        for (int i = 0; i < str.length(); i++) {
+            if (!Character.isDigit(str.charAt(i))) {
+                return false;
+            }
+        }
+
+        // Asegurarse de que el número sea mayor que cero
+        return Integer.parseInt(str) > 0;
     }
 }
