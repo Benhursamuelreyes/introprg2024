@@ -40,10 +40,10 @@ public class Mitjana {
             double suma = 0;
             int contador = 0;
             for (int i = 1; i < Math.min(valorsString.length,nNotes  + 1); i++) {
+                contador++;
                 if (valorsString[i].equals("NP")) continue;
                 int numero = Integer.parseInt(valorsString[i]);
                 suma += numero;
-                contador++;
             }
             if (contador > 0) {
                 double total = suma / contador;
