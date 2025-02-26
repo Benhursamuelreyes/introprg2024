@@ -65,8 +65,7 @@ public class Mitjana {
             }
             // Només divideix per les notes reals
             double total = (numNotesReal > 0) ? suma / numNotesReal : 0.0;
-            String indicador = (numNotesReal < nNotes) ? "→ " : "   ";
-            System.out.printf("%s%s (%.2f)%n", indicador, nom, total);
+            System.out.printf("%s%s (%.2f)%n", nom, total);
             numAlumnes++;
         }
         if (numAlumnes == 0) {
