@@ -16,12 +16,14 @@ public class Mitjana {
             System.out.println("error");
             return;
          }
-        if (args.length == 1) { //si hi ha un argument
+        if (args.length == 1) {
             String arg = args[0].trim();
             if (esNumeroPositivo(arg)) {
                 nNotes = Integer.parseInt(arg);
+                if (nNotes == 1) {
+                    System.out.println("Com a mínim 2 exàmens.");
+                }
             }
-    
         }
 
         String fitxer = "notes.csv";
