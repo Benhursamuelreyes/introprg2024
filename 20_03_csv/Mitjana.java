@@ -41,7 +41,7 @@ public class Mitjana {
             int contador = 0;
             for (int i = 1; i < Math.min(valorsString.length,nNotes  + 1); i++) {
                 contador++;
-                if (valorsString[i].equals("NP")) continue;
+                if (valorsString[i].equals("NP") && valorsString[i].isEmpty()) continue;
                 int numero = Integer.parseInt(valorsString[i]);
                 suma += numero;
             }
