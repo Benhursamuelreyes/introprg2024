@@ -15,12 +15,11 @@ public class Mitjana {
         if (args.length > 1) {
             System.out.println("error");
             return;
-         }
+        }
         if (args.length == 1) {
             String arg = args[0].trim();
             if (esNumeroPositivo(arg)) {
-                System.out.println("Error: L'argument ha de ser un número enter positiu.");
-                return;
+                nNotes = Integer.parseInt(arg);
             }
             nNotes = Integer.parseInt(arg);
             if (nNotes <= 1) {
