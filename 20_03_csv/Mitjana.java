@@ -22,6 +22,7 @@ public class Mitjana {
                 nNotes = Integer.parseInt(arg);
                 if (nNotes == 1) {
                     System.out.println("Com a mínim 2 exàmens.");
+                    return;
                 }
             }
         }
