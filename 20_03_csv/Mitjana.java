@@ -10,14 +10,15 @@ import java.io.IOException;
 
 public class Mitjana {
     public static void main(String[] args) throws IOException {
-        //ARGUMENT opcional AMB EL NOMBRE DE NOTES
+        // ARGUMENT opcional AMB EL NOMBRE DE NOTES
         int nNotes = 6;
         if (args.length > 1) {
             System.out.println("error");
             return;
-         }
+        }
         if (args.length == 1) {
             String arg = args[0].trim();
+            // Correcció: Només mostra l'error si NO és enter
             if (!esEnter(arg)) {
                 System.out.println("Error: L'argument ha de ser un número enter positiu.");
                 return;
@@ -32,15 +33,15 @@ public class Mitjana {
         int numAlumnes = 0;
         FileReader fileReader = new FileReader(fitxer);
         BufferedReader input = new BufferedReader(fileReader);
-        input.readLine();
+        input.readLine(); // Saltar la primera línia (capçalera)
         System.out.println("Càlcul de la mitjana de notes per " + nNotes + " exàmens");
         while (true) {
             String linia = input.readLine();
-            if (null == linia) break;
+            if (linia == null) break;
             linia = linia.trim(); 
             if (linia.isEmpty()) continue;
             String[] valorsString = linia.split(",");
-            if (valorsString.length < 2 ) {
+            if (valorsString.length < 2) {
                 double total = 0.0;
                 System.out.printf("%s (%.2f)\n", valorsString[0], total);
                 numAlumnes++;
@@ -49,14 +50,23 @@ public class Mitjana {
             if (valorsString[0].trim().isEmpty()) continue;
             String nom = valorsString[0].trim();
             double suma = 0;
-            for (int i = 1; i < Math.min(valorsString.length, nNotes  + 1); i++) {
+            int numNotesReal = 0;
+            // Comença a llegir les notes des de la segona posició
+            for (int i = 1; i < Math.min(valorsString.length, nNotes + 1); i++) {
                 String nota = valorsString[i].trim();
-                if (valorsString[i].equals("NP") || valorsString[i].isEmpty()) continue;
+                if (nota.equals("NP") || nota.isEmpty()) continue;
+                if (!esEnter(nota)) {
+                    System.out.println("Error: Format de nota invàlid per a l'alumne " + nom);
+                    return;
+                }
                 int numero = Integer.parseInt(nota);
                 suma += numero;
+                numNotesReal++; // Només compta si hi ha nota
             }
-            double total = (nNotes > 0) ? suma / nNotes : 0.0;
-            System.out.printf("%s (%.2f)\n", nom, total);
+            // Només divideix per les notes reals
+            double total = (numNotesReal > 0) ? suma / numNotesReal : 0.0;
+            String indicador = (numNotesReal < nNotes) ? "→ " : "   ";
+            System.out.printf("%s%s (%.2f)%n", indicador, nom, total);
             numAlumnes++;
         }
         if (numAlumnes == 0) {
@@ -65,22 +75,18 @@ public class Mitjana {
         input.close();
     }
     public static boolean esEnter(String entrada) {
-        if (entrada == null) {
+        if (entrada == null || entrada.isEmpty()) {
             return false;
         }
-        if (entrada.isEmpty()) {
-            return false;
-        }
-        int inicio = 0;
+        int inici = 0;
         char primerCaracter = entrada.charAt(0);
         if (primerCaracter == '+' || primerCaracter == '-') {
-            inicio = 1;
-            //signe sense digits? "+" o "-"?
-            if (entrada.equals("+") || entrada.equals("-")) {
+            inici = 1;
+            if (entrada.length() == 1) {
                 return false;
             }
         }
-        for (int i = inicio; i < entrada.length(); i++) {
+        for (int i = inici; i < entrada.length(); i++) {
             if (!Character.isDigit(entrada.charAt(i))) {
                 return false;
             }
@@ -88,3 +94,4 @@ public class Mitjana {
         return true;
     }
 }
+ 
