@@ -41,7 +41,7 @@ public class Mitjana {
                 numAlumnes++;
                 continue;
             }
-            String nom = valorsString[0];
+            String nom = valorsString[0].trim();
             double suma = 0;
             for (int i = 1; i < Math.min(valorsString.length, nNotes  + 1); i++) {
                 if (valorsString[i].equals("NP") || valorsString[i].isEmpty()) continue;
