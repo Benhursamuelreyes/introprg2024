@@ -21,26 +21,29 @@ public class Mitjana {
         }
          if (args.length > 1) {
             System.out.println("error");
+            return;
          }
         String fitxer = "notes.csv";
         int numAlumnes = 0;
         FileReader fileReader = new FileReader(fitxer);
         BufferedReader input = new BufferedReader(fileReader);
         input.readLine();
-        System.out.println("Càlcul de la mitjana de notes per 6 exàmens");
+        System.out.println("Càlcul de la mitjana de notes per " + nNotes + " exàmens");
         while (true) {
             String linia = input.readLine();
             if (null == linia) break;
             String[] valorsString = linia.split(",");
+            if (valorsString.length < 2) {
+                continue;
+            }
             String nom = valorsString[0];
-            if (valorsString.length < 2) continue;
             double suma = 0;
             int contador = 0;
-            for (int i = 1; i < valorsString.length + 1; i++) {
-                contador++;
+            for (int i = 1; i < Math.min(valorsString.length,nNotes  + 1); i++) {
                 if (valorsString[i].equals("NP")) continue;
                 int numero = Integer.parseInt(valorsString[i]);
                 suma += numero;
+                contador++;
             }
             if (contador > 0) {
                 double total = suma / nNotes;
