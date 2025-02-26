@@ -32,6 +32,8 @@ public class Mitjana {
         while (true) {
             String linia = input.readLine();
             if (null == linia) break;
+            linia = linia.trim(); 
+            if (linia.isEmpty()) continue;
             String[] valorsString = linia.split(",");
             if (valorsString.length < 2) {
                 double total = 0.0;
