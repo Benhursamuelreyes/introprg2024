@@ -41,7 +41,10 @@ public class Mitjana {
             linia = linia.trim(); 
             if (linia.isEmpty()) continue;
             String[] valorsString = linia.split(",");
-            if (valorsString.length < 2 || valorsString[0].trim().isEmpty()) {
+            if (valorsString.length < 2 ) {
+                double total = 0.0;
+                System.out.printf("%s (%.2f)\n", valorsString[0], total);
+                numAlumnes++;
                 continue;
             }
             if (valorsString[0].trim().isEmpty()) continue;
