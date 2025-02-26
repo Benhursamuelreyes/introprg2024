@@ -20,7 +20,6 @@ public class Mitjana {
             String arg = args[0].trim();
             if (!esEnter(arg)) {
                 nNotes = Integer.parseInt(arg);
-                return;
             }
             if (nNotes <= 1) {
                 System.out.println("Com a mínim 2 exàmens.");
