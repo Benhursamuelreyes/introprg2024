@@ -17,15 +17,13 @@ public class Mitjana {
             return;
          }
         if (args.length == 1) {
-            String arg = args[0].trim();
-            if (esNumeroPositivo(arg)) {
-                nNotes = Integer.parseInt(arg);
+            if (esNumeroPositivo(args[0])) {
+                nNotes = Integer.parseInt(args[0]);
                  if (nNotes <= 1) {
                     System.out.println("Com a mínim 2 exàmens.");
                     return;
                 }
             }
-           
         }
 
         String fitxer = "notes.csv";
