@@ -20,10 +20,11 @@ public class Mitjana {
             String arg = args[0].trim();
             if (esNumeroPositivo(arg)) {
                 nNotes = Integer.parseInt(arg);
-                if (nNotes == 1 || nNotes == 0) {
-                    System.out.println("Com a mínim 2 exàmens.");
-                    return;
-                }
+                
+            }
+            if (nNotes <= 1) {
+                System.out.println("Com a mínim 2 exàmens.");
+                return;
             }
         }
 
