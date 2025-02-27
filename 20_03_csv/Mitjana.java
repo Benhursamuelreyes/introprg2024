@@ -22,49 +22,56 @@ public class Mitjana {
                 int argValue = Integer.parseInt(arg);
                 if (argValue < 2) {
                     System.out.println("Com a mínim 2 exàmens.");
-                    return; 
+                    return;
+                } else {
+                    nNotes = argValue;
+                    String fitxer = "notes.csv";
+                    int numAlumnes = 0;
+                    FileReader fileReader = new FileReader(fitxer);
+                    BufferedReader input = new BufferedReader(fileReader);
+                    input.readLine();
+                    System.out.println("Càlcul de la mitjana de notes per " + nNotes + " exàmens");
+                    while (true) {
+                        String linia = input.readLine();
+                        if (null == linia)
+                            break;
+                        linia = linia.trim();
+                        if (linia.isEmpty())
+                            continue;
+                        String[] valorsString = linia.split(",");
+                        if (valorsString.length < 2) {
+                            double total = 0.0;
+                            System.out.printf("%s (%.2f)\n", valorsString[0], total);
+                            numAlumnes++;
+                            continue;
+                        }
+                        if (valorsString[0].trim().isEmpty())
+                            continue;
+                        String nom = valorsString[0].trim();
+                        double suma = 0;
+                        for (int i = 1; i < Math.min(valorsString.length, nNotes + 1); i++) {
+                            String nota = valorsString[i].trim();
+                            if (valorsString[i].equals("NP") || valorsString[i].isEmpty())
+                                continue;
+                            int numero = Integer.parseInt(nota);
+                            suma += numero;
+                        }
+                        double total = suma / nNotes;
+                        System.out.printf("%s (%.2f)\n", nom, total);
+                        numAlumnes++;
+                    }
+                    if (numAlumnes == 0) {
+                        System.out.println("El fitxer " + fitxer + " no conté cap nota.");
+                    }
+                    input.close();
                 }
-                nNotes = argValue;
             }
         }
-        String fitxer = "notes.csv";
-        int numAlumnes = 0;
-        FileReader fileReader = new FileReader(fitxer);
-        BufferedReader input = new BufferedReader(fileReader);
-        input.readLine();
-        System.out.println("Càlcul de la mitjana de notes per " + nNotes + " exàmens");
-        while (true) {
-            String linia = input.readLine();
-            if (null == linia) break;
-            linia = linia.trim(); 
-            if (linia.isEmpty()) continue;
-            String[] valorsString = linia.split(",");
-            if (valorsString.length < 2 ) {
-                double total = 0.0;
-                System.out.printf("%s (%.2f)\n", valorsString[0], total);
-                numAlumnes++;
-                continue;
-            }
-            if (valorsString[0].trim().isEmpty()) continue;
-            String nom = valorsString[0].trim();
-            double suma = 0;
-            for (int i = 1; i < Math.min(valorsString.length, nNotes  + 1); i++) {
-                String nota = valorsString[i].trim();
-                if (valorsString[i].equals("NP") || valorsString[i].isEmpty()) continue;
-                int numero = Integer.parseInt(nota);
-                suma += numero;
-            }
-            double total = suma / nNotes;
-            System.out.printf("%s (%.2f)\n", nom, total);
-            numAlumnes++;
-        }
-        if (numAlumnes == 0) {
-            System.out.println("El fitxer " + fitxer + " no conté cap nota.");
-        }
-        input.close();
     }
+
     public static boolean esEnter(String endrada) {
-        if (endrada == null || endrada.isEmpty()) return false;
+        if (endrada == null || endrada.isEmpty())
+            return false;
 
         for (int i = 0; i < endrada.length(); i++) {
             if (!Character.isDigit(endrada.charAt(i))) {
