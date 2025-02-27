@@ -25,8 +25,6 @@ public class Mitjana {
                     return; 
                 }
                 nNotes = argValue;
-            } else {
-                System.out.println("Error: L'argument ha de ser un número enter positiu.");
             }
         }
         String fitxer = "notes.csv";
