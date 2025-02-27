@@ -17,8 +17,9 @@ public class Mitjana {
             return;
         }
         if (args.length == 1) {
-            if (esEnter(args[0])) {
-                nNotes = Integer.parseInt(args[0]);
+            if (!esEnter(args[0])) {
+                System.out.println("Error");
+                return;
             }
             int argValue = Integer.parseInt(args[0]);
             if (argValue < 2) {
