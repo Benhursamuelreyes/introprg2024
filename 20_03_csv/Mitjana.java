@@ -15,11 +15,10 @@ public class Mitjana {
         if (args.length > 1) {
             System.out.println("error");
             return;
-        }
-        if (args.length == 1) {
-            String arg = args[0].trim();
-            if (esEnter(arg)) {
-                int argValue = Integer.parseInt(arg);
+        } else {
+            String q = args[0].strip();
+            if (esEnter(q)) {
+                int argValue = Integer.parseInt(q);
                 if (argValue < 2) {
                     System.out.println("Com a mínim 2 exàmens.");
                     return;
