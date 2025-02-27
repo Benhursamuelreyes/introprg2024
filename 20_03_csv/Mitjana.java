@@ -17,11 +17,11 @@ public class Mitjana {
             return;
          }
         if (args.length == 1) {
-            if (esNumeroPositivo(args[0])) {
+            if (!esEnter(args[0])) {
                 nNotes = Integer.parseInt(args[0]);
             }
         }
-        if (nNotes <= 0 || nNotes == 1) {
+        if (nNotes < 2) {
             System.out.println("Com a mínim 2 exàmens.");
             return;
         }
@@ -61,16 +61,27 @@ public class Mitjana {
         }
         input.close();
     }
-    public static boolean esNumeroPositivo(String str) {
-        if (str == null || str.isEmpty()) return false;
-
-        for (int i = 0; i < str.length(); i++) {
-            if (!Character.isDigit(str.charAt(i))) {
+    public static boolean esEnter(String entrada) {
+        if (entrada == null) {
+            return false;
+        }
+        if (entrada.isEmpty()) {
+            return false;
+        }
+        int inicio = 0;
+        char primerCaracter = entrada.charAt(0);
+        if (primerCaracter == '+' || primerCaracter == '-') {
+            inicio = 1;
+            //signe sense digits? "+" o "-"?
+            if (entrada.equals("+") || entrada.equals("-")) {
                 return false;
             }
         }
-
-        // Asegurarse de que el número sea mayor que cero
-        return Integer.parseInt(str) > 0;
+        for (int i = inicio; i < entrada.length(); i++) {
+            if (!Character.isDigit(entrada.charAt(i))) {
+                return false;
+            }
+        }
+        return true;
     }
 }
