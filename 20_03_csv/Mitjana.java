@@ -10,20 +10,22 @@ import java.io.IOException;
 
 public class Mitjana {
     public static void main(String[] args) throws IOException {
-        //ARGUMENT opcional AMB EL NOMBRE DE NOTES
+
         int nNotes = 6;
         if (args.length > 1) {
             System.out.println("error");
             return;
-         }
-        if (args.length == 1) {
-            if (esEnter(args[0])) {
-                nNotes = Integer.parseInt(args[0]);
-            }
         }
-        if (nNotes < 2) {
-            System.out.println("Com a mínim 2 exàmens.");
-            return;
+        if (args.length == 1) {
+            if (!esEnter(args[0])) {
+                System.out.println("Error: L'argument ha de ser un número enter positiu.");
+                return;
+            }
+            nNotes = Integer.parseInt(args[0]);
+            if (nNotes < 2) {
+                System.out.println("Com a mínim 2 exàmens.");
+                return;
+            }
         }
         String fitxer = "notes.csv";
         int numAlumnes = 0;
