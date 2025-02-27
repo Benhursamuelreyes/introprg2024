@@ -20,10 +20,12 @@ public class Mitjana {
             if (esEnter(args[0])) {
                 nNotes = Integer.parseInt(args[0]);
             }
-        }
-        if (nNotes < 2) {
-            System.out.println("Com a mínim 2 exàmens.");
-            return;
+            int argValue = Integer.parseInt(args[0]);
+            if (argValue < 2) {
+                System.out.println("Com a mínim 2 exàmens.");
+                return;
+            }
+            nNotes = argValue;
         }
         String fitxer = "notes.csv";
         int numAlumnes = 0;
