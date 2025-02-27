@@ -17,7 +17,7 @@ public class Mitjana {
             return;
          }
         if (args.length == 1) {
-            if (!esEnter(args[0])) {
+            if (esEnter(args[0])) {
                 nNotes = Integer.parseInt(args[0]);
             }
         }
@@ -61,27 +61,16 @@ public class Mitjana {
         }
         input.close();
     }
-    public static boolean esEnter(String entrada) {
-        if (entrada == null) {
-            return false;
-        }
-        if (entrada.isEmpty()) {
-            return false;
-        }
-        int inicio = 0;
-        char primerCaracter = entrada.charAt(0);
-        if (primerCaracter == '+' || primerCaracter == '-') {
-            inicio = 1;
-            //signe sense digits? "+" o "-"?
-            if (entrada.equals("+") || entrada.equals("-")) {
+    public static boolean esEnter(String endrada) {
+        if (endrada == null || endrada.isEmpty()) return false;
+
+        for (int i = 0; i < endrada.length(); i++) {
+            if (!Character.isDigit(endrada.charAt(i))) {
                 return false;
             }
         }
-        for (int i = inicio; i < entrada.length(); i++) {
-            if (!Character.isDigit(entrada.charAt(i))) {
-                return false;
-            }
-        }
-        return true;
+
+        // Asegurarse de que el número sea mayor que cero
+        return Integer.parseInt(endrada) > 0;
     }
 }
