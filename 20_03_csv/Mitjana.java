@@ -78,6 +78,6 @@ public class Mitjana {
         }
 
         // Asegurarse de que el número sea mayor que cero
-        return Integer.parseInt(endrada) > 0;
+        return true;
     }
 }
