@@ -100,9 +100,9 @@ Respecte la línia 5:
 
 * la variable és: renat
 
-* la referència és: XXX
+* la referència és: GatRenat renat
 
-* la classe és: XX
+* la classe és: GatRenat
 
 Pregunta 9. ``vides`` i variables globals
 =========================================
@@ -110,6 +110,10 @@ Pregunta 9. ``vides`` i variables globals
 Les diferències presenta la variable ``vides`` respecte les 
 *variables globals* són:
 
-1. XXX
+1. Àmbit (Scope):
+    vides és una variable d'instància (pertany a cada objecte de la classe). Cada objecte té la seva pròpia còpia de vides.
+    Les variables globals (estàtiques) pertanyen a la classe mateixa i no a una instància específica. Tots els objectes comparteixen el mateix valor.
 
-2. XXX
+2. Modificabilitat:
+    vides pot ser modificada independentment per cada objecte.
+    Una variable global (estàtica) té el mateix valor per a tots els objectes de la classe, excepte si és marcat com a final.
