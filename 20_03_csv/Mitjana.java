@@ -12,7 +12,7 @@ public class Mitjana {
     public static void main(String[] args) throws IOException {
 
         int nNotes = 6;
-        if (args.length > 1) {
+        if (args.length > 1 || args.length < 1) {
             System.out.println("error");
             return;
         } else {
