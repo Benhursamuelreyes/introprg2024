@@ -17,18 +17,17 @@ public class Mitjana {
             return;
         }
         if (args.length == 1) {
-            if (!esEnter(args[0])) {
-                System.out.println("Error");
-                return;
+            String arg = args[0].trim();
+            if (!esEnter(arg)) {
+                System.out.println("Error: L'argument ha de ser un número enter positiu.");
             } else {
-                int argValue = Integer.parseInt(args[0]);
+                int argValue = Integer.parseInt(arg);
                 if (argValue < 2) {
                     System.out.println("Com a mínim 2 exàmens.");
-                    return;
+                    return; 
                 }
                 nNotes = argValue;
             }
-            
         }
         String fitxer = "notes.csv";
         int numAlumnes = 0;
