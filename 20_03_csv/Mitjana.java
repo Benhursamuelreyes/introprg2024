@@ -18,15 +18,15 @@ public class Mitjana {
         }
         if (args.length == 1) {
             String arg = args[0].trim();
-            if (!esEnter(arg)) {
-                System.out.println("Error: L'argument ha de ser un número enter positiu.");
-            } else {
+            if (esEnter(arg)) {
                 int argValue = Integer.parseInt(arg);
                 if (argValue < 2) {
                     System.out.println("Com a mínim 2 exàmens.");
                     return; 
                 }
                 nNotes = argValue;
+            } else {
+                System.out.println("Error: L'argument ha de ser un número enter positiu.");
             }
         }
         String fitxer = "notes.csv";
