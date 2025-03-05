@@ -23,7 +23,10 @@ public class Recorda {
         BufferedReader input = new BufferedReader(fileReader);
         while (true) {
             String llegir = input.readLine();
-            if (llegir == null) break;
+            if (llegir == null) {
+                System.out.println("El lloro no recorda res");
+                break;
+            }
             System.out.println("El lloro recorda: " + llegir);
         }
         System.out.println("Adéu");
