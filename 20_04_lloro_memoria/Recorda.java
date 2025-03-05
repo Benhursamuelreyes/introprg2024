@@ -18,7 +18,7 @@ public class Recorda {
         mostraRecords(cami);
     }
 
-    private static void mostraRecords(String cami) throws IOException {
+    public static void mostraRecords(String cami) throws IOException {
         FileReader fileReader = new FileReader(cami);
         BufferedReader input = new BufferedReader(fileReader);
         while (true) {
@@ -30,7 +30,7 @@ public class Recorda {
         input.close();
     }
 
-    private static void processaEntrada(String cami) throws IOException {
+    public static void processaEntrada(String cami) throws IOException {
         FileWriter fileWriter = new FileWriter(cami);
         BufferedWriter escribir = new BufferedWriter(fileWriter);
         while (true) {
