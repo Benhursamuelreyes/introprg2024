@@ -35,6 +35,7 @@ public class Recorda {
         BufferedWriter escribir = new BufferedWriter(fileWriter);
         int contador = 0;
         while (true) {
+            contador++;
             System.out.println("El lloro pregunta paraula:");
             String text = Entrada.readLine();
             if (text.isEmpty()) {
@@ -47,7 +48,6 @@ public class Recorda {
             System.out.println("El lloro registra: " + text);
             escribir.write(text);
             escribir.newLine();
-            contador++;
         }
 
         escribir.close();
