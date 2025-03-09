@@ -31,10 +31,10 @@ public class CercaAlumnes {
 
     public static void mostraAlumne(Alumne alumne) {
         System.out.println("Alumne: " + alumne.nom);
-        System.out.println(" - email: " + alumne.email);
-        System.out.println(" - edat: " + alumne.edat);
-        System.out.println(" - és oïent: " + (alumne.esOient ? "Sí" : "No"));
-        System.out.println(" - notes: " + notesACsv(alumne.notes));
+        System.out.println("- email: " + alumne.email);
+        System.out.println("- edat: " + alumne.edat);
+        System.out.println("- és oïent: " + (alumne.esOient ? "Sí" : "No"));
+        System.out.println("- notes: " + notesACsv(alumne.notes));
     }
 
     public static String alumneAString(Alumne alumne) {
@@ -45,8 +45,6 @@ public class CercaAlumnes {
                 notesACsv(alumne.notes));
     }
 
-    // converteix un array de notes a CSV
-    // Té en compte els valors NP com a -1
     public static String notesACsv(int[] notes) {
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < notes.length; i++) {
@@ -84,25 +82,23 @@ public class CercaAlumnes {
     }
 
     public static void main(String[] args) throws IOException {
-        // Assegura que hi ha el criteri de cerca
         if (args.length == 0) {
             System.out.println("Cal indicar un criteri de cerca.");
             return;
         }
         String criteri = args[0].toLowerCase();
 
-        // Obrir el fitxer i ignorar la línia de capçaleres
-        BufferedReader reader = new BufferedReader(new FileReader("alumnes.csv"));
-        reader.readLine(); // Ignora la primera línia (capçaleres)
+        FileReader fileReader = new FileReader("alumnes.csv");
+        BufferedReader input = new BufferedReader(fileReader);
+        input.readLine();
 
         String line;
         boolean trobat = false;
-        while ((line = reader.readLine()) != null) {
+        while ((line = input.readLine()) != null) {
             Alumne alumne = csvAAlumne(line);
             String nom = alumne.nom.toLowerCase();
             String email = alumne.email.split("@")[0].toLowerCase();
 
-            // Comprova si el criteri de cerca es troba dins del nom o el email
             if (nom.contains(criteri) || email.contains(criteri)) {
                 mostraAlumne(alumne);
                 trobat = true;
@@ -113,6 +109,6 @@ public class CercaAlumnes {
             System.out.println("No s'ha trobat cap alumne amb el criteri de cerca: " + criteri);
         }
 
-        reader.close();
+        input.close();
     }
 }
