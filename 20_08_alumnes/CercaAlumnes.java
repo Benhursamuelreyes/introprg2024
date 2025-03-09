@@ -106,7 +106,7 @@ public class CercaAlumnes {
         }
 
         if (!trobat) {
-            System.out.println("No s'ha trobat cap alumne amb el criteri de cerca: " + criteri);
+            System.out.println("No s'ha trobat cap alumne");
         }
 
         input.close();
