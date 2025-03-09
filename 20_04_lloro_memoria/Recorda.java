@@ -20,11 +20,16 @@ public class Recorda {
 
     public static void mostraRecords(String cami) throws IOException {
         FileReader fileReader = new FileReader(cami);
-        BufferedReader input = new BufferedReader(fileReader);
-        while (true) {
-            String llegir = input.readLine();
-            if (llegir == null) break;
-            System.out.println("El lloro recorda: " + llegir);
+            BufferedReader input = new BufferedReader(fileReader);
+        if (input.readLine() == null) {
+            System.out.println("El lloro no recorda res");
+        } else {
+            while (true) {
+                String llegir = input.readLine();
+                if (llegir == null)
+                    break;
+                System.out.println("El lloro recorda: " + llegir);
+            }
         }
         System.out.println("Adéu");
         input.close();
@@ -36,7 +41,8 @@ public class Recorda {
         while (true) {
             System.out.println("El lloro pregunta paraula:");
             String text = Entrada.readLine();
-            if (text.isEmpty()) break;
+            if (text.isEmpty())
+                break;
             System.out.println("El lloro registra: " + text);
             escribir.write(text);
             escribir.newLine();
