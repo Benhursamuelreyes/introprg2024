@@ -34,13 +34,12 @@ public class Recorda {
         input.close();
     }
 
-
     public static void processaEntrada(String cami) throws IOException {
         FileWriter fileWriter = new FileWriter(cami);
         BufferedWriter escribir = new BufferedWriter(fileWriter);
         while (true) {
             System.out.println("El lloro pregunta paraula:");
-            String text = Entrada.readLine();
+            String text = Entrada.readLine().trim();
             if (text.isEmpty())
                 break;
             System.out.println("El lloro registra: " + text);
