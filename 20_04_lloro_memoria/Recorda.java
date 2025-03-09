@@ -20,20 +20,20 @@ public class Recorda {
 
     public static void mostraRecords(String cami) throws IOException {
         FileReader fileReader = new FileReader(cami);
-            BufferedReader input = new BufferedReader(fileReader);
-        if (input.readLine() == null) {
+        BufferedReader input = new BufferedReader(fileReader);
+        boolean fitxerBuit = true;
+        String linia;
+        while ((linia = input.readLine()) != null) {
+            fitxerBuit = false;
+            System.out.println("El lloro recorda: " + linia);
+        }
+        if (fitxerBuit) {
             System.out.println("El lloro no recorda res");
-        } else {
-            while (true) {
-                String llegir = input.readLine();
-                if (llegir == null)
-                    break;
-                System.out.println("El lloro recorda: " + llegir);
-            }
         }
         System.out.println("Adéu");
         input.close();
     }
+
 
     public static void processaEntrada(String cami) throws IOException {
         FileWriter fileWriter = new FileWriter(cami);
