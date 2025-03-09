@@ -33,18 +33,10 @@ public class Recorda {
     public static void processaEntrada(String cami) throws IOException {
         FileWriter fileWriter = new FileWriter(cami);
         BufferedWriter escribir = new BufferedWriter(fileWriter);
-        int contador = 0;
         while (true) {
-            contador++;
             System.out.println("El lloro pregunta paraula:");
             String text = Entrada.readLine();
-            if (text.isEmpty()) {
-                break;
-            }
-            if (contador == 0) {
-                System.out.println("El lloro no recorda res");
-                break;
-            }
+            if (text.isEmpty()) break;
             System.out.println("El lloro registra: " + text);
             escribir.write(text);
             escribir.newLine();
