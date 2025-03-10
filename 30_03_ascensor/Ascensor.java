@@ -9,6 +9,6 @@ public class Ascensor {
     int pis = -1;
     public static void main(String[] args) {
         Ascensor ascensor = new Ascensor();
-        System.out.println("");
+        System.out.println("L'ascensor està a la planta " + ascensor.pis);
     }
 }
