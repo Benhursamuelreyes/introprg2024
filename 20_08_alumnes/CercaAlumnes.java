@@ -83,10 +83,7 @@ public class CercaAlumnes {
 
     public static void main(String[] args) throws IOException {
         if (args.length == 0) {
-            System.out.println("Cal indicar un criteri de cerca.");
-            if (System.getProperty("mostrarUs") != null && System.getProperty("mostrarUs").equals("true")) {
-                System.out.println("Ús: CercaAlumnes «criteri de cerca»");
-            }
+            System.out.println("Ús: CercaAlumnes «criteri de cerca»");
             return;
         }
         String criteri = args[0].toLowerCase();
