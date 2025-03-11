@@ -24,6 +24,10 @@ public class Ascensor {
         return true;
     }
     public static void main(String[] args) {
+        if (args.length != 1) {
+            System.out.println("Cal indicar un únic valor enter.");
+            return;
+        }
         if (!esEnter(args[0])) {
             System.out.println("Cal indicar un únic valor enter.");
             return;
