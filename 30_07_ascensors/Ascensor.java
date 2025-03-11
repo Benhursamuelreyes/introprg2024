@@ -6,6 +6,7 @@
 
 public class Ascensor {
     int pis = -1;
+    public String moviment;
     public static Ascensor[] creaAscensorsEnEscala(int quants) {
         Ascensor[] ascensors = new Ascensor[quants];
         for (int i = 0; i < quants; i++) {
