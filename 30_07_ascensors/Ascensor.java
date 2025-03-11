@@ -14,10 +14,21 @@ public class Ascensor {
         }
         return ascensors;
     }
-    public static void main(String[] args){
+    public static boolean esEnter(String endrada) {
+        if (endrada == null || endrada.isEmpty()) return false;
+        for (int i = 0; i < endrada.length(); i++) {
+            if (!Character.isDigit(endrada.charAt(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+    public static void main(String[] args) {
+        if (esEnter(args[0])) return;
         int quants = Integer.parseInt(args[0]);
         if (quants == 0) {
             System.out.println("Cal indicar un únic valor enter.");
+            return;
         }
         Ascensor[] ascensors = creaAscensorsEnEscala(quants);
         for (int i = 0; i < ascensors.length; i++) {
