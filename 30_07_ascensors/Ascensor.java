@@ -15,7 +15,7 @@ public class Ascensor {
         return ascensors;
     }
     public static void main(String[] args){
-        if (args.length != 1) {
+        if (args.length < 1) {
             System.out.println("Cal indicar un únic valor enter.");
             return;
         }
