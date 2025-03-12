@@ -200,4 +200,4 @@ Pregunta 9. Diferències amb els mòduls ja coneguts
 
 Els mòduls ``getVides()`` i ``setVides()`` tenen una definició
 lleugerament diferent als mòduls que hem declarat abans del tema de POO.
-En concret XXX
+En concret els mòduls getVides() i setVides() són una forma més estructurada i segura de gestionar l'accés i la modificació de les dades
