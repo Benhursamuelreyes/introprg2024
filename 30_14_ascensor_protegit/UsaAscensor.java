@@ -26,11 +26,9 @@
         System.out.println("Pis inicial: " + ascensor.getPis());
         System.out.println("Moviment inicial: " + ascensor.getMoviment());
         if (args.length >= 1) {
-            if (esEnter(args[0])) { // Verificar si el primer argumento es un número entero
+            if (esEnter(args[0])) {
                 int nouPis = Integer.parseInt(args[0]);
                 ascensor.setPis(nouPis);
-            } else {
-                System.out.println("Error: El primer argument ha de ser un número enter.");
             }
         }
         if (args.length >= 2) {
