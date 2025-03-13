@@ -14,7 +14,7 @@ public class GatRenat {
         return posicio;
     }
     public void setPosicio(String canviarPosicio) {
-        if (canviarPosicio.equals("estirat") || canviarPosicio.equals("assegut") || canviarPosicio.equals("dret") || !canviarPosicio.isEmpty()) {
+        if (canviarPosicio.equals("estirat") || canviarPosicio.equals("assegut") || canviarPosicio.equals("dret")) {
             posicio = canviarPosicio;
         }
     }
