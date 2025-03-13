@@ -5,7 +5,9 @@ public class Ascensor {
         return pis;
     }
     public void setPis(int nouPis) {
-        nouPis = pis;
+        if (nouPis >= -1 && nouPis <= 10) {
+            pis = nouPis;
+        }
     }
     public String getMoviment() {
         return moviment;
