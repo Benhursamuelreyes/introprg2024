@@ -17,9 +17,14 @@ public class GatRenat {
         if (nouPosicio.equals("dret") || nouPosicio.equals("assegut") || nouPosicio.equals("estirat")) {
             posicio = nouPosicio.toLowerCase();
         }
-
     }
     public void setVides(int nouVides) {
         vides = nouVides;
+    }
+    public String getPosicio() {
+        return posicio;
+    }
+    public int getVides() {
+        return vides;
     }
 }
