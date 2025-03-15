@@ -1,29 +1,44 @@
 public class GatRenat {
-    private String estat;
-    public GatRenat() {
-        estat = "estirat";
+    private int vides = 7;
+    private String posicio = "estirat";
+
+    public int getVides() {
+        return vides;
+    }
+    public void setVides(int novesVides) {
+        if (novesVides >= 0) {
+            vides = novesVides;
+        }
+    }
+    public String getPosicio() {
+        return posicio;
+    }
+    public void setPosicio(String canviarPosicio) {
+        if (canviarPosicio.equals("estirat") || canviarPosicio.equals("assegut") || canviarPosicio.equals("dret")) {
+            posicio = canviarPosicio;
+        }
     }
     public String aixecat() {
-        if (estat.equals("aixecat")) {
+        if (posicio.equals("aixecat")) {
             return "ja m'aixeco";
         } else {
-            estat = "aixecat";
+            posicio = "aixecat";
             return "m'aixeco";
         }
     }
     public String seu() {
-        if (estat.equals("assegut")) {
+        if (posicio.equals("assegut")) {
             return "ja m'assec";
         } else {
-            estat = "assegut";
+            posicio = "assegut";
             return "m'assec";
         }
     }
     public String estirat() {
-        if (estat.equals("estirat")) {
+        if (posicio.equals("estirat")) {
             return "ja m'estiro";
         } else {
-            estat = "estirat";
+            posicio = "estirat";
             return "m'estiro";
         }
     }
