@@ -42,4 +42,8 @@ public class GatRenat {
             return "m'estiro";
         }
     }
+    public boolean esEstirat() {
+        return posicio.equals("estirat");
+    }
+
 }
