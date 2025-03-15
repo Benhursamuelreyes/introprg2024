@@ -17,7 +17,9 @@ public class Ascensor {
         }
     }
     public void setPis(int nouPis) {
-        pis = nouPis;
+        if (nouPis >= 0 && nouPis <= 10) {
+            pis = nouPis;
+        }
     }
     public boolean esAbaix() {
         return pis == 0;
