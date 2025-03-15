@@ -1,10 +1,28 @@
 public class UsaAscensor {
+    private static boolean esEnter(String entrada) {
+        if (entrada == null || entrada.isEmpty()) {
+            return false;
+        }
+        for (int i = 0; i < entrada.length(); i++) {
+            char c = entrada.charAt(i);
+            if (i == 0 && (c == '-' || c == '+')) {
+                continue; 
+            }
+            if (!Character.isDigit(c)) {
+                return false;
+            }
+        }
+        return true;
+    }
     public static void main(String[] args) {
         Ascensor ascensor = new Ascensor();
         System.out.println("Pis inicial: " + ascensor.getPis());
         System.out.println("Moviment inicial: " + ascensor.getMoviment());
         System.out.println("Introdueix nou pis:");
-        ascensor.setPis(Integer.parseInt(Entrada.readLine()));
+        String entradaPis = Entrada.readLine().trim();
+        if (esEnter(entradaPis)) {
+            ascensor.setPis(Integer.parseInt(entradaPis));
+        }
 
         System.out.println("Introdueix nou moviment:");
         ascensor.setMoviment(Entrada.readLine());
