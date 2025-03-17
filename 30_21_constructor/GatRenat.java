@@ -13,7 +13,7 @@ public class GatRenat {
     }
     @Override
     public String toString() {
-        return String.format("Vides: %d, posicio: %s", vides, posicio);
+        return String.format("Vides: %d. posicio: %s", vides, posicio);
     }
     public int getVides() {
         return vides;
