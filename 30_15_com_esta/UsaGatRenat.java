@@ -1,3 +1,9 @@
+/*
+ * Afegeix al repertori de mètodes del Renat els següents:
+ * boolean esViu() // cert si encara li queda alguna vida
+ * boolean esDret(), boolean esAssegut(), boolean esEstirat()
+ */
+
 public class UsaGatRenat {
     public static void main(String[] args) {
         GatRenat renat = new GatRenat();
