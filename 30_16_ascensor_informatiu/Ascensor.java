@@ -22,7 +22,7 @@ public class Ascensor {
         }
     }
     public boolean esAbaix() {
-        return pis == 0;
+        return pis == -1;
     }
     public boolean esAdalt() {
         return pis == 10;
