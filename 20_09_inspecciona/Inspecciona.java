@@ -22,7 +22,7 @@ public class Inspecciona {
             System.out.print(getPermissions(fitxer) + " ");
             if (fitxer.isDirectory()) {
                 System.out.print("directori");
-                String[]contents = fitxer.list();
+                String[] contents = fitxer.list();
                 if (contents != null && contents.length > 0) {
                     Arrays.sort(contents);
                     System.out.println("que connté" + String.join(", ", contents));
@@ -30,19 +30,23 @@ public class Inspecciona {
                     System.out.println(" buit");
                 }
             } else {
-                System.out.println("fitxer");
-                System.out.println("de mida en bytes" + fitxer.length());
-                if (fitxer.canRead() && (arg.endsWith(".java") || arg.endsWith(".txt"))) {
-                    System.out.println("Amb els continguts");
-                    if (fitxer.length() > 0) {
-                        BufferedReader input = new BufferedReader(new FileReader(fitxer));
-                        String linea;
-                        while ((linea = input.readLine()) != null) {
-                            System.out.println("|" + linea + "|");
+                System.out.print("fitxer");
+                if (fitxer.length() == 0) {
+                    System.out.println(" buit");
+                } else {
+                    System.out.println("de mida en bytes" + fitxer.length());
+                    if (fitxer.canRead() && (arg.endsWith(".java") || arg.endsWith(".txt"))) {
+                        System.out.println("Amb els continguts");
+                        if (fitxer.length() > 0) {
+                            BufferedReader input = new BufferedReader(new FileReader(fitxer));
+                            String linea;
+                            while ((linea = input.readLine()) != null) {
+                                System.out.println("|" + linea + "|");
+                            }
+                            input.close();
+                        } else if (fitxer.length() == 0) {
+                            System.out.println("buit");
                         }
-                        input.close();
-                    } else if (fitxer.length() == 0) {
-                        System.out.println("buit");
                     }
                 }
             }
