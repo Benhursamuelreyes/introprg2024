@@ -40,7 +40,7 @@ public class Inspecciona {
                 } else {
                     System.out.println(" de mida en bytes: " + fitxer.length());
                     if (fitxer.canRead() && (arg.endsWith(".java") || arg.endsWith(".txt"))) {
-                        System.out.println("Amb els continguts");
+                        System.out.println("Amb els continguts:");
                         if (fitxer.length() > 0) {
                             BufferedReader input = new BufferedReader(new FileReader(fitxer));
                             String linea;
