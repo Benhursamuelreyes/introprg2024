@@ -13,7 +13,11 @@ public class Inspecciona {
     public static void main(String[] args) throws IOException {
         for (String arg : args) {
             System.out.println("Processant argument: " + arg);
-            System.out.println("=============================");
+            String text =  "Processant argument: " + arg;
+            for (int i = 0; i < text.length(); i++) {
+                System.out.print("=");
+            }
+            System.out.println();
             File fitxer = new File(arg);
             if (!fitxer.exists()) {
                 System.out.println("No trobat\n");
