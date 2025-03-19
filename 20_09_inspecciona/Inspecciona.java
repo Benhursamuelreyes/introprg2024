@@ -38,7 +38,7 @@ public class Inspecciona {
                 if (fitxer.length() == 0) {
                     System.out.println(" buit");
                 } else {
-                    System.out.println("de mida en bytes" + fitxer.length());
+                    System.out.println(" de mida en bytes: " + fitxer.length());
                     if (fitxer.canRead() && (arg.endsWith(".java") || arg.endsWith(".txt"))) {
                         System.out.println("Amb els continguts");
                         if (fitxer.length() > 0) {
