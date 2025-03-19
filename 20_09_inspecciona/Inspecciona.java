@@ -29,7 +29,7 @@ public class Inspecciona {
                 String[] contents = fitxer.list();
                 if (contents != null && contents.length > 0) {
                     Arrays.sort(contents);
-                    System.out.println(" que connté: " + String.join(", ", contents));
+                    System.out.println(" que conté: " + String.join(", ", contents));
                 } else {
                     System.out.println(" buit");
                 }
