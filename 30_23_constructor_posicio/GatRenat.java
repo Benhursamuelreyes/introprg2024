@@ -1,5 +1,8 @@
 /*
- * 
+ * Implementa una nova versió que ofereixi la inicialització del gat Renat amb la posició 
+ * indicada. En cas que la posició que rebi el constructor no sigui vàlida, el gat Renat 
+ * resultant estarà en la seva posició favorita, estirat.
+
  */
 
 public class GatRenat {
