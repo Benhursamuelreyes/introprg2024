@@ -20,8 +20,10 @@ public class GatRenat {
         this.setPosicio(posicio);
     }
     public void setVides(int vides) {
-        if (vides >= 0)  {
+        if (vides >= 0) {
             this.vides = vides;
+        } else {
+            this.vides = 7;
         }
     }
     public void setPosicio(String posicio) {
