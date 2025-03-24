@@ -20,11 +20,22 @@ public class GatRenat {
         this.setPosicio(posicio);
     }
     public void setVides(int vides) {
-        this.vides = vides;
+        if (vides >= 0)  {
+            this.vides = vides;
+        }
     }
     public void setPosicio(String posicio) {
-        this.posicio = posicio;
+        if (posicio.equals("estirat") || posicio.equals("assegut") || posicio.equals("dret")) {
+            this.posicio = posicio;
+        }
     }
+    public int getVides() {
+        return vides;
+    }
+    public String getPosicio() {
+        return posicio;
+    }
+
     @Override
     public String toString() {
         return String.format("Vides: %d. Posició: %s", vides, posicio);
