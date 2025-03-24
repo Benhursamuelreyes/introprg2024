@@ -25,9 +25,7 @@ public class GatRenat {
         }
     }
     public void setPosicio(String posicio) {
-        if (posicio == null || !(posicio.equals("estirat") || posicio.equals("assegut") || posicio.equals("dret"))) {
-            this.posicio = "estirat";
-        } else {
+        if (posicio.equals("estirat") || posicio.equals("assegut") || posicio.equals("dret")) {
             this.posicio = posicio;
         }
     }
