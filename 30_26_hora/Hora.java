@@ -66,14 +66,11 @@ public class Hora {
     }
 
     public void incrementa() {
-        segons++;
-        if (segons >= 60) {
+        if (++segons >= 60) {
             segons = 0;
-            minuts++;
-            if (minuts >= 60) {
+            if (++minuts >= 60) {
                 minuts = 0;
-                hores++;
-                if (hores >= 24) {
+                if (++hores >= 24) {
                     hores =0;
                 }
             }
@@ -82,7 +79,7 @@ public class Hora {
 
     public void incrementa(int num) {
         if (num < 0) {
-            incrementa(-num);
+            decrementa(-num);
             return;
         }
         int totalSegons = hores * 3600 + minuts * 60 + segons;
@@ -97,14 +94,11 @@ public class Hora {
     }
 
     public void decrementa() {
-        segons--;
-        if (segons < 0) {
+        if (--segons < 0) {
             segons = 59;
-            minuts--;
-            if (minuts < 0) {
+            if (--minuts < 0) {
                 minuts = 59;
-                hores--;
-                if (hores < 0) {
+                if (--hores < 0) {
                     hores = 23;
                 }
             }
