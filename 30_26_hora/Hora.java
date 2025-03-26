@@ -81,9 +81,19 @@ public class Hora {
     }
 
     public void incrementa(int num) {
-        for (int i = 0; i < num; i++) {
-            incrementa();
+        if (num < 0) {
+            incrementa(-num);
+            return;
         }
+        int totalSegons = hores * 3600 + minuts * 60 + segons;
+        totalSegons += num;
+        totalSegons %= 86400; // 24*60*60 = segons en un dia
+        if (totalSegons < 0) totalSegons += 86400;
+        
+        hores = totalSegons / 3600;
+        totalSegons %= 3600;
+        minuts = totalSegons / 60;
+        segons = totalSegons % 60;
     }
 
     public void decrementa() {
@@ -102,9 +112,20 @@ public class Hora {
     }
 
     public void decrementa(int num) {
-        for (int i = 0; i < num; i++) {
-            decrementa();
+        if (num < 0) {
+            incrementa(-num);
+            return;
         }
+        
+        int totalSegons = hores * 3600 + minuts * 60 + segons;
+        totalSegons -= num;
+        totalSegons %= 86400; // 24*60*60 = segons en un dia
+        if (totalSegons < 0) totalSegons += 86400;
+        
+        hores = totalSegons / 3600;
+        totalSegons %= 3600;
+        minuts = totalSegons / 60;
+        segons = totalSegons % 60;
     }
 
     public int compareTo(Hora altre) {
