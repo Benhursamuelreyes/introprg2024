@@ -153,12 +153,12 @@ public class Hora {
         }
         return this.segons - altre.segons;
     }
-    
+
     public Hora duplica() {
         return new Hora(this.hores, this.minuts, this.segons);
     }
 
-    public Hora duplica(Hora hora) {
+    public static Hora duplica(Hora hora) {
         return new Hora(hora.hores, hora.minuts, hora.segons);
     }
 
