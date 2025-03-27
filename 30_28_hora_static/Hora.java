@@ -144,6 +144,16 @@ public class Hora {
         return 0;        
     }
 
+    public int compareTo(Hora altre) {
+        if (this.hores != altre.hores) {
+            return this.hores - altre.hores;
+        }
+        if (this.minuts != altre.minuts) {
+            return this.minuts - altre.minuts;
+        }
+        return this.segons - altre.segons;
+    }
+    
     public Hora duplica() {
         return new Hora(this.hores, this.minuts, this.segons);
     }
@@ -159,7 +169,7 @@ public class Hora {
 
     private static String composaOperadorComparacio(Hora hora1, Hora hora2) {
         
-        int comparacio = Hora.compareTo(hora1, hora2);
+        int comparacio = hora1.compareTo(hora2);
         if (comparacio < 0) {
             return "<";
         } else if (comparacio > 0) {
