@@ -1,10 +1,12 @@
 public class GatRenat {
     private static GatRenat instancia;
     private String posicio;
+    private int vides;
     
     // Únic constructor privat
     private GatRenat() {
         this.posicio = "estirat";
+        this.vides = 7;  // Valor inicial de vides
     }
     
     // Mètodes estàtics per obtenir la instància
@@ -15,12 +17,10 @@ public class GatRenat {
         return instancia;
     }
     
-    public static GatRenat getInstancia(int posicio) {
+    public static GatRenat getInstancia(int vides) {
         GatRenat renat = getInstancia();
-        switch (posicio) {
-            case 1: renat.posicio = "estirat"; break;
-            case 2: renat.posicio = "assegut"; break;
-            case 3: renat.posicio = "dret"; break;
+        if (vides > 0) {  // Només canviem si el valor és positiu
+            renat.vides = vides;
         }
         return renat;
     }
@@ -33,21 +33,24 @@ public class GatRenat {
         return renat;
     }
     
-    public static GatRenat getInstancia(int posicio, String posicioStr) {
+    public static GatRenat getInstancia(int vides, String posicio) {
         GatRenat renat = getInstancia();
-        switch (posicio) {
-            case 1: renat.posicio = "estirat"; break;
-            case 2: renat.posicio = "assegut"; break;
-            case 3: renat.posicio = "dret"; break;
-            default:
-                if (posicioStr.equals("estirat") || posicioStr.equals("assegut") || posicioStr.equals("dret")) {
-                    renat.posicio = posicioStr;
-                }
+        if (vides > 0) {
+            renat.vides = vides;
+        }
+        if (posicio.equals("estirat") || posicio.equals("assegut") || posicio.equals("dret")) {
+            renat.posicio = posicio;
         }
         return renat;
     }
     
+    // Getter per a la posició
     public String getPosicio() {
         return posicio;
+    }
+    
+    // Getter per a les vides
+    public int getVides() {
+        return vides;
     }
 }
