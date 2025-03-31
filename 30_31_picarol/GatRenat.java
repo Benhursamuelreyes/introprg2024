@@ -7,6 +7,11 @@ public class GatRenat {
         this.posicio = "estirat";
     }
 
+    public GatRenat(String posicio) {
+        this.picarol = null;
+        this.posicio = posicio;
+    }
+
     public void setPosicio(String posicio) {
         this.posicio = posicio;
     }
