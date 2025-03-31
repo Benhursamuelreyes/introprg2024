@@ -33,7 +33,10 @@ public class GatRenat {
     }
 
     public String aixecat() {
-        if (!"dret".equals(this.posicio) && this.picarol != null) {
+        if ("dret".equals(this.posicio)) {
+            return "passo de fer res";
+        }
+        if (this.picarol != null) {
             this.picarol.sona();
         }
         this.posicio = "dret";
@@ -41,7 +44,10 @@ public class GatRenat {
     }
 
     public String seu() {
-        if (!"assegut".equals(this.posicio) && this.picarol != null) {
+        if ("assegut".equals(this.posicio)) {
+            return "passo de fer res";
+        }
+        if (this.picarol != null) {
             this.picarol.sona();
         }
         this.posicio = "assegut";
@@ -49,7 +55,10 @@ public class GatRenat {
     }
 
     public String estirat() {
-        if (!"estirat".equals(this.posicio) && this.picarol != null) {
+        if ("estirat".equals(this.posicio)) {
+            return "passo de fer res";
+        }
+        if (this.picarol != null) {
             this.picarol.sona();
         }
         this.posicio = "estirat";
