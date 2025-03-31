@@ -52,7 +52,7 @@ public class GatRenat {
     public String seu() {
         posicio = "assegut";
         ullDret.obret();
-        ullEsquerre.obret();
+        ullEsquerre.tancat();
         return posicio;
     }
 
