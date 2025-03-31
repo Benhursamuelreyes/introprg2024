@@ -4,10 +4,10 @@ public class GatRenat {
     private UllDeGat ullEsquerre;
 
     public GatRenat() {
-        this("edtirat");
+        this("estirat");
     }
     public GatRenat(String posicio) {
-        this.posicio =posicio;
+        this.posicio = posicio;
         this.ullDret = new UllDeGat();
         this.ullEsquerre = new UllDeGat();
         configurarUllsSegonsPosicio();
