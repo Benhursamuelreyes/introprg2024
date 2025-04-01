@@ -17,7 +17,7 @@ public class GatRenat extends Gat {
 
     public String aixecat() {
         if (esDret()) {
-            return "no faig res";
+            return "passo de fer res";
         }
         setPosicio("dret");
         return "ja m'aixeco";
@@ -25,7 +25,7 @@ public class GatRenat extends Gat {
 
     public String seu() {
         if (esAssegut()) {
-            return "no faig res";
+            return "passo de fer res";
         }
         setPosicio("assegut");
         return "ja m'assec";
@@ -33,7 +33,7 @@ public class GatRenat extends Gat {
 
     public String estirat() {
         if (esEstirat()) {
-            return "no faig res";
+            return "passo de fer res";
         }
         setPosicio("estirat");
         return "ja m'estiro";
