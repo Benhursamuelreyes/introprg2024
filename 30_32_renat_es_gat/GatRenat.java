@@ -20,7 +20,7 @@ public class GatRenat extends Gat {
             return "no faig res";
         }
         setPosicio("dret");
-        return "m'aixeco";
+        return "ja m'aixeco";
     }
 
     public String seu() {
@@ -28,7 +28,7 @@ public class GatRenat extends Gat {
             return "no faig res";
         }
         setPosicio("assegut");
-        return "m'assec";
+        return "ja m'assec";
     }
 
     public String estirat() {
@@ -36,6 +36,6 @@ public class GatRenat extends Gat {
             return "no faig res";
         }
         setPosicio("estirat");
-        return "m'estiro";
+        return "ja m'estiro";
     }
 }
