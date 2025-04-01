@@ -4,15 +4,15 @@ public class GatRenat extends Gat {
     }
 
     public boolean esDret() {
-        return getPosicio().equals("dret");
+        return "dret".equals(getPosicio());
     }
 
     public boolean esAssegut() {
-        return getPosicio().equals("assegut");
+        return "assegut".equals(getPosicio());
     }
 
     public boolean esEstirat() {
-        return getPosicio().equals("estirat");
+        return "estirat".equals(getPosicio());
     }
 
     public String aixecat() {

@@ -1,4 +1,8 @@
-
+/*
+ * Implementa una nova versió del gat Renat, que disposarà de 
+ * funcionalitats com les implementades a exercicis previs com ara el 
+ * del Renat ensinistrat.
+ */
 
 public class UsaGatRenat {
     public static void main(String[] args) {
