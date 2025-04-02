@@ -36,6 +36,9 @@ public class Garfield extends Gat {
         if (esEstirat()) {
             return "passo de fer res";
         }
+        if (!esAssegut()) {
+            return "Bai Maitea, bai";
+        }
         setPosicio("estirat");
         return "ja m'estiro";
     }
