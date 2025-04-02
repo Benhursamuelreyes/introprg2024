@@ -5,6 +5,8 @@ public class Gat {
 
     public Gat(String nom) {
         this.nom = (nom == null || nom.isBlank()) ? "anònim" : nom;
+        this.vides = 7;
+        this.posicio = "estirat";
     }
 
     public Gat(String nom, int vides) {
