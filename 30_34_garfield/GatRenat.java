@@ -1,10 +1,10 @@
 public class GatRenat extends Gat {
     public GatRenat() {
-        super("renat");
+        super("Renat");
     }
     
     public  GatRenat(int vides) {
-        super("renat", vides);
+        super("Renat", vides);
     }
 
     public GatRenat(String posicio) {
