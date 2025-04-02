@@ -12,8 +12,11 @@ public class Garfield extends Gat {
 
     @Override
     public String aixecat() {
-        if (!esAssegut()) {
+        if (esDret()) {
             return "passo de fer res";
+        }
+        if (!esAssegut()) {
+            return "Bai Maitea, bai";
         }
         setPosicio("dret");
         return "ja m'aixeco";
@@ -30,7 +33,7 @@ public class Garfield extends Gat {
 
     @Override
     public String estirat() {
-        if (!esAssegut()) {
+        if (esEstirat()) {
             return "passo de fer res";
         }
         setPosicio("estirat");
