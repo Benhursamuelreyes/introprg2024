@@ -4,7 +4,7 @@ public class Gat implements EsserViu {
 
     public Gat(String nom) {
         if (nom == null || nom.trim().isEmpty()) {
-            this.nom = "anbnim";
+            this.nom = "anònim";
         } else {
             this.nom = nom.trim();
         }
