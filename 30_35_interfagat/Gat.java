@@ -1,6 +1,6 @@
 public class Gat implements EsserViu {
     private int vides;
-    private String nom;
+    private final String nom;
 
     public Gat(String nom) {
         if (nom == null || nom.trim().isEmpty()) {
