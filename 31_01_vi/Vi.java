@@ -10,7 +10,7 @@ public class Vi {
 
     public Vi(String nom, int preu, int estoc) {
         String nomNormalitzat = normalitzaNom(nom);
-        if (nomNormalitzat.equals("NOM NO VÀLID!")) {
+        if (nomNormalitzat.equals(NOVALID)) {
             this.nom = nomNormalitzat;
         } else {
             this.nom = nomNormalitzat;
@@ -76,5 +76,10 @@ public class Vi {
         }
         
         return normalitzat.toString();
+    }
+
+    @Override
+    public String toString() {
+        return String.format("\n    Vi: %s\n    Preu: %d\n    Estoc: %d\n", nom, preu, estoc);
     }
 }
