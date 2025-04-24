@@ -64,7 +64,7 @@ public class Botiga {
         }
 
         for (Vi vi : vins) {
-            if (vi != null && vi.getNom().equals(nom)) {
+            if (vi != null && vi.getNom().equalsIgnoreCase(nom)) {
                 return vi;
             }
         }
