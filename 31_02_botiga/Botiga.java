@@ -1,0 +1,74 @@
+public class Botiga {
+    private static final int DEFAULT_MAX_VINS = 10;
+    private Vi[] vins;
+
+    public Botiga() {
+        this(DEFAULT_MAX_VINS);
+    }
+
+    public Botiga(int maxVins) {
+        if (maxVins < 1) {
+            maxVins = DEFAULT_MAX_VINS;
+        }
+        vins = new Vi[maxVins];
+    }
+
+    public Vi afegeix(Vi vi) {
+        if (vi == null || !vi.esValid()) {
+            return null;
+        }
+
+        String nomNormalitzat = Vi.normalitzaNom(vi.getNom());
+        if (cerca(nomNormalitzat) != null) {
+            return null;
+        }
+
+        for (int i = 0; i < vins.length; i++) {
+            if (vins[i] == null) {
+                vins[i] = vi;
+                return vi;
+            }
+        }
+        return null;
+    }
+
+    public Vi elimina(String nom) {
+        nom = Vi.normalitzaNom(nom);
+        if (nom.equals("NOM NO VÀLID!")) {
+            return null;
+        }
+
+        Vi viTrobat = cerca(nom);
+        if (viTrobat == null) {
+            return null;
+        }
+
+        if (viTrobat.getEstoc() > 0) {
+            return null;
+        }
+
+        for (int i = 0; i < vins.length; i++) {
+            if (vins[i] != null && vins[i].getNom().equals(nom)) {
+                Vi viEliminat = vins[i];
+                vins[i] = null;
+                return viEliminat;
+            }
+        }
+        return null;
+    }
+
+    public Vi cerca(String nom) {
+        nom = Vi.normalitzaNom(nom);
+        if (nom.equals("NOM NO VÀLID!")) {
+            return null;
+        }
+
+        for (Vi vi : vins) {
+            if (vi != null && vi.getNom().equals(nom)) {
+                return vi;
+            }
+        }
+
+        return null;
+    }
+}
