@@ -134,7 +134,7 @@ public class Entorn {
             nouPreu = preuStr.isEmpty() ? viTrobat.getPreu() : Integer.parseInt(preuStr);
             if (nouPreu < 0) throw new NumberFormatException();
         } catch (NumberFormatException e) {
-            System.out.println("ERROR: el valor ha de ser un enter positiu");
+            System.out.println("ERROR: cal un enter positiu");  // Missatge canviat
             return;
         }
         
@@ -145,7 +145,7 @@ public class Entorn {
             nouEstoc = estocStr.isEmpty() ? viTrobat.getEstoc() : Integer.parseInt(estocStr);
             if (nouEstoc < 0) throw new NumberFormatException();
         } catch (NumberFormatException e) {
-            System.out.println("ERROR: el valor ha de ser un enter positiu");
+            System.out.println("ERROR: cal un enter positiu");  // Missatge canviat
             return;
         }
         
