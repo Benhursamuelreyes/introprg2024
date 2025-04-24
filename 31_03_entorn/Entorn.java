@@ -173,7 +173,7 @@ public class Entorn {
         if (confirmacio.equalsIgnoreCase("sí") || confirmacio.equalsIgnoreCase("si")) {
             Vi eliminat = botiga.elimina(nom);
             if (eliminat == null) {
-                System.out.println("Error: no s'ha pogut eliminar");
+                System.out.println("ERROR: no s'ha pogut eliminar");
             } else {
                 System.out.println("Eliminat");
             }
