@@ -65,41 +65,20 @@ public class Entorn {
         System.out.println("ERROR: comanda no reconeguda. Escriviu ajuda per ajuda");
     }
 
-    private static void processaAfegeix() {
-        System.out.print("nom (enter cancel·la)> ");
-        String nom = Entrada.readLine().trim();
-        if (nom.isEmpty()) return;
+    private static boolean processaAfegeix(String input) {
+        if (input.isEmpty()) return true;
         
-        System.out.print("preu (en cèntims)> ");
-        String preuStr = Entrada.readLine().trim();
-        int preu;
-        try {
-            preu = preuStr.isEmpty() ? 0 : Integer.parseInt(preuStr);
-            if (preu < 0) throw new NumberFormatException();
-        } catch (NumberFormatException e) {
-            System.out.println("ERROR: cal un enter positiu");
-            return;
+        for (char c : input.toCharArray()) {
+            if (!Character.isDigit(c)) {
+                return false;
+            }
         }
-        
-        System.out.print("estoc (enter sense estoc)> ");
-        String estocStr = Entrada.readLine().trim();
-        int estoc;
-        try {
-            estoc = estocStr.isEmpty() ? 0 : Integer.parseInt(estocStr);
-            if (estoc < 0) throw new NumberFormatException();
-        } catch (NumberFormatException e) {
-            System.out.println("ERROR: cal un enter positiu");
-            return;
-        }
-        
-        Vi nouVi = new Vi(nom, preu, estoc);
-        Vi resultat = botiga.afegeix(nouVi);
-        
-        if (resultat == null) {
-            System.out.println("ERROR: no s'ha pogut afegir");
-        } else {
-            System.out.println("Introduït:" + nouVi);
-        }
+        return !input.isEmpty();
+    }
+
+    private static int parseEnterPositiu(String input, int valorActual) {
+        if (input.isEmpty()) return valorActual;
+        return Integer.parseInt(input);
     }
 
     private static void processaCerca() {
