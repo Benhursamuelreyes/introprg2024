@@ -6,9 +6,8 @@ public class Entorn {
     private static final String FITXER_DADES = "botiga.csv";
 
     public static void main(String[] args) throws IOException {
-        carregarDades();
         mostraBenvinguda();
-        
+        carregarDades();
         boolean sortir = false;
         while (!sortir) {
             mostraPrompt();
@@ -39,7 +38,6 @@ public class Entorn {
                     mostraErrorComandaDesconeguda();
             }
         }
-        
         guardarDades();
         mostraComiat();
     }
@@ -74,7 +72,6 @@ public class Entorn {
         System.out.print("nom (enter cancel·la)> ");
         String nom = Entrada.readLine().trim();
         if (nom.isEmpty()) return;
-        
         System.out.print("preu (en cèntims)> ");
         String preuStr = Entrada.readLine().trim();
         if (!esEnterPositiu(preuStr)) {
@@ -82,7 +79,6 @@ public class Entorn {
             return;
         }
         int preu = preuStr.isEmpty() ? 0 : Integer.parseInt(preuStr);
-        
         System.out.print("estoc (enter sense estoc)> ");
         String estocStr = Entrada.readLine().trim();
         if (!esEnterPositiu(estocStr)) {
@@ -90,10 +86,8 @@ public class Entorn {
             return;
         }
         int estoc = estocStr.isEmpty() ? 0 : Integer.parseInt(estocStr);
-        
         Vi nouVi = new Vi(nom, preu, estoc);
         Vi resultat = botiga.afegeix(nouVi);
-        
         if (resultat == null) {
             System.out.println("ERROR: no s'ha pogut afegir");
         } else {
@@ -105,9 +99,7 @@ public class Entorn {
         System.out.print("nom (enter cancel·la)> ");
         String nom = Entrada.readLine().trim();
         if (nom.isEmpty()) return;
-        
         Vi viTrobat = botiga.cerca(nom);
-        
         if (viTrobat == null) {
             System.out.println("No trobat");
         } else {
@@ -119,13 +111,12 @@ public class Entorn {
         System.out.print("nom (enter cancel·la)> ");
         String nom = Entrada.readLine().trim();
         if (nom.isEmpty()) return;
-        
+    
         Vi viTrobat = botiga.cerca(nom);
         if (viTrobat == null) {
             System.out.println("No trobat");
             return;
         }
-        
         System.out.print("preu (enter " + viTrobat.getPreu() + ")> ");
         String preuStr = Entrada.readLine().trim();
         if (!esEnterPositiu(preuStr)) {
@@ -133,7 +124,6 @@ public class Entorn {
             return;
         }
         int nouPreu = preuStr.isEmpty() ? viTrobat.getPreu() : Integer.parseInt(preuStr);
-        
         System.out.print("estoc (enter " + viTrobat.getEstoc() + ")> ");
         String estocStr = Entrada.readLine().trim();
         if (!esEnterPositiu(estocStr)) {
@@ -141,10 +131,8 @@ public class Entorn {
             return;
         }
         int nouEstoc = estocStr.isEmpty() ? viTrobat.getEstoc() : Integer.parseInt(estocStr);
-        
         viTrobat.setPreu(nouPreu);
         viTrobat.setEstoc(nouEstoc);
-        
         System.out.println("Modificat:" + viTrobat);
     }
 
@@ -152,17 +140,14 @@ public class Entorn {
         System.out.print("nom (enter cancel·la)> ");
         String nom = Entrada.readLine().trim();
         if (nom.isEmpty()) return;
-        
         Vi viTrobat = botiga.cerca(nom);
         if (viTrobat == null) {
             System.out.println("No trobat");
             return;
         }
-        
         System.out.println("A eliminar:" + viTrobat);
         System.out.print("Segur?> ");
         String confirmacio = Entrada.readLine().trim();
-        
         if (confirmacio.equalsIgnoreCase("sí") || confirmacio.equalsIgnoreCase("si")) {
             Vi eliminat = botiga.elimina(nom);
             if (eliminat == null) {
@@ -177,7 +162,6 @@ public class Entorn {
 
     private static boolean esEnterPositiu(String input) {
         if (input == null || input.isEmpty()) return true;
-        
         for (int i = 0; i < input.length(); i++) {
             if (!Character.isDigit(input.charAt(i))) {
                 return false;
@@ -192,73 +176,35 @@ public class Entorn {
             System.out.println("Referències llegides: 0");
             return;
         }
-
-        BufferedReader lector = obrirFitxerLectura(FITXER_DADES);
-        if (lector == null) {
-            System.out.println("Referències llegides: 0");
-            return;
-        }
-
+        BufferedReader lector = new BufferedReader(new FileReader(FITXER_DADES));
         String linia;
-        while ((linia = llegirLinia(lector)) != null) {
+        while ((linia = lector.readLine()) != null) {
             String[] dades = linia.split(";");
             Vi vi = Vi.deArrayString(dades);
             if (vi != null && botiga.afegeix(vi) != null) {
                 comptador++;
             }
         }
-        
-        tancarFitxer(lector);
+        lector.close();
         System.out.println("Referències llegides: " + comptador);
     }
 
     private static void guardarDades() throws IOException {
         int comptador = 0;
-        BufferedWriter escriptor = obrirFitxerEscriptura(FITXER_DADES);
-        if (escriptor == null) {
-            System.out.println("Referències guardades: 0");
-            return;
-        }
-
+        BufferedWriter escriptor = new BufferedWriter(new FileWriter(FITXER_DADES));
         botiga.iniciaRecorregut();
         Vi vi;
         while ((vi = botiga.getSeguent()) != null) {
             String linia = String.join(";", vi.aArrayString());
-            if (!escriureLinia(escriptor, linia)) {
-                break;
-            }
+            escriptor.write(linia);
+            escriptor.newLine();
             comptador++;
         }
-        
-        tancarFitxer(escriptor);
+        escriptor.close();
         System.out.println("Referències guardades: " + comptador);
     }
 
     private static boolean existeixFitxer(String nomFitxer) {
         return new File(nomFitxer).exists();
-    }
-
-    private static BufferedReader obrirFitxerLectura(String nomFitxer) throws FileNotFoundException {
-        return new BufferedReader(new FileReader(nomFitxer));
-    }
-
-    private static BufferedWriter obrirFitxerEscriptura(String nomFitxer) throws IOException {
-        return new BufferedWriter(new FileWriter(nomFitxer));
-    }
-
-    private static String llegirLinia(BufferedReader lector) throws IOException {
-        return lector.readLine();
-    }
-
-    private static boolean escriureLinia(BufferedWriter escriptor, String linia) throws IOException {
-        escriptor.write(linia);
-        escriptor.newLine();
-        return true;
-    }
-
-    private static void tancarFitxer(Closeable fitxer) throws IOException {
-        if (fitxer != null) {
-            fitxer.close();
-        }
     }
 }
