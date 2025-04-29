@@ -2,6 +2,7 @@
 
 // TODO: afegeix aquí quelcom que importi
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class UsaList {
