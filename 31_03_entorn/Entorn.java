@@ -76,6 +76,17 @@ public class Entorn {
         return !input.isEmpty();
     }
 
+    private static boolean esEnterPositiu(String input) {
+        if (input.isEmpty()) return true;
+        
+        for (char c : input.toCharArray()) {
+            if (!Character.isDigit(c)) {
+                return false;
+            }
+        }
+        return !input.isEmpty();
+    }
+
     private static int parseEnterPositiu(String input, int valorActual) {
         if (input.isEmpty()) return valorActual;
         return Integer.parseInt(input);
@@ -107,26 +118,20 @@ public class Entorn {
         }
         
         System.out.print("preu (enter " + viTrobat.getPreu() + ")> ");
-        String preuStr = Entrada.readLine().trim();
-        int nouPreu;
-        try {
-            nouPreu = preuStr.isEmpty() ? viTrobat.getPreu() : Integer.parseInt(preuStr);
-            if (nouPreu < 0) throw new NumberFormatException();
-        } catch (NumberFormatException e) {
-            System.out.println("ERROR: cal un enter positiu");  // Missatge canviat
+        String preu = Entrada.readLine().trim();
+        if (!esEnterPositiu(preu)) {
+            System.out.println("ERROR: cal un enter positiu");
             return;
         }
+        int nouPreu = parseEnterPositiu(preu, viTrobat.getPreu());
         
         System.out.print("estoc (enter " + viTrobat.getEstoc() + ")> ");
-        String estocStr = Entrada.readLine().trim();
-        int nouEstoc;
-        try {
-            nouEstoc = estocStr.isEmpty() ? viTrobat.getEstoc() : Integer.parseInt(estocStr);
-            if (nouEstoc < 0) throw new NumberFormatException();
-        } catch (NumberFormatException e) {
-            System.out.println("ERROR: cal un enter positiu");  // Missatge canviat
+        String estoc = Entrada.readLine().trim();
+        if (!esEnterPositiu(estoc)) {
+            System.out.println("ERROR: cal un enter positiu");
             return;
         }
+        int nouEstoc = parseEnterPositiu(estoc, viTrobat.getEstoc());
         
         viTrobat.setPreu(nouPreu);
         viTrobat.setEstoc(nouEstoc);
