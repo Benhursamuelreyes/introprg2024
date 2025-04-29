@@ -65,15 +65,35 @@ public class Entorn {
         System.out.println("ERROR: comanda no reconeguda. Escriviu ajuda per ajuda");
     }
 
-    private static boolean processaAfegeix(String input) {
-        if (input.isEmpty()) return true;
+    private static void processaAfegeix() {
+        System.out.print("nom (enter cancel·la)> ");
+        String nom = Entrada.readLine().trim();
+        if (nom.isEmpty()) return;
         
-        for (char c : input.toCharArray()) {
-            if (!Character.isDigit(c)) {
-                return false;
-            }
+        System.out.print("preu (en cèntims)> ");
+        String preuStr = Entrada.readLine().trim();
+        if (!esEnterPositiu(preuStr)) {
+            System.out.println("ERROR: cal un enter positiu");
+            return;
         }
-        return !input.isEmpty();
+        int preu = preuStr.isEmpty() ? 0 : Integer.parseInt(preuStr);
+        
+        System.out.print("estoc (enter sense estoc)> ");
+        String estocStr = Entrada.readLine().trim();
+        if (!esEnterPositiu(estocStr)) {
+            System.out.println("ERROR: cal un enter positiu");
+            return;
+        }
+        int estoc = estocStr.isEmpty() ? 0 : Integer.parseInt(estocStr);
+        
+        Vi nouVi = new Vi(nom, preu, estoc);
+        Vi resultat = botiga.afegeix(nouVi);
+        
+        if (resultat == null) {
+            System.out.println("ERROR: no s'ha pogut afegir");
+        } else {
+            System.out.println("Introduït:" + nouVi);
+        }
     }
 
     private static boolean esEnterPositiu(String input) {
