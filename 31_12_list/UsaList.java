@@ -28,13 +28,13 @@ public class UsaList {
 
         // TODO: afegeix el valor a l'inici de la llista
 
-        llista.add(valor);
+        llista.add(0, valor);
 
         valor = Entrada.readLine();
 
         // TODO: afegeix el valor al mig de la llista
 
-        llista.add(valor);
+        llista.add(1, valor);
 
         System.out.println("Cerquem elements de la llista");
         System.out.println("=============================");
