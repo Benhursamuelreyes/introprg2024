@@ -4,7 +4,7 @@
  */
 public class UsaHora {
     public static void main(String[] args) {
-        Hora hora = new Hora();
+        Hora hora = new Hora(0, 0, 0);
         System.out.println("Inicialment " + hora);
         System.out.println("hores.setHores(-1) -> " + hora.setHores(-1));
         System.out.println("hores.setHores(12) -> " + hora.setHores(12));
