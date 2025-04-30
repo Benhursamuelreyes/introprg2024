@@ -6,10 +6,8 @@ public class Hora {
     private int minuts;
     private int segons;
 
-    public Hora(int hores, int minuts, int segons) {
-        this.hores = hores;
-        this.minuts = minuts;
-        this.segons = segons;
+    public Hora() {
+        
     }
 
     public int getHores() {
