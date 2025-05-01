@@ -6,7 +6,7 @@ public class Hora {
     private int minuts;
     private int segons;
 
-    public Hora() {
+    public Hora(int i, int j, int k) {
         
     }
 
