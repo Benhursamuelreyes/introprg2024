@@ -1,23 +1,23 @@
 public class Vi {
-    private static String NOVALID = "NOM NO VÀLID!";
+    private final String ref;
     private final String nom;
     private int preu;
     private int estoc;
 
-    public Vi(String nom, int preu) {
-        this(nom, preu, 0);
+    // Constructores
+    public Vi(String ref, String nom, int preu) {
+        this(ref, nom, preu, 0);
     }
 
-    public Vi(String nom, int preu, int estoc) {
-        String nomNormalitzat = normalitzaNom(nom);
-        if (nomNormalitzat.equals(NOVALID)) {
-            this.nom = nomNormalitzat;
-        } else {
-            this.nom = nomNormalitzat;
-        }
-        
+    public Vi(String ref, String nom, int preu, int estoc) {
+        this.ref = ref;
+        this.nom = normalitzaNom(nom);
         this.preu = (preu < 0) ? -1 : preu;
         this.estoc = (estoc < 0) ? -1 : estoc;
+    }
+
+    public String getRef() {
+        return ref;
     }
 
     public String getNom() {
@@ -28,9 +28,9 @@ public class Vi {
         return preu;
     }
 
-    public void setPreu(int preu) {
-        if (preu >= 0) {
-            this.preu = preu;
+    public void setPreu(int nouPreu) {
+        if (nouPreu >= 0) {
+            this.preu = nouPreu;
         }
     }
 
@@ -38,79 +38,59 @@ public class Vi {
         return estoc;
     }
 
-    public void setEstoc(int estoc) {
-        if (estoc >= 0) {
-            this.estoc = estoc;
+    public void setEstoc(int nouEstoc) {
+        if (nouEstoc >= 0) {
+            this.estoc = nouEstoc;
         }
     }
 
     public boolean esValid() {
-        return !nom.equals(NOVALID) && preu >= 0 && estoc >= 0;
+        return !ref.isBlank() && !nom.equals("NOM NO VÀLID!") && preu >= 0 && estoc >= 0;
     }
 
     public static String normalitzaNom(String nom) {
-        if (nom == null) return NOVALID;
-        
-        int start = 0;
-        int end = nom.length();
-        
-        while (start < end && nom.charAt(start) == ' ') start++;
-        while (end > start && nom.charAt(end-1) == ' ') end--;
-        
-        if (start >= end) return NOVALID;
-        
-        StringBuilder normalitzat = new StringBuilder();
-        boolean espaiAnterior = false;
-        
-        for (int i = start; i < end; i++) {
-            char c = nom.charAt(i);
-            if (c == ' ') {
-                if (!espaiAnterior) {
-                    normalitzat.append(c);
-                    espaiAnterior = true;
-                }
-            } else {
-                normalitzat.append(c);
-                espaiAnterior = false;
-            }
+        if (nom == null || nom.trim().isEmpty()) {
+            return "NOM NO VÀLID!";
         }
-        
-        return normalitzat.toString();
+        return nom.trim().replaceAll("\\s+", " ");
+    }
+
+    public String[] aArrayString() {
+        return new String[]{this.ref, this.nom, String.valueOf(this.preu), String.valueOf(this.estoc)};
+    }
+
+    public static Vi deArrayString(String[] dades) {
+        if (dades == null || dades.length != 4) {
+            return null;
+        }
+
+        String ref = dades[0].trim();
+        if (ref.isEmpty()) {
+            return null;
+        }
+
+        String nom = normalitzaNom(dades[1]);
+        if (nom.equals("NOM NO VÀLID!")) {
+            return null;
+        }
+
+        int preu;
+        int estoc;
+        try {
+            preu = Integer.parseInt(dades[2].trim());
+            estoc = Integer.parseInt(dades[3].trim());
+            if (preu < 0 || estoc < 0) {
+                return null;
+            }
+        } catch (NumberFormatException e) {
+            return null;
+        }
+
+        return new Vi(ref, nom, preu, estoc);
     }
 
     @Override
     public String toString() {
-        return String.format("\n    Vi: %s\n    Preu: %d\n    Estoc: %d\n", nom, preu, estoc);
-    }
-
-    public String[] aArrayString() {
-        return new String[] {this.nom,String.valueOf(this.preu),String.valueOf(this.estoc)};
-    }
-
-    public static Vi deArrayString(String[] dades) {
-        if (dades == null || dades.length != 3) {
-            return null;
-        }
-        String nom = dades[0].trim();
-        if (nom.isEmpty()) return null;
-        if (!esEnterValid(dades[1])) return null;
-        if (!esEnterValid(dades[2])) return null;
-        int preu = Integer.parseInt(dades[1].trim());
-        int estoc = Integer.parseInt(dades[2].trim());
-        if (preu < 0 || estoc < 0) return null;
-        return new Vi(nom, preu, estoc);
-    }
-
-    public static boolean esEnterValid(String valor) {
-        if (valor == null) return false;
-        valor = valor.trim();
-        if (valor.isEmpty()) return false;
-        
-        for (int i = 0; i < valor.length(); i++) {
-            char c = valor.charAt(i);
-            if (i == 0 && c == '-') continue;
-            if (!Character.isDigit(c)) return false;
-        }
-        return true;
+        return String.format("\n Vi: %s\n Referència: %s\n Preu: %d\n Estoc: %d", nom, ref, preu, estoc);
     }
 }
