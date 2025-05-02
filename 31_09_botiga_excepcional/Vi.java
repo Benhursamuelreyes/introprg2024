@@ -1,10 +1,10 @@
 public class Vi {
     private final String ref;
     private final String nom;
-    private final String origen;
-    private final String lloc;
-    private final String tipus;
-    private final String collita;
+    private String origen;
+    private String lloc;
+    private String tipus;
+    private String collita;
     private int preu;
     private int estoc;
 
