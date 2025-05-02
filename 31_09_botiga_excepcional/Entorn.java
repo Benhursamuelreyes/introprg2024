@@ -107,35 +107,28 @@ public class Entorn {
         System.out.print("ref> ");
         String ref = Entrada.readLine().trim();
         
+        // Si l'entrada és buida, tornem al prompt principal sense fer res
         if (ref.isEmpty()) {
-            System.out.print("nom> ");
-            String nom = Entrada.readLine().trim();
-            if (nom.isEmpty()) return;
-            
-            // Cerca per nom
-            Vi vi = botiga.cerca(nom);
-            if (vi != null) {
-                System.out.println("Trobat:");
-                System.out.println("    Ref: " + vi.getRef());
-                System.out.println("    Nom: " + vi.getNom());
-                System.out.println("    Preu: " + vi.getPreu());
-                System.out.println("    Estoc: " + vi.getEstoc());
-                System.out.println("    Lloc: " + vi.getLloc());
-                System.out.println("    D.O.: " + vi.getOrigen());
-                System.out.println("    Tipus: " + vi.getTipus());
-                System.out.println("    Collita: " + vi.getCollita());
-            } else {
+            return;
+        }
+        
+        try {
+            Vi viTrobat = botiga.cerca(ref);
+            if (viTrobat == null) {
                 System.out.println("No trobat");
-            }
-        } else {
-            // Cerca per referència
-            Vi vi = botiga.cerca(ref);
-            if (vi != null) {
-                System.out.println("Trobat:");
-                // ... mateixa sortida que per cerca per nom
             } else {
-                System.out.println("No trobat");
+                System.out.println("Trobat:");
+                System.out.println("    Ref: " + viTrobat.getRef());
+                System.out.println("    Nom: " + viTrobat.getNom());
+                System.out.println("    Preu: " + viTrobat.getPreu());
+                System.out.println("    Estoc: " + viTrobat.getEstoc());
+                System.out.println("    Lloc: " + viTrobat.getLloc());
+                System.out.println("    D.O.: " + viTrobat.getOrigen());
+                System.out.println("    Tipus: " + viTrobat.getTipus());
+                System.out.println("    Collita: " + viTrobat.getCollita());
             }
+        } catch (IllegalArgumentException e) {
+            System.out.println("ERROR: " + e.getMessage());
         }
     }
 
