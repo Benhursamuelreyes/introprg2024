@@ -119,4 +119,9 @@ public class Botiga {
                (plantilla.getPreu() <= 0 || plantilla.getPreu() == vi.getPreu()) &&
                (plantilla.getEstoc() <= 0 || plantilla.getEstoc() == vi.getEstoc());
     }
+
+    public boolean estaBuida() {
+        iniciaRecorregut();
+        return getSeguent() == null;
+    }
 }

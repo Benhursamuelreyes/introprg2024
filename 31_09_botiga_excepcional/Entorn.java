@@ -251,6 +251,9 @@ public class Entorn {
     }
     
     private static void guardarDades() {
+        if (botiga.estaBuida()) {
+            return;
+        }
         BufferedWriter escriptor = null;
         try {
             escriptor = obrirFitxerEscriptura(FITXER_DADES);
