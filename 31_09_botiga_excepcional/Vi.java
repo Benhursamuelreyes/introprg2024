@@ -1,19 +1,20 @@
 public class Vi {
     private final String ref;
     private final String nom;
+    private String origen;
     private String lloc;
     private int preu;
     private int estoc;
 
-    // Constructores
-    public Vi(String ref, String nom, String lloc, int preu) {
-        this(ref, nom, lloc, preu, 0);
+    public Vi(String ref, String nom, String origen, String lloc, int preu) {
+        this(ref, nom, origen, lloc, preu, 0);
     }
 
-    public Vi(String ref, String nom, String lloc, int preu, int estoc) {
+    public Vi(String ref, String nom, String origen, String lloc, int preu, int estoc) {
         this.ref = ref;
         this.nom = normalitzaNom(nom);
-        this.lloc = normalitzaLloc(lloc);
+        this.origen = normalitzaOrigen(origen);
+        this.lloc = normalitzaLloc(lloc);  // Normalización del lugar
         this.preu = (preu < 0) ? -1 : preu;
         this.estoc = (estoc < 0) ? -1 : estoc;
     }
@@ -25,7 +26,11 @@ public class Vi {
     public String getNom() {
         return nom;
     }
-    
+
+    public String getOrigen() {
+        return origen;
+    }
+
     public String getLloc() {
         return lloc;
     }
@@ -34,34 +39,35 @@ public class Vi {
         return preu;
     }
 
-    public void setPreu(int nouPreu) {
-        if (nouPreu >= 0) {
-            this.preu = nouPreu;
-        }
-    }
-
     public int getEstoc() {
         return estoc;
     }
 
+    public void setPreu(int nouPreu) {
+        if (nouPreu >= 0) this.preu = nouPreu;
+    }
+
     public void setEstoc(int nouEstoc) {
-        if (nouEstoc >= 0) {
-            this.estoc = nouEstoc;
-        }
+        if (nouEstoc >= 0) this.estoc = nouEstoc;
     }
 
     public boolean esValid() {
         return !ref.isBlank() && 
                !nom.equals("NOM NO VÀLID!") && 
+               !origen.equals("ORIGEN NO VÀLID!") &&
                !lloc.equals("LLOC NO VÀLID!") && 
-               preu >= 0 && estoc >= 0;
+               preu >= 0 && 
+               estoc >= 0;
     }
 
     public static String normalitzaNom(String nom) {
-        if (nom == null || nom.trim().isEmpty()) {
-            return "NOM NO VÀLID!";
-        }
+        if (nom == null || nom.trim().isEmpty()) return "NOM NO VÀLID!";
         return nom.trim().replaceAll("\\s+", " ");
+    }
+
+    public static String normalitzaOrigen(String origen) {
+        if (origen == null || origen.trim().isEmpty()) return "ORIGEN NO VÀLID!";
+        return origen.trim().replaceAll("\\s+", " ");
     }
 
     public static String normalitzaLloc(String lloc) {
@@ -69,13 +75,12 @@ public class Vi {
         return lloc.trim().replaceAll("\\s+", " ");
     }
 
-
     public String[] aArrayString() {
-        return new String[]{this.ref, this.nom, this.lloc, String.valueOf(this.preu), String.valueOf(this.estoc)};
+        return new String[]{ref, nom, origen, lloc, String.valueOf(preu), String.valueOf(estoc)};
     }
 
     public static Vi deArrayString(String[] dades) {
-        if (dades == null || dades.length != 5) return null;
+        if (dades == null || dades.length != 6) return null;
 
         String ref = dades[0].trim();
         if (ref.isEmpty()) return null;
@@ -83,14 +88,17 @@ public class Vi {
         String nom = normalitzaNom(dades[1]);
         if (nom.equals("NOM NO VÀLID!")) return null;
 
-        String lloc = normalitzaLloc(dades[2]);
+        String origen = normalitzaOrigen(dades[2]);
+        if (origen.equals("ORIGEN NO VÀLID!")) return null;
+
+        String lloc = normalitzaLloc(dades[3]);
         if (lloc.equals("LLOC NO VÀLID!")) return null;
 
         try {
-            int preu = Integer.parseInt(dades[3].trim());
-            int estoc = Integer.parseInt(dades[4].trim());
+            int preu = Integer.parseInt(dades[4].trim());
+            int estoc = Integer.parseInt(dades[5].trim());
             if (preu < 0 || estoc < 0) return null;
-            return new Vi(ref, nom, lloc, preu, estoc);
+            return new Vi(ref, nom, origen, lloc, preu, estoc);
         } catch (NumberFormatException e) {
             return null;
         }
@@ -98,6 +106,6 @@ public class Vi {
 
     @Override
     public String toString() {
-        return String.format("\n Vi: %s\n Referència: %s\n Lloc: %s\n Preu: %d\n Estoc: %d", nom, ref, lloc, preu, estoc);
+        return String.format("\n Vi: %s\n Referència: %s\n Origen: %s\n Lloc: %s\n Preu: %d\n Estoc: %d", nom, ref, origen, lloc, preu, estoc);
     }
 }

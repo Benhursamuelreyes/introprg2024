@@ -72,15 +72,19 @@ public class Entorn {
         System.out.print("referència (enter cancel·la)> ");
         String ref = Entrada.readLine().trim();
         if (ref.isEmpty()) return;
-    
+        
         System.out.print("nom (enter cancel·la)> ");
         String nom = Entrada.readLine().trim();
         if (nom.isEmpty()) return;
-    
+        
+        System.out.print("origen (enter cancel·la)> ");
+        String origen = Entrada.readLine().trim();
+        if (origen.isEmpty()) return;
+        
         System.out.print("lloc (enter cancel·la)> ");
         String lloc = Entrada.readLine().trim();
         if (lloc.isEmpty()) return;
-    
+        
         System.out.print("preu (en cèntims)> ");
         String preuStr = Entrada.readLine().trim();
         if (!esEnterPositiu(preuStr)) {
@@ -88,7 +92,7 @@ public class Entorn {
             return;
         }
         int preu = preuStr.isEmpty() ? 0 : Integer.parseInt(preuStr);
-    
+        
         System.out.print("estoc (enter sense estoc)> ");
         String estocStr = Entrada.readLine().trim();
         if (!esEnterPositiu(estocStr)) {
@@ -96,8 +100,8 @@ public class Entorn {
             return;
         }
         int estoc = estocStr.isEmpty() ? 0 : Integer.parseInt(estocStr);
-    
-        Vi nouVi = new Vi(ref, nom, lloc, preu, estoc);
+        
+        Vi nouVi = new Vi(ref, nom, origen, lloc, preu, estoc);
         try {
             botiga.afegeix(nouVi);
             System.out.println("Introduït:" + nouVi);
@@ -206,28 +210,35 @@ public class Entorn {
             System.out.println("Referències llegides: 0");
             return;
         }
-
+    
         BufferedReader lector = obrirFitxerLectura(FITXER_DADES);
         if (lector == null) {
             System.out.println("Referències llegides: 0");
             return;
         }
-
-        String linia;
+    
         try {
+            String linia;
             while ((linia = llegirLinia(lector)) != null) {
                 String[] dades = linia.split(";");
+                if (dades.length != 6) {
+                    System.err.println("ERROR: Format incorrecte a la línia: " + linia);
+                    continue;
+                }
+    
                 Vi vi = Vi.deArrayString(dades);
                 if (vi != null) {
                     try {
                         botiga.afegeix(vi);
                         comptador++;
-                    } catch (IllegalArgumentException | BotigaException e) {
-                        if (e instanceof BotigaException) {
-                            System.out.println("ERROR: massa entrades a botiga.csv");
-                            break;
-                        }
+                    } catch (IllegalArgumentException e) {
+                        System.err.println("ERROR: " + e.getMessage() + " - " + linia);
+                    } catch (BotigaException e) {
+                        System.out.println("ERROR: massa entrades a botiga.csv");
+                        break;
                     }
+                } else {
+                    System.err.println("ERROR: Dades no vàlides a la línia: " + linia);
                 }
             }
         } finally {
@@ -243,13 +254,14 @@ public class Entorn {
             System.out.println("Referències guardades: 0");
             return;
         }
-
+    
         try {
             botiga.iniciaRecorregut();
             Vi vi;
             while ((vi = botiga.getSeguent()) != null) {
                 String linia = String.join(";", vi.aArrayString());
                 if (!escriureLinia(escriptor, linia)) {
+                    System.err.println("ERROR: No s'ha pogut escriure el vi: " + vi.getRef());
                     break;
                 }
                 comptador++;
@@ -263,7 +275,7 @@ public class Entorn {
     private static boolean existeixFitxer(String nomFitxer) {
         return Files.exists(Paths.get(nomFitxer));
     }
-
+    
     private static BufferedReader obrirFitxerLectura(String nomFitxer) {
         try {
             return Files.newBufferedReader(Paths.get(nomFitxer));
@@ -272,16 +284,16 @@ public class Entorn {
             return null;
         }
     }
-
+    
     private static BufferedWriter obrirFitxerEscriptura(String nomFitxer) {
         try {
-            return Files.newBufferedWriter(Paths.get(nomFitxer));
+            return Files.newBufferedWriter(Paths.get(nomFitxer), StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
         } catch (IOException e) {
             System.err.println("Error obrint el fitxer per escriptura: " + e.getMessage());
             return null;
         }
     }
-
+    
     private static String llegirLinia(BufferedReader lector) {
         try {
             return lector.readLine();
@@ -290,7 +302,7 @@ public class Entorn {
             return null;
         }
     }
-
+    
     private static boolean escriureLinia(BufferedWriter escriptor, String linia) {
         try {
             escriptor.write(linia);
@@ -301,7 +313,7 @@ public class Entorn {
             return false;
         }
     }
-
+    
     private static void tancarFitxer(Closeable fitxer) {
         if (fitxer != null) {
             try {
