@@ -44,6 +44,13 @@ public class Vi {
         if (nouEstoc >= 0) this.estoc = nouEstoc;
     }
 
+    public void setLloc(String nouLloc) {
+        String llocNormalitzat = normalitzaLloc(nouLloc);
+        if (!llocNormalitzat.equals("LLOC NO VÀLID!")) {
+            this.lloc = llocNormalitzat;
+        }
+    }
+
     public boolean esValid() {
         return !ref.isBlank() && 
                !nom.equals("NOM NO VÀLID!") && 
