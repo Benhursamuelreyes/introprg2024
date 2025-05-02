@@ -124,9 +124,7 @@ public class Entorn {
         
         try {
             Vi viTrobat = botiga.cerca(ref);
-            if (viTrobat == null) {
-                System.out.println("No trobat");
-            } else {
+            if (viTrobat != null) {
                 System.out.println("Trobat:" + viTrobat);
             }
         } catch (IllegalArgumentException e) {
