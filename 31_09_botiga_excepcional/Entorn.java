@@ -15,7 +15,6 @@ public class Entorn {
             switch (comanda) {
                 case "surt":
                     guardarDades();
-                    System.out.println("Referències guardades: " + getComptadorGuardades());
                     sortir = true;
                     break;
                 case "ajuda":
