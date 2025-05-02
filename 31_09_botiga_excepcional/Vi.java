@@ -1,58 +1,40 @@
 public class Vi {
     private final String ref;
     private final String nom;
-    private String origen;
-    private String lloc;
-    private String tipus;
+    private final String origen;
+    private final String lloc;
+    private final String tipus;
+    private final String collita;
     private int preu;
     private int estoc;
 
-    public Vi(String ref, String nom, String origen, String lloc, String tipus, int preu) {
-        this(ref, nom, origen, lloc, tipus, preu, 0);
+    public Vi(String ref, String nom, String origen, String lloc, String tipus, String collita, int preu) {
+        this(ref, nom, origen, lloc, tipus, collita, preu, 0);
     }
 
-    public Vi(String ref, String nom, String origen, String lloc, String tipus, int preu, int estoc) {
+    public Vi(String ref, String nom, String origen, String lloc, String tipus, String collita, int preu, int estoc) {
         this.ref = ref;
         this.nom = normalitzaNom(nom);
         this.origen = normalitzaOrigen(origen);
         this.lloc = normalitzaLloc(lloc);
-        this.tipus =normalitzaTipus(tipus);
+        this.tipus = normalitzaTipus(tipus);
+        this.collita = normalitzaCollita(collita);
         this.preu = (preu < 0) ? -1 : preu;
         this.estoc = (estoc < 0) ? -1 : estoc;
     }
 
-    public String getRef() {
-        return ref;
-    }
-
-    public String getNom() {
-        return nom;
-    }
-
-    public String getOrigen() {
-        return origen;
-    }
-
-    public String getLloc() {
-        return lloc;
-    }
-
-    public String getTipus() {
-        return tipus;
-    }
-
-    public int getPreu() {
-        return preu;
-    }
-
-    public int getEstoc() {
-        return estoc;
-    }
+    public String getRef() { return ref; }
+    public String getNom() { return nom; }
+    public String getOrigen() { return origen; }
+    public String getLloc() { return lloc; }
+    public String getTipus() { return tipus; }
+    public String getCollita() { return collita; }
+    public int getPreu() { return preu; }
+    public int getEstoc() { return estoc; }
 
     public void setPreu(int nouPreu) {
         if (nouPreu >= 0) this.preu = nouPreu;
     }
-
     public void setEstoc(int nouEstoc) {
         if (nouEstoc >= 0) this.estoc = nouEstoc;
     }
@@ -62,7 +44,8 @@ public class Vi {
                !nom.equals("NOM NO VÀLID!") && 
                !origen.equals("ORIGEN NO VÀLID!") &&
                !lloc.equals("LLOC NO VÀLID!") &&
-               !tipus.equals("TIPUS NO VÀLID!") && 
+               !tipus.equals("TIPUS NO VÀLID!") &&
+               !collita.equals("COLLITA NO VÀLIDA!") && 
                preu >= 0 && 
                estoc >= 0;
     }
@@ -71,36 +54,32 @@ public class Vi {
         if (nom == null || nom.trim().isEmpty()) return "NOM NO VÀLID!";
         return nom.trim().replaceAll("\\s+", " ");
     }
-
     public static String normalitzaOrigen(String origen) {
         if (origen == null || origen.trim().isEmpty()) return "ORIGEN NO VÀLID!";
         return origen.trim().replaceAll("\\s+", " ");
     }
-
     public static String normalitzaLloc(String lloc) {
         if (lloc == null || lloc.trim().isEmpty()) return "LLOC NO VÀLID!";
         return lloc.trim().replaceAll("\\s+", " ");
     }
-
     public static String normalitzaTipus(String tipus) {
         if (tipus == null || tipus.trim().isEmpty()) return "TIPUS NO VÀLID!";
         return tipus.trim().replaceAll("\\s+", " ");
     }
+    public static String normalitzaCollita(String collita) {
+        if (collita == null || collita.trim().isEmpty()) return "COLLITA NO VÀLIDA!";
+        return collita.trim().replaceAll("\\s+", " ");
+    }
 
     public String[] aArrayString() {
         return new String[]{
-            ref, 
-            nom, 
-            origen, 
-            lloc, 
-            tipus, 
-            String.valueOf(preu), 
-            String.valueOf(estoc)
+            ref, nom, origen, lloc, tipus, collita,
+            String.valueOf(preu), String.valueOf(estoc)
         };
     }
 
     public static Vi deArrayString(String[] dades) {
-        if (dades == null || dades.length != 7) return null;
+        if (dades == null || dades.length != 8) return null;
 
         String ref = dades[0].trim();
         if (ref.isEmpty()) return null;
@@ -117,11 +96,14 @@ public class Vi {
         String tipus = normalitzaTipus(dades[4]);
         if (tipus.equals("TIPUS NO VÀLID!")) return null;
 
+        String collita = normalitzaCollita(dades[5]);
+        if (collita.equals("COLLITA NO VÀLIDA!")) return null;
+
         try {
-            int preu = Integer.parseInt(dades[5].trim());
-            int estoc = Integer.parseInt(dades[6].trim());
+            int preu = Integer.parseInt(dades[6].trim());
+            int estoc = Integer.parseInt(dades[7].trim());
             if (preu < 0 || estoc < 0) return null;
-            return new Vi(ref, nom, origen, lloc, tipus, preu, estoc);
+            return new Vi(ref, nom, origen, lloc, tipus, collita, preu, estoc);
         } catch (NumberFormatException e) {
             return null;
         }
@@ -129,6 +111,10 @@ public class Vi {
 
     @Override
     public String toString() {
-        return String.format("\n Vi: %s\n Referència: %s\n Origen: %s\n Lloc: %s\n Tipus: %s\n Preu: %d\n Estoc: %d", nom, ref, origen, lloc, tipus, preu, estoc);
+        return String.format(
+            "\n    Vi: %s\n    Referència: %s\n    Origen: %s\n    Lloc: %s\n" +
+            "    Tipus: %s\n    Collita: %s\n    Preu: %d\n    Estoc: %d", 
+            nom, ref, origen, lloc, tipus, collita, preu, estoc
+        );
     }
 }

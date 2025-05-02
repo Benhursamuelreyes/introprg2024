@@ -88,6 +88,10 @@ public class Entorn {
         System.out.print("tipus (enter cancel·la)> ");
         String tipus = Entrada.readLine().trim();
         if (tipus.isEmpty()) return;
+
+        System.out.print("collita (enter cancel·la)> ");
+    String collita = Entrada.readLine().trim();
+    if (collita.isEmpty()) return;
         
         System.out.print("preu (en cèntims)> ");
         String preuStr = Entrada.readLine().trim();
@@ -105,7 +109,7 @@ public class Entorn {
         }
         int estoc = estocStr.isEmpty() ? 0 : Integer.parseInt(estocStr);
         
-        Vi nouVi = new Vi(ref, nom, origen, lloc, tipus, preu, estoc);
+        Vi nouVi = new Vi(ref, nom, origen, lloc, tipus, collita, preu, estoc);
         try {
             botiga.afegeix(nouVi);
             System.out.println("Introduït:" + nouVi);
@@ -225,8 +229,8 @@ public class Entorn {
             String linia;
             while ((linia = llegirLinia(lector)) != null) {
                 String[] dades = linia.split(";");
-                if (dades.length != 7) {
-                    System.err.println("ERROR: Format incorrecte a la línia (esperats 7 camps): " + linia);
+                if (dades.length != 8) {
+                    System.err.println("ERROR: Format incorrecte a la línia (esperats 8 camps): " + linia);
                     continue;
                 }
     
@@ -272,8 +276,8 @@ public class Entorn {
             tancarFitxer(escriptor);
         }
         System.out.println("Referències guardades: " + comptador);
-    }    
-
+    }
+    
     private static boolean existeixFitxer(String nomFitxer) {
         return Files.exists(Paths.get(nomFitxer));
     }
