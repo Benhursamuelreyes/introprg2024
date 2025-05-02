@@ -107,16 +107,13 @@ public class Entorn {
         System.out.print("ref> ");
         String ref = Entrada.readLine().trim();
         
-        // Si l'entrada és buida, tornem al prompt principal sense fer res
         if (ref.isEmpty()) {
             return;
         }
         
         try {
             Vi viTrobat = botiga.cerca(ref);
-            if (viTrobat == null) {
-                System.out.println("No trobat");
-            } else {
+            if (viTrobat != null) {
                 System.out.println("Trobat:");
                 System.out.println("    Ref: " + viTrobat.getRef());
                 System.out.println("    Nom: " + viTrobat.getNom());
