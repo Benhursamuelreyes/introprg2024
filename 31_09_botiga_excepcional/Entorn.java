@@ -12,9 +12,10 @@ public class Entorn {
         while (!sortir) {
             mostraPrompt();
             String comanda = Entrada.readLine().trim();
-            
             switch (comanda) {
                 case "surt":
+                    guardarDades();
+                    System.out.println("Referències guardades: " + getComptadorGuardades());
                     sortir = true;
                     break;
                 case "ajuda":
@@ -38,7 +39,6 @@ public class Entorn {
                     mostraErrorComandaDesconeguda();
             }
         }
-        guardarDades();
         mostraComiat();
     }
 
@@ -254,28 +254,32 @@ public class Entorn {
     }
     
     private static void guardarDades() {
-        int comptador = 0;
-        BufferedWriter escriptor = obrirFitxerEscriptura(FITXER_DADES);
-        if (escriptor == null) {
-            System.out.println("Referències guardades: 0");
-            return;
-        }
-    
+        BufferedWriter escriptor = null;
         try {
+            escriptor = obrirFitxerEscriptura(FITXER_DADES);
+            if (escriptor == null) return;
+            
             botiga.iniciaRecorregut();
             Vi vi;
             while ((vi = botiga.getSeguent()) != null) {
                 String linia = String.join(";", vi.aArrayString());
-                if (!escriureLinia(escriptor, linia)) {
-                    System.err.println("ERROR: No s'ha pogut escriure el vi: " + vi.getRef());
-                    break;
-                }
-                comptador++;
+                escriptor.write(linia);
+                escriptor.newLine();
             }
+        } catch (IOException e) {
+            System.err.println("Error guardant dades: " + e.getMessage());
         } finally {
             tancarFitxer(escriptor);
         }
-        System.out.println("Referències guardades: " + comptador);
+    }
+
+    private static int getComptadorGuardades() {
+        int comptador = 0;
+        botiga.iniciaRecorregut();
+        while (botiga.getSeguent() != null) {
+            comptador++;
+        }
+        return comptador;
     }
     
     private static boolean existeixFitxer(String nomFitxer) {
