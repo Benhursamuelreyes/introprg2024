@@ -118,12 +118,12 @@ public class Entorn {
     }
 
     private static void processaCerca() {
-        System.out.print("nom (enter cancel·la)> ");
-        String nom = Entrada.readLine().trim();
-        if (nom.isEmpty()) return;
+        System.out.print("ref> ");
+        String ref = Entrada.readLine().trim();
+        if (ref.isEmpty()) return;
         
         try {
-            Vi viTrobat = botiga.cerca(nom);
+            Vi viTrobat = botiga.cerca(ref);
             if (viTrobat == null) {
                 System.out.println("No trobat");
             } else {
