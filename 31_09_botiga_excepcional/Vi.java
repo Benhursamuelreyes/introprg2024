@@ -23,6 +23,11 @@ public class Vi {
         this.estoc = (estoc < 0) ? -1 : estoc;
     }
 
+    public Vi(String ref, String nom, int preu, int estoc, String origen, String lloc, String tipus, String collita) {
+        this(ref, nom, origen, lloc, tipus, collita, preu, estoc);
+    }
+
+
     public String getRef() { return ref; }
     public String getNom() { return nom; }
     public String getOrigen() { return origen; }
