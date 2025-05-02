@@ -70,37 +70,40 @@ public class Entorn {
 
     private static void processaAfegeix() {
         System.out.print("referència (enter cancel·la)> ");
-    String ref = Entrada.readLine().trim();
-    if (ref.isEmpty()) return;
+        String ref = Entrada.readLine().trim();
+        if (ref.isEmpty()) return;
     
-    System.out.print("nom (enter cancel·la)> ");
-    String nom = Entrada.readLine().trim();
-    if (nom.isEmpty()) return;
+        System.out.print("nom (enter cancel·la)> ");
+        String nom = Entrada.readLine().trim();
+        if (nom.isEmpty()) return;
     
-    System.out.print("preu (en cèntims)> ");
-    String preuStr = Entrada.readLine().trim();
-    if (!esEnterPositiu(preuStr)) {
-        System.out.println("ERROR: cal un enter positiu");
-        return;
-    }
-    int preu = preuStr.isEmpty() ? 0 : Integer.parseInt(preuStr);
+        System.out.print("lloc (enter cancel·la)> ");
+        String lloc = Entrada.readLine().trim();
+        if (lloc.isEmpty()) return;
     
-    System.out.print("estoc (enter sense estoc)> ");
-    String estocStr = Entrada.readLine().trim();
-    if (!esEnterPositiu(estocStr)) {
-        System.out.println("ERROR: cal un enter positiu");
-        return;
-    }
-    int estoc = estocStr.isEmpty() ? 0 : Integer.parseInt(estocStr);
+        System.out.print("preu (en cèntims)> ");
+        String preuStr = Entrada.readLine().trim();
+        if (!esEnterPositiu(preuStr)) {
+            System.out.println("ERROR: cal un enter positiu");
+            return;
+        }
+        int preu = preuStr.isEmpty() ? 0 : Integer.parseInt(preuStr);
     
-    Vi nouVi = new Vi(ref, nom, preu, estoc);
-    try {
-        Vi resultat = botiga.afegeix(nouVi);
-        System.out.println("Introduït:" + nouVi);
-    } catch (IllegalArgumentException | BotigaException e) {
-        System.out.println("ERROR: " + e.getMessage());
-    }
-
+        System.out.print("estoc (enter sense estoc)> ");
+        String estocStr = Entrada.readLine().trim();
+        if (!esEnterPositiu(estocStr)) {
+            System.out.println("ERROR: cal un enter positiu");
+            return;
+        }
+        int estoc = estocStr.isEmpty() ? 0 : Integer.parseInt(estocStr);
+    
+        Vi nouVi = new Vi(ref, nom, lloc, preu, estoc);
+        try {
+            botiga.afegeix(nouVi);
+            System.out.println("Introduït:" + nouVi);
+        } catch (IllegalArgumentException | BotigaException e) {
+            System.out.println("ERROR: " + e.getMessage());
+        }
     }
 
     private static void processaCerca() {

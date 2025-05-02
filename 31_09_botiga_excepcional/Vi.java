@@ -1,17 +1,19 @@
 public class Vi {
     private final String ref;
     private final String nom;
+    private final String lloc;
     private int preu;
     private int estoc;
 
     // Constructores
-    public Vi(String ref, String nom, int preu) {
-        this(ref, nom, preu, 0);
+    public Vi(String ref, String nom, String lloc, int preu) {
+        this(ref, nom, lloc, preu, 0);
     }
 
-    public Vi(String ref, String nom, int preu, int estoc) {
+    public Vi(String ref, String nom, String lloc, int preu, int estoc) {
         this.ref = ref;
         this.nom = normalitzaNom(nom);
+        this.lloc = normalitzaLloc(lloc);
         this.preu = (preu < 0) ? -1 : preu;
         this.estoc = (estoc < 0) ? -1 : estoc;
     }
@@ -22,6 +24,10 @@ public class Vi {
 
     public String getNom() {
         return nom;
+    }
+    
+    public String getLloc() {
+        return lloc;
     }
 
     public int getPreu() {
@@ -45,7 +51,10 @@ public class Vi {
     }
 
     public boolean esValid() {
-        return !ref.isBlank() && !nom.equals("NOM NO VÀLID!") && preu >= 0 && estoc >= 0;
+        return !ref.isBlank() && 
+               !nom.equals("NOM NO VÀLID!") && 
+               !lloc.equals("LLOC NO VÀLID!") && 
+               preu >= 0 && estoc >= 0;
     }
 
     public static String normalitzaNom(String nom) {
@@ -55,42 +64,40 @@ public class Vi {
         return nom.trim().replaceAll("\\s+", " ");
     }
 
+    public static String normalitzaLloc(String lloc) {
+        if (lloc == null || lloc.trim().isEmpty()) return "LLOC NO VÀLID!";
+        return lloc.trim().replaceAll("\\s+", " ");
+    }
+
+
     public String[] aArrayString() {
-        return new String[]{this.ref, this.nom, String.valueOf(this.preu), String.valueOf(this.estoc)};
+        return new String[]{this.ref, this.nom, this.lloc, String.valueOf(this.preu), String.valueOf(this.estoc)};
     }
 
     public static Vi deArrayString(String[] dades) {
-        if (dades == null || dades.length != 4) {
-            return null;
-        }
+        if (dades == null || dades.length != 5) return null;
 
         String ref = dades[0].trim();
-        if (ref.isEmpty()) {
-            return null;
-        }
+        if (ref.isEmpty()) return null;
 
         String nom = normalitzaNom(dades[1]);
-        if (nom.equals("NOM NO VÀLID!")) {
-            return null;
-        }
+        if (nom.equals("NOM NO VÀLID!")) return null;
 
-        int preu;
-        int estoc;
+        String lloc = normalitzaLloc(dades[2]);
+        if (lloc.equals("LLOC NO VÀLID!")) return null;
+
         try {
-            preu = Integer.parseInt(dades[2].trim());
-            estoc = Integer.parseInt(dades[3].trim());
-            if (preu < 0 || estoc < 0) {
-                return null;
-            }
+            int preu = Integer.parseInt(dades[3].trim());
+            int estoc = Integer.parseInt(dades[4].trim());
+            if (preu < 0 || estoc < 0) return null;
+            return new Vi(ref, nom, lloc, preu, estoc);
         } catch (NumberFormatException e) {
             return null;
         }
-
-        return new Vi(ref, nom, preu, estoc);
     }
 
     @Override
     public String toString() {
-        return String.format("\n Vi: %s\n Referència: %s\n Preu: %d\n Estoc: %d", nom, ref, preu, estoc);
+        return String.format("\n Vi: %s\n Referència: %s\n Lloc: %s\n Preu: %d\n Estoc: %d", nom, ref, lloc, preu, estoc);
     }
 }
