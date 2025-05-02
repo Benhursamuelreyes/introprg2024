@@ -28,24 +28,6 @@ public class Botiga {
         return null;
     }
 
-    public Vi cerca(String nom) {
-        if (nom == null) {
-            throw new IllegalArgumentException("La referència no pot ser null");
-        }
-        
-        String nomNormalitzat = Vi.normalitzaNom(nom);
-        if (nomNormalitzat.equals("NOM NO VÀLID!")) {
-            return null;
-        }
-
-        for (Vi vi : vins) {
-            if (vi != null && vi.getNom().equalsIgnoreCase(nomNormalitzat)) {
-                return vi;
-            }
-        }
-        return null;
-    }
-
     public Vi afegeix(Vi nouVi) throws BotigaException {
         if (nouVi == null) {
             throw new IllegalArgumentException("El vi no pot ser null");
@@ -90,5 +72,51 @@ public class Botiga {
             }
         }
         return null;
+    }
+
+    public Vi cerca(String ref) {
+        if (ref == null) {
+            throw new IllegalArgumentException("La referència no pot ser null");
+        }
+        
+        String refNormalitzada = Vi.normalitzaString(ref);
+        if (refNormalitzada.equals("VALOR NO VÀLID!")) {
+            return null;
+        }
+
+        for (Vi vi : vins) {
+            if (vi != null && vi.getRef().equalsIgnoreCase(refNormalitzada)) {
+                return vi;
+            }
+        }
+        return null;
+    }
+
+    public Vi cerca(Vi plantilla) {
+        if (plantilla == null) {
+            throw new IllegalArgumentException("La plantilla no pot ser null");
+        }
+        
+        if (!plantilla.esValid()) {
+            return null;
+        }
+
+        for (Vi vi : vins) {
+            if (vi != null && coincideAmbPlantilla(vi, plantilla)) {
+                return vi;
+            }
+        }
+        return null;
+    }
+
+    private boolean coincideAmbPlantilla(Vi vi, Vi plantilla) {
+        return (plantilla.getRef() == null || plantilla.getRef().equalsIgnoreCase(vi.getRef())) &&
+               (plantilla.getNom() == null || plantilla.getNom().equalsIgnoreCase(vi.getNom())) &&
+               (plantilla.getOrigen() == null || plantilla.getOrigen().equalsIgnoreCase(vi.getOrigen())) &&
+               (plantilla.getLloc() == null || plantilla.getLloc().equalsIgnoreCase(vi.getLloc())) &&
+               (plantilla.getTipus() == null || plantilla.getTipus().equalsIgnoreCase(vi.getTipus())) &&
+               (plantilla.getCollita() == null || plantilla.getCollita().equalsIgnoreCase(vi.getCollita())) &&
+               (plantilla.getPreu() <= 0 || plantilla.getPreu() == vi.getPreu()) &&
+               (plantilla.getEstoc() <= 0 || plantilla.getEstoc() == vi.getEstoc());
     }
 }

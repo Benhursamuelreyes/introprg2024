@@ -121,6 +121,41 @@ public class Vi {
         }
     }
 
+    public static String normalitzaString(String valor) {
+        if (valor == null || valor.trim().isEmpty()) {
+            return "VALOR NO VÀLID!";
+        }
+        return valor.trim().replaceAll("\\s+", " ");
+    }
+
+    public Vi cerca(Vi[] vins, Vi plantilla) {
+        if (plantilla == null) {
+            throw new IllegalArgumentException("La plantilla no pot ser null");
+        }
+        
+        if (!plantilla.esValid()) {
+            return null;
+        }
+
+        for (Vi vi : vins) {
+            if (vi != null && coincideAmbPlantilla(vi, plantilla)) {
+                return vi;
+            }
+        }
+        return null;
+    }
+
+    private static boolean coincideAmbPlantilla(Vi vi, Vi plantilla) {
+        return (plantilla.getRef() == null || plantilla.getRef().equalsIgnoreCase(vi.getRef())) &&
+               (plantilla.getNom() == null || plantilla.getNom().equalsIgnoreCase(vi.getNom())) &&
+               (plantilla.getOrigen() == null || plantilla.getOrigen().equalsIgnoreCase(vi.getOrigen())) &&
+               (plantilla.getLloc() == null || plantilla.getLloc().equalsIgnoreCase(vi.getLloc())) &&
+               (plantilla.getTipus() == null || plantilla.getTipus().equalsIgnoreCase(vi.getTipus())) &&
+               (plantilla.getCollita() == null || plantilla.getCollita().equalsIgnoreCase(vi.getCollita())) &&
+               (plantilla.getPreu() <= 0 || plantilla.getPreu() == vi.getPreu()) &&
+               (plantilla.getEstoc() <= 0 || plantilla.getEstoc() == vi.getEstoc());
+    }
+
     @Override
     public String toString() {
         return String.format(
