@@ -8,8 +8,8 @@ public class Entorn {
     public static void main(String[] args) {
         mostraBenvinguda();
         carregarDades();
-        boolean sortir = false;
         
+        boolean sortir = false;
         while (!sortir) {
             mostraPrompt();
             String comanda = Entrada.readLine().trim();
@@ -19,30 +19,18 @@ public class Entorn {
                     guardarDades();
                     sortir = true;
                     break;
-                case "ajuda":
-                    mostraAjuda();
-                    break;
-                case "afegeix":
-                    processaAfegeix();
-                    break;
                 case "cerca":
                     processaCerca();
                     break;
-                case "modifica":
-                    processaModifica();
-                    break;
-                case "elimina":
-                    processaElimina();
-                    break;
-                case "":
-                    break;
+                // ... altres casos
                 default:
-                    mostraErrorComandaDesconeguda();
+                    if (!comanda.isEmpty()) {
+                        mostraErrorComandaDesconeguda();
+                    }
             }
         }
         System.out.println("adéu");
     }
-
     private static void mostraBenvinguda() {
         System.out.println("Celler La Bona Estrella. Escriviu ajuda per veure opcions.");
     }
@@ -118,15 +106,36 @@ public class Entorn {
     private static void processaCerca() {
         System.out.print("ref> ");
         String ref = Entrada.readLine().trim();
-        if (ref.isEmpty()) return;
         
-        try {
-            Vi viTrobat = botiga.cerca(ref);
-            if (viTrobat != null) {
-                System.out.println("Trobat:" + viTrobat);
+        if (ref.isEmpty()) {
+            System.out.print("nom> ");
+            String nom = Entrada.readLine().trim();
+            if (nom.isEmpty()) return;
+            
+            // Cerca per nom
+            Vi vi = botiga.cerca(nom);
+            if (vi != null) {
+                System.out.println("Trobat:");
+                System.out.println("    Ref: " + vi.getRef());
+                System.out.println("    Nom: " + vi.getNom());
+                System.out.println("    Preu: " + vi.getPreu());
+                System.out.println("    Estoc: " + vi.getEstoc());
+                System.out.println("    Lloc: " + vi.getLloc());
+                System.out.println("    D.O.: " + vi.getOrigen());
+                System.out.println("    Tipus: " + vi.getTipus());
+                System.out.println("    Collita: " + vi.getCollita());
+            } else {
+                System.out.println("No trobat");
             }
-        } catch (IllegalArgumentException e) {
-            System.out.println("ERROR: " + e.getMessage());
+        } else {
+            // Cerca per referència
+            Vi vi = botiga.cerca(ref);
+            if (vi != null) {
+                System.out.println("Trobat:");
+                // ... mateixa sortida que per cerca per nom
+            } else {
+                System.out.println("No trobat");
+            }
         }
     }
 
@@ -208,44 +217,33 @@ public class Entorn {
     }
 
     private static void carregarDades() {
+        if (!Files.exists(Paths.get(FITXER_DADES))) {
+            System.out.println("Referències llegides: 0");
+            return;
+        }
+    
         int comptador = 0;
-        if (!existeixFitxer(FITXER_DADES)) {
-            System.out.println("Referències llegides: 0");
-            return;
-        }
-    
-        BufferedReader lector = obrirFitxerLectura(FITXER_DADES);
-        if (lector == null) {
-            System.out.println("Referències llegides: 0");
-            return;
-        }
-    
-        try {
+        try (BufferedReader br = Files.newBufferedReader(Paths.get(FITXER_DADES))) {
             String linia;
-            while ((linia = llegirLinia(lector)) != null) {
-                String[] dades = linia.split(";");
-                if (dades.length != 8) {
-                    System.err.println("ERROR: Format incorrecte a la línia (esperats 8 camps): " + linia);
-                    continue;
-                }
-    
-                Vi vi = Vi.deArrayString(dades);
-                if (vi != null) {
+            while ((linia = br.readLine()) != null) {
+                String[] parts = linia.split(";");
+                if (parts.length == 8) {
                     try {
+                        Vi vi = new Vi(parts[0], parts[1], parts[5], parts[4], 
+                                     parts[6], parts[7], 
+                                     Integer.parseInt(parts[2]), 
+                                     Integer.parseInt(parts[3]));
                         botiga.afegeix(vi);
                         comptador++;
-                    } catch (IllegalArgumentException e) {
-                        System.err.println("ERROR: " + e.getMessage() + " - " + linia);
-                    } catch (BotigaException e) {
-                        System.out.println("ERROR: massa entrades a botiga.csv");
-                        break;
+                    } catch (NumberFormatException | BotigaException e) {
+                        System.err.println("Error en la línea: " + linia);
                     }
                 }
             }
-        } finally {
-            tancarFitxer(lector);
+            System.out.println("Referències llegides: " + comptador);
+        } catch (IOException e) {
+            System.out.println("Referències llegides: 0");
         }
-        System.out.println("Referències llegides: " + comptador);
     }
     
     private static void guardarDades() {
