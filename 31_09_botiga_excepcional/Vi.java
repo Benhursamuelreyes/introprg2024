@@ -1,7 +1,7 @@
 public class Vi {
     private final String ref;
     private final String nom;
-    private final String lloc;
+    private String lloc;
     private int preu;
     private int estoc;
 
