@@ -106,14 +106,19 @@ public class Entorn {
     private static void processaCerca() {
         System.out.print("ref> ");
         String ref = Entrada.readLine().trim();
-        
         if (ref.isEmpty()) {
-            return;
+            System.out.print("nom> ");
+            String nom = Entrada.readLine().trim();
+            if (nom.isEmpty()) {
+                return;
+            }
+            ref = nom;
         }
-        
         try {
             Vi viTrobat = botiga.cerca(ref);
-            if (viTrobat != null) {
+            if (viTrobat == null) {
+                System.out.println("No trobat");
+            } else {
                 System.out.println("Trobat:");
                 System.out.println("    Ref: " + viTrobat.getRef());
                 System.out.println("    Nom: " + viTrobat.getNom());
