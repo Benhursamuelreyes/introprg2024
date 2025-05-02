@@ -9,9 +9,11 @@ public class Entorn {
         mostraBenvinguda();
         carregarDades();
         boolean sortir = false;
+        
         while (!sortir) {
             mostraPrompt();
             String comanda = Entrada.readLine().trim();
+            
             switch (comanda) {
                 case "surt":
                     guardarDades();
@@ -38,7 +40,7 @@ public class Entorn {
                     mostraErrorComandaDesconeguda();
             }
         }
-        mostraComiat();
+        System.out.println("adéu");
     }
 
     private static void mostraBenvinguda() {
@@ -47,10 +49,6 @@ public class Entorn {
 
     private static void mostraPrompt() {
         System.out.print("botiga> ");
-    }
-
-    private static void mostraComiat() {
-        System.out.println("adéu");
     }
 
     private static void mostraAjuda() {
