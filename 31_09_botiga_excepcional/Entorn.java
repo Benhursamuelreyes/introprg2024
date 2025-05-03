@@ -22,15 +22,27 @@ public class Entorn {
                 case "cerca":
                     processaCerca();
                     break;
-                // ... altres casos
+                case "ajuda":
+                    mostraAjuda();
+                    break;
+                case "afegeix":
+                    processaAfegeix();
+                    break;
+                case "modifica":
+                    processaModifica();
+                    break;
+                case "elimina":
+                    processaElimina();
+                    break;
+                case "":
+                    break;
                 default:
-                    if (!comanda.isEmpty()) {
-                        mostraErrorComandaDesconeguda();
-                    }
+                    mostraErrorComandaDesconeguda();
             }
         }
         System.out.println("adéu");
     }
+
     private static void mostraBenvinguda() {
         System.out.println("Celler La Bona Estrella. Escriviu ajuda per veure opcions.");
     }
@@ -110,6 +122,11 @@ public class Entorn {
             System.out.print("nom> ");
             String nom = Entrada.readLine().trim();
             if (nom.isEmpty()) {
+                botiga.iniciaRecorregut();
+                Vi primerVi = botiga.getSeguent();
+                if (primerVi != null) {
+                    mostraVi(primerVi);
+                }
                 return;
             }
             ref = nom;
@@ -117,19 +134,23 @@ public class Entorn {
         try {
             Vi viTrobat = botiga.cerca(ref);
             if (viTrobat != null) {
-                System.out.println("Trobat:");
-                System.out.println("    Ref: " + viTrobat.getRef());
-                System.out.println("    Nom: " + viTrobat.getNom());
-                System.out.println("    Preu: " + viTrobat.getPreu());
-                System.out.println("    Estoc: " + viTrobat.getEstoc());
-                System.out.println("    Lloc: " + viTrobat.getLloc());
-                System.out.println("    D.O.: " + viTrobat.getOrigen());
-                System.out.println("    Tipus: " + viTrobat.getTipus());
-                System.out.println("    Collita: " + viTrobat.getCollita());
+                mostraVi(viTrobat);
             }
         } catch (IllegalArgumentException e) {
             System.out.println("ERROR: " + e.getMessage());
         }
+    }
+    
+    private static void mostraVi(Vi vi) {
+        System.out.println("Trobat:");
+        System.out.println("    Ref: " + vi.getRef());
+        System.out.println("    Nom: " + vi.getNom());
+        System.out.println("    Preu: " + vi.getPreu());
+        System.out.println("    Estoc: " + vi.getEstoc());
+        System.out.println("    Lloc: " + vi.getLloc());
+        System.out.println("    D.O.: " + vi.getOrigen());
+        System.out.println("    Tipus: " + vi.getTipus());
+        System.out.println("    Collita: " + vi.getCollita());
     }
 
     private static void processaModifica() {
@@ -262,54 +283,12 @@ public class Entorn {
         }
     }
 
-    private static int getComptadorGuardades() {
-        int comptador = 0;
-        botiga.iniciaRecorregut();
-        while (botiga.getSeguent() != null) {
-            comptador++;
-        }
-        return comptador;
-    }
-    
-    private static boolean existeixFitxer(String nomFitxer) {
-        return Files.exists(Paths.get(nomFitxer));
-    }
-
-    private static BufferedReader obrirFitxerLectura(String nomFitxer) {
-        try {
-            return Files.newBufferedReader(Paths.get(nomFitxer));
-        } catch (IOException e) {
-            System.err.println("Error obrint el fitxer per lectura: " + e.getMessage());
-            return null;
-        }
-    }
-
     private static BufferedWriter obrirFitxerEscriptura(String nomFitxer) {
         try {
             return Files.newBufferedWriter(Paths.get(nomFitxer));
         } catch (IOException e) {
             System.err.println("Error obrint el fitxer per escriptura: " + e.getMessage());
             return null;
-        }
-    }
-
-    private static String llegirLinia(BufferedReader lector) {
-        try {
-            return lector.readLine();
-        } catch (IOException e) {
-            System.err.println("Error llegint del fitxer: " + e.getMessage());
-            return null;
-        }
-    }
-
-    private static boolean escriureLinia(BufferedWriter escriptor, String linia) {
-        try {
-            escriptor.write(linia);
-            escriptor.newLine();
-            return true;
-        } catch (IOException e) {
-            System.err.println("Error escrivint al fitxer: " + e.getMessage());
-            return false;
         }
     }
 
