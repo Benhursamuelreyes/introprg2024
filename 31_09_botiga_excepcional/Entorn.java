@@ -118,30 +118,34 @@ public class Entorn {
     private static void processaCerca() {
         System.out.print("ref> ");
         String ref = Entrada.readLine().trim();
+        
         if (ref.isEmpty()) {
             System.out.print("nom> ");
             String nom = Entrada.readLine().trim();
             if (nom.isEmpty()) {
-                botiga.iniciaRecorregut();
-                Vi primerVi = botiga.getSeguent();
+                // Mostrar el primer vi de la botiga
+                Vi primerVi = obtenirPrimerVi();
                 if (primerVi != null) {
-                    mostraVi(primerVi);
+                    mostrarDetallsVi(primerVi);
                 }
                 return;
             }
             ref = nom;
         }
-        try {
-            Vi viTrobat = botiga.cerca(ref);
-            if (viTrobat != null) {
-                mostraVi(viTrobat);
-            }
-        } catch (IllegalArgumentException e) {
-            System.out.println("ERROR: " + e.getMessage());
+    
+        // Búsqueda normal por referencia o nombre
+        Vi viTrobat = botiga.cerca(ref);
+        if (viTrobat != null) {
+            mostrarDetallsVi(viTrobat);
         }
     }
     
-    private static void mostraVi(Vi vi) {
+    private static Vi obtenirPrimerVi() {
+        botiga.iniciaRecorregut();
+        return botiga.getSeguent();
+    }
+    
+    private static void mostrarDetallsVi(Vi vi) {
         System.out.println("Trobat:");
         System.out.println("    Ref: " + vi.getRef());
         System.out.println("    Nom: " + vi.getNom());
@@ -151,6 +155,7 @@ public class Entorn {
         System.out.println("    D.O.: " + vi.getOrigen());
         System.out.println("    Tipus: " + vi.getTipus());
         System.out.println("    Collita: " + vi.getCollita());
+        System.out.println();
     }
 
     private static void processaModifica() {
