@@ -1,3 +1,0 @@
-interface AnimalDeCompanyia {
-    String deixatEstimar();
-}
