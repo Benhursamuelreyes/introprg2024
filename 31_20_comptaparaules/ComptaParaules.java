@@ -39,8 +39,8 @@ public class ComptaParaules {
                 comptadorParaules.put(normalitzada, comptadorParaules.getOrDefault(normalitzada, 0) + 1);
                 System.out.printf("%s -> %d%n", normalitzada, comptadorParaules.get(normalitzada));
             }
-            System.out.println("adéu");
         }
+        System.out.println("adéu");
     }
 
     private static String netejarParaula(String paraula) {
