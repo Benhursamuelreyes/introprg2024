@@ -45,8 +45,8 @@ public class ComptaParaules {
 
     private static String netejarParaula(String paraula) {
         return paraula
-            .replaceAll("^[^a-zA-Z0-9]", "")
-            .replaceAll("[^a-zA-Z0-9]$", "");
+                .replaceAll("^[^\\p{L}\\p{N}]", "")
+                .replaceAll("[^\\p{L}\\p{N}]$", "");
     }
 
     private static String normalitzarParaula(String paraula) {
@@ -58,5 +58,4 @@ public class ComptaParaules {
         }
         return sb.toString();
     }
-
 }
