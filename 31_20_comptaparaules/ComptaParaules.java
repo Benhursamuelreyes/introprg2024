@@ -8,7 +8,6 @@
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Scanner;
 
 public class ComptaParaules {
     private static final Map<Character, Character> accentsMap = new HashMap<>();
@@ -27,31 +26,22 @@ public class ComptaParaules {
     }
 
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
         Map<String, Integer> comptadorParaules = new HashMap<>();
-        
+        System.out.println("Ves introduint frases. Enter per finalitzar.");
         while (true) {
-            String linia = scanner.nextLine().trim();
-            if (linia.isEmpty()) {
-                break;
-            }
-            
+            String linia = Entrada.readLine().trim();
+            if (linia.isEmpty()) break;
             String[] paraules = linia.split("\\s+");
             for (String paraula : paraules) {
                 String neteja = netejarParaula(paraula);
                 String normalitzada = normalitzarParaula(neteja);
-                
                 if (normalitzada.isEmpty()) continue;
-                
-                // Actualitzar comptador
                 comptadorParaules.put(normalitzada, comptadorParaules.getOrDefault(normalitzada, 0) + 1);
                 System.out.printf("%s -> %d%n", normalitzada, comptadorParaules.get(normalitzada));
             }
         }
-        scanner.close();
     }
 
-    // Elimina caràcters no alfanumèrics del principi i final
     private static String netejarParaula(String paraula) {
         return paraula
             .replaceAll("^[^a-zA-Z0-9]", "")
@@ -61,12 +51,10 @@ public class ComptaParaules {
     private static String normalitzarParaula(String paraula) {
         paraula = paraula.toLowerCase();
         StringBuilder sb = new StringBuilder();
-        
         for (char c : paraula.toCharArray()) {
             char substitut = accentsMap.getOrDefault(c, c);
             sb.append(substitut);
         }
-        
         return sb.toString();
     }
 
