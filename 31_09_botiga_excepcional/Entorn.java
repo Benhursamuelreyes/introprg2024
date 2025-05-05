@@ -1,3 +1,16 @@
+/*
+ * La nostra aplicació està funcionant força bé. La Sra. Estrella està contenta i ha
+ * començat a provar-la amb els seus clients. El Tomet no està tant content perquè li ha 
+ * tocat anar introduint tots els vins a botiga.csv però, com dirien els savis 
+ * "averestudiao".
+ * 
+ * Ara que tenim un moment de descans, és un bon moment per millorar el nostre codi.
+ * 
+ * Un dels punts febles del codi és la gestió d'errors. En concret, la classe Botiga fa un 
+ * cert abús del retorn de null cada cop que troba un error. Alguns errors pot ser raonable 
+ * gestionar-los així però d'altres definitivament no.
+ */
+
 import java.io.*;
 import java.nio.file.*;
 
