@@ -145,15 +145,54 @@ public class Entorn {
     }
 
     private static void processaCerca() {
-        System.out.print("nom (enter cancel·la)> ");
-        String nom = Entrada.readLine().trim();
-        if (nom.isEmpty()) return;
-        Vi viTrobat = botiga.cerca(nom);
-        if (viTrobat == null) {
-            System.out.println("No trobat");
+        System.out.print("ref> ");
+        String ref = Entrada.readLine().trim();
+        if (ref.isEmpty()) {
+            Vi plantilla = creaPlantillaCerca();
+            if (plantilla == null) return;
+            Vi viTrobat = botiga.cerca(plantilla);
+            if (viTrobat == null) {
+                System.out.println("No trobat");
+            } else {
+                System.out.println("Trobat:" + viTrobat);
+            }
+        } else if (ref.equals("!")) {
+            return;
         } else {
-            System.out.println("Trobat:" + viTrobat);
+            Vi viTrobat = botiga.cerca(ref);
+            if (viTrobat == null) {
+                System.out.println("No trobat");
+            } else {
+                System.out.println("Trobat:" + viTrobat);
+            }
         }
+    }
+    
+    private static Vi creaPlantillaCerca() {
+        System.out.print("nom> ");
+        String nom = Entrada.readLine().trim();
+        if (nom.equals("!")) return null;
+        System.out.print("preu max.> ");
+        String preuStr = Entrada.readLine().trim();
+        int preu = preuStr.equals("!") ? -1 : (preuStr.isEmpty() ? -1 : Integer.parseInt(preuStr));
+        System.out.print("estoc min.> ");
+        String estocStr = Entrada.readLine().trim();
+        int estoc = estocStr.equals("!") ? -1 : (estocStr.isEmpty() ? -1 : Integer.parseInt(estocStr));
+        System.out.print("lloc> ");
+        String lloc = Entrada.readLine().trim();
+        if (lloc.equals("!")) return null;
+        System.out.print("D.O.> ");
+        String origen = Entrada.readLine().trim();
+        if (origen.equals("!")) return null;
+        System.out.print("tipus> ");
+        String tipus = Entrada.readLine().trim();
+        if (tipus.equals("!")) return null;
+        return new Vi(null, nom.isEmpty() ? null : nom, 
+                     preu, estoc, 
+                     lloc.isEmpty() ? null : lloc,
+                     origen.isEmpty() ? null : origen,
+                     tipus.isEmpty() ? null : tipus,
+                     null);
     }
 
     private static void processaModifica() {
