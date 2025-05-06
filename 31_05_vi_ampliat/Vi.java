@@ -10,14 +10,14 @@ public class Vi {
     private String collita;
 
     public Vi(String ref, String nom, int preu, int estoc, String lloc, String origen, String tipus, String collita) {
-        this.ref = normalitzat(ref);
-        this.nom = normalitzat(nom);
+        this.ref = normalitzaString(ref);
+        this.nom = normalitzaString(nom);
         this.preu = preu < 0 ? -1 : preu;
         this.estoc = estoc < 0 ? -1 : estoc;
-        this.lloc = normalitzat(lloc);
-        this.origen = normalitzat(origen);
-        this.tipus = normalitzat(tipus);
-        this.collita = normalitzat(collita);
+        this.lloc = normalitzaString(lloc);
+        this.origen = normalitzaString(origen);
+        this.tipus = normalitzaString(tipus);
+        this.collita = normalitzaString(collita);
     }
 
     public String getRef() {
@@ -65,7 +65,7 @@ public class Vi {
     }
 
     public void setLloc(String lloc) {
-        String normalizada =normalitzat(lloc);
+        String normalizada =normalitzaString(lloc);
         this.lloc = normalizada;
     }
 
@@ -80,7 +80,7 @@ public class Vi {
                estoc >= 0;
     }
 
-    public static String normalitzat(String entrada) {
+    public static String normalitzaString(String entrada) {
         if (entrada == null) return NOVALID;
         
         int start = 0;

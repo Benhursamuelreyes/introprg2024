@@ -45,7 +45,7 @@ public class Botiga {
     }
 
     public Vi elimina(String ref) {
-        String normalizedRef = Vi.normalitzat(ref);
+        String normalizedRef = Vi.normalitzaString(ref);
         if (normalizedRef == null) {
             return null;
         }
@@ -64,7 +64,7 @@ public class Botiga {
     }
 
     public Vi cerca(String ref) {
-        String normalizedRef = Vi.normalitzat(ref);
+        String normalizedRef = Vi.normalitzaString(ref);
         if (normalizedRef == null) {
             return null;
         }
