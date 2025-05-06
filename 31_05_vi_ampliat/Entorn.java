@@ -149,11 +149,11 @@ public class Entorn {
     private static void processaCerca() {
         System.out.print("ref> ");
         String ref = Entrada.readLine().trim();
-        if (ref.equals("!"));
+        if (ref.equals("!")) return;
         if (ref.isEmpty()) {
             System.out.print("nom> ");
             String nom = Entrada.readLine().trim();
-            if (nom.equals("!"));
+            if (nom.equals("!")) nom = null;
             Vi plantilla = new Vi(null, null, -1, -1, null, null, null, null);
             Vi trobat = botiga.cerca(plantilla);
             if (trobat != null) {
