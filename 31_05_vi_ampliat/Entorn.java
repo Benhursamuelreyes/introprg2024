@@ -42,6 +42,7 @@ import java.io.*;
 public class Entorn {
     private static final Botiga botiga = new Botiga();
     private static final String FITXER_DADES = "botiga.csv";
+    private static boolean dadesModificades = false;
 
     public static void main(String[] args) throws IOException {
         mostraBenvinguda();
@@ -77,7 +78,9 @@ public class Entorn {
             }
         }
         mostraComiat();
-        guardarDades();
+        if (dadesModificades) {
+            guardarDades();
+        }
     }
 
     private static void mostraBenvinguda() {
@@ -126,22 +129,20 @@ public class Entorn {
             return;
         }
         int estoc = estocStr.isEmpty() ? 0 : Integer.parseInt(estocStr);
-        
-        // Generate a simple reference based on name and current time
         String ref = nom.replaceAll("\\s+", "").toUpperCase() + System.currentTimeMillis();
-        // Default values for other fields
         String lloc = "P00E00N00D";
         String origen = "Desconegut";
         String tipus = "Negre";
         String collita = "2023";
-        
         Vi nouVi = new Vi(ref, nom, preu, estoc, lloc, origen, tipus, collita);
         Vi resultat = botiga.afegeix(nouVi);
-        if (resultat == null) {
-            System.out.println("ERROR: no s'ha pogut afegir");
-        } else {
-            System.out.println("Introduït:" + nouVi);
-        }
+    if (resultat == null) {
+        System.out.println("ERROR: no s'ha pogut afegir");
+    } else {
+        dadesModificades = true;
+        System.out.println("Introduït:" + nouVi);
+    }
+
     }
 
     private static void processaCerca() {
@@ -221,7 +222,8 @@ public class Entorn {
         int nouEstoc = estocStr.isEmpty() ? viTrobat.getEstoc() : Integer.parseInt(estocStr);
         viTrobat.setPreu(nouPreu);
         viTrobat.setEstoc(nouEstoc);
-        System.out.println("Modificat:" + viTrobat);
+        dadesModificades = true;
+        System.out.println("Modificat:" + viTrobat);    
     }
 
     private static void processaElimina() {
@@ -241,6 +243,7 @@ public class Entorn {
             if (eliminat == null) {
                 System.out.println("Error: no s'ha pogut eliminar");
             } else {
+                dadesModificades = true;
                 System.out.println("Eliminat");
             }
         } else {
