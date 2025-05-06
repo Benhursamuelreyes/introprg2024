@@ -1,5 +1,4 @@
 import java.io.*;
-import java.nio.file.*;
 
 public class Entorn {
     private static final Botiga botiga = new Botiga();
