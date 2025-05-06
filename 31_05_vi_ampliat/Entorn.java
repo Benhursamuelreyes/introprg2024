@@ -155,12 +155,11 @@ public class Entorn {
         if (ref.isEmpty()) {
             System.out.print("nom> ");
             String nom = Entrada.readLine().trim();
-            if (nom.equals("!"))
-                return;
-            Vi plantilla = new Vi(null, nom.isEmpty() ? null : nom, -1, -1, null, null, null, null);
+            if (nom.equals("!")) return;
+            Vi plantilla = new Vi(null, null, -1, -1, null, null, null, null);
             Vi trobat = botiga.cerca(plantilla);
             if (trobat != null) {
-                System.out.println("Trobat:" + trobat);
+                System.out.println("Trobat:");
                 System.out.println("    Ref: " + trobat.getRef());
                 System.out.println("    Nom: " + trobat.getNom());
                 System.out.println("    Preu: " + trobat.getPreu());
@@ -177,15 +176,6 @@ public class Entorn {
             Vi trobat = botiga.cerca(ref);
             if (trobat != null) {
                 System.out.println("Trobat:" + trobat);
-                System.out.println("    Ref: " + trobat.getRef());
-                System.out.println("    Nom: " + trobat.getNom());
-                System.out.println("    Preu: " + trobat.getPreu());
-                System.out.println("    Estoc: " + trobat.getEstoc());
-                System.out.println("    Lloc: " + trobat.getLloc());
-                System.out.println("    D.O.: " + trobat.getOrigen());
-                System.out.println("    Tipus: " + trobat.getTipus());
-                System.out.println("    Collita: " + trobat.getCollita());
-                System.out.println();
             } else {
                 System.out.println("No trobat");
             }
