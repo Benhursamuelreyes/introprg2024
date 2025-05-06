@@ -51,7 +51,7 @@ public class Entorn {
         while (!sortir) {
             mostraPrompt();
             String comanda = Entrada.readLine().trim();
-            
+
             switch (comanda) {
                 case "surt":
                     sortir = true;
@@ -112,8 +112,9 @@ public class Entorn {
     private static void processaAfegeix() {
         System.out.print("nom (enter cancel·la)> ");
         String nom = Entrada.readLine().trim();
-        if (nom.isEmpty()) return;
-        
+        if (nom.isEmpty())
+            return;
+
         System.out.print("preu (en cèntims)> ");
         String preuStr = Entrada.readLine().trim();
         if (!esEnterPositiu(preuStr)) {
@@ -121,7 +122,7 @@ public class Entorn {
             return;
         }
         int preu = preuStr.isEmpty() ? 0 : Integer.parseInt(preuStr);
-        
+
         System.out.print("estoc (enter sense estoc)> ");
         String estocStr = Entrada.readLine().trim();
         if (!esEnterPositiu(estocStr)) {
@@ -136,71 +137,49 @@ public class Entorn {
         String collita = "2023";
         Vi nouVi = new Vi(ref, nom, preu, estoc, lloc, origen, tipus, collita);
         Vi resultat = botiga.afegeix(nouVi);
-    if (resultat == null) {
-        System.out.println("ERROR: no s'ha pogut afegir");
-    } else {
-        dadesModificades = true;
-        System.out.println("Introduït:" + nouVi);
-    }
+        if (resultat == null) {
+            System.out.println("ERROR: no s'ha pogut afegir");
+        } else {
+            dadesModificades = true;
+            System.out.println("Introduït:" + nouVi);
+        }
 
     }
 
     private static void processaCerca() {
         System.out.print("ref> ");
         String ref = Entrada.readLine().trim();
-        if (ref.isEmpty()) {
-            Vi plantilla = creaPlantillaCerca();
-            if (plantilla == null) return;
-            Vi viTrobat = botiga.cerca(plantilla);
-            if (viTrobat == null) {
-                System.out.println("No trobat");
-            } else {
-                System.out.println("Trobat:" + viTrobat);
-            }
-        } else if (ref.equals("!")) {
+        if (ref.equals("!")) {
             return;
-        } else {
-            Vi viTrobat = botiga.cerca(ref);
-            if (viTrobat == null) {
-                System.out.println("No trobat");
+        }
+        if (ref.isEmpty()) {
+            System.out.print("nom> ");
+            String nom = Entrada.readLine().trim();
+            if (nom.equals("!"))
+                return;
+            Vi plantilla = new Vi(null, nom.isEmpty() ? null : nom, -1, -1, null, null, null, null);
+            Vi trobat = botiga.cerca(plantilla);
+            if (trobat != null) {
+                System.out.println("Trobat:" + trobat);
             } else {
-                System.out.println("Trobat:" + viTrobat);
+                System.out.println("No trobat");
+            }
+        } else {
+            Vi trobat = botiga.cerca(ref);
+            if (trobat != null) {
+                System.out.println("Trobat:" + trobat);
+            } else {
+                System.out.println("No trobat");
             }
         }
-    }
-    
-    private static Vi creaPlantillaCerca() {
-        System.out.print("nom> ");
-        String nom = Entrada.readLine().trim();
-        if (nom.equals("!")) return null;
-        System.out.print("preu max.> ");
-        String preuStr = Entrada.readLine().trim();
-        int preu = preuStr.equals("!") ? -1 : (preuStr.isEmpty() ? -1 : Integer.parseInt(preuStr));
-        System.out.print("estoc min.> ");
-        String estocStr = Entrada.readLine().trim();
-        int estoc = estocStr.equals("!") ? -1 : (estocStr.isEmpty() ? -1 : Integer.parseInt(estocStr));
-        System.out.print("lloc> ");
-        String lloc = Entrada.readLine().trim();
-        if (lloc.equals("!")) return null;
-        System.out.print("D.O.> ");
-        String origen = Entrada.readLine().trim();
-        if (origen.equals("!")) return null;
-        System.out.print("tipus> ");
-        String tipus = Entrada.readLine().trim();
-        if (tipus.equals("!")) return null;
-        return new Vi(null, nom.isEmpty() ? null : nom, 
-                     preu, estoc, 
-                     lloc.isEmpty() ? null : lloc,
-                     origen.isEmpty() ? null : origen,
-                     tipus.isEmpty() ? null : tipus,
-                     null);
     }
 
     private static void processaModifica() {
         System.out.print("nom (enter cancel·la)> ");
         String nom = Entrada.readLine().trim();
-        if (nom.isEmpty()) return;
-    
+        if (nom.isEmpty())
+            return;
+
         Vi viTrobat = botiga.cerca(nom);
         if (viTrobat == null) {
             System.out.println("No trobat");
@@ -223,13 +202,14 @@ public class Entorn {
         viTrobat.setPreu(nouPreu);
         viTrobat.setEstoc(nouEstoc);
         dadesModificades = true;
-        System.out.println("Modificat:" + viTrobat);    
+        System.out.println("Modificat:" + viTrobat);
     }
 
     private static void processaElimina() {
         System.out.print("nom (enter cancel·la)> ");
         String nom = Entrada.readLine().trim();
-        if (nom.isEmpty()) return;
+        if (nom.isEmpty())
+            return;
         Vi viTrobat = botiga.cerca(nom);
         if (viTrobat == null) {
             System.out.println("No trobat");
@@ -252,7 +232,8 @@ public class Entorn {
     }
 
     private static boolean esEnterPositiu(String input) {
-        if (input == null || input.isEmpty()) return true;
+        if (input == null || input.isEmpty())
+            return true;
         for (int i = 0; i < input.length(); i++) {
             if (!Character.isDigit(input.charAt(i))) {
                 return false;
@@ -266,7 +247,7 @@ public class Entorn {
         if (!existeixFitxer(FITXER_DADES)) {
             System.out.println("Referències llegides: " + comptador);
             return;
-        }       
+        }
         BufferedReader lector = new BufferedReader(new FileReader(FITXER_DADES));
         String linia;
         while ((linia = lector.readLine()) != null) {
@@ -291,7 +272,7 @@ public class Entorn {
         }
         escriptor.close();
     }
-    
+
     private static boolean existeixFitxer(String nomFitxer) {
         File fitxer = new File(nomFitxer);
         return fitxer.exists();
