@@ -161,6 +161,15 @@ public class Entorn {
             Vi trobat = botiga.cerca(plantilla);
             if (trobat != null) {
                 System.out.println("Trobat:" + trobat);
+                System.out.println("    Ref: " + trobat.getRef());
+                System.out.println("    Nom: " + trobat.getNom());
+                System.out.println("    Preu: " + trobat.getPreu());
+                System.out.println("    Estoc: " + trobat.getEstoc());
+                System.out.println("    Lloc: " + trobat.getLloc());
+                System.out.println("    D.O.: " + trobat.getOrigen());
+                System.out.println("    Tipus: " + trobat.getTipus());
+                System.out.println("    Collita: " + trobat.getCollita());
+                System.out.println();
             } else {
                 System.out.println("No trobat");
             }
@@ -168,6 +177,15 @@ public class Entorn {
             Vi trobat = botiga.cerca(ref);
             if (trobat != null) {
                 System.out.println("Trobat:" + trobat);
+                System.out.println("    Ref: " + trobat.getRef());
+                System.out.println("    Nom: " + trobat.getNom());
+                System.out.println("    Preu: " + trobat.getPreu());
+                System.out.println("    Estoc: " + trobat.getEstoc());
+                System.out.println("    Lloc: " + trobat.getLloc());
+                System.out.println("    D.O.: " + trobat.getOrigen());
+                System.out.println("    Tipus: " + trobat.getTipus());
+                System.out.println("    Collita: " + trobat.getCollita());
+                System.out.println();
             } else {
                 System.out.println("No trobat");
             }
