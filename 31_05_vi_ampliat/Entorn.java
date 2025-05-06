@@ -76,8 +76,8 @@ public class Entorn {
                     mostraErrorComandaDesconeguda();
             }
         }
-        guardarDades();
         mostraComiat();
+        guardarDades();
     }
 
     private static void mostraBenvinguda() {
@@ -222,9 +222,9 @@ public class Entorn {
     private static void carregarDades() throws IOException {
         int comptador = 0;
         if (!existeixFitxer(FITXER_DADES)) {
-            System.out.println("Referències llegides: 0");
+            System.out.println("Referències llegides: " + comptador);
             return;
-        }
+        }       
         BufferedReader lector = new BufferedReader(new FileReader(FITXER_DADES));
         String linia;
         while ((linia = lector.readLine()) != null) {
@@ -239,7 +239,6 @@ public class Entorn {
     }
 
     private static void guardarDades() throws IOException {
-        int comptador = 0;
         BufferedWriter escriptor = new BufferedWriter(new FileWriter(FITXER_DADES));
         botiga.iniciaRecorregut();
         Vi vi;
@@ -247,13 +246,12 @@ public class Entorn {
             String linia = String.join(";", vi.aArrayString());
             escriptor.write(linia);
             escriptor.newLine();
-            comptador++;
         }
         escriptor.close();
-        System.out.println("Referències guardades: " + comptador);
     }
-
+    
     private static boolean existeixFitxer(String nomFitxer) {
-        return new File(nomFitxer).exists();
+        File fitxer = new File(nomFitxer);
+        return fitxer.exists();
     }
 }
