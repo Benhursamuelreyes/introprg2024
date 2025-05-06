@@ -167,15 +167,11 @@ public class Entorn {
                 System.out.println("    Tipus: " + trobat.getTipus());
                 System.out.println("    Collita: " + trobat.getCollita());
                 System.out.println();
-            } else {
-                System.out.println("No trobat");
             }
         } else {
             Vi trobat = botiga.cerca(ref);
             if (trobat != null) {
                 System.out.println("Trobat:" + trobat);
-            } else {
-                System.out.println("No trobat");
             }
         }
     }
