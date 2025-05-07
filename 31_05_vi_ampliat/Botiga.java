@@ -80,45 +80,43 @@ public class Botiga {
         if (plantilla == null) {
             return null;
         }
+        String pRef = Vi.normalitzaString(plantilla.getRef());
+        String pNom = Vi.normalitzaString(plantilla.getNom());
+        String pLloc = Vi.normalitzaString(plantilla.getLloc());
+        String pOrigen = Vi.normalitzaString(plantilla.getOrigen());
+        String pTipus = Vi.normalitzaString(plantilla.getTipus());
+        String pCollita = Vi.normalitzaString(plantilla.getCollita());
         for (Vi vi : vins) {
             if (vi == null) {
                 continue;
             }
-            boolean trobat = true;
-            String pRef = plantilla.getRef();
             if (pRef != null) {
-                trobat = false;
+                if (pRef.equalsIgnoreCase(vi.getRef())) {
+                    return vi;
+                }
             }
-            String pNom = plantilla.getNom();
-            if (pNom != null) {
-                trobat = false;
+            if (pNom != null && !pNom.equalsIgnoreCase(vi.getNom())) {
+                continue;
             }
             int pPreu = plantilla.getPreu();
-            if (pPreu != -1) {
-                trobat = false;
+            if (pPreu != -1 && pPreu > vi.getPreu()) {
+                continue;
             }
             int pEstoc = plantilla.getEstoc();
-            if (pEstoc != -1) {
-                trobat = false;
+            if (pEstoc != -1 && pEstoc > vi.getEstoc()) {
+                continue;
             }
-            String pLloc = plantilla.getLloc();
-            if (pLloc != null) {
-                trobat = false;
+            if (pLloc != null && !pLloc.equalsIgnoreCase(vi.getLloc())) {
+                continue;
             }
-            String pOrigen = plantilla.getOrigen();
-            if (pOrigen != null) {
-                trobat = false;
+            if (pOrigen != null && pOrigen.equalsIgnoreCase(vi.getOrigen())) {
+                continue;
             }
-            String pTipus = plantilla.getTipus();
-            if (pTipus != null) {
-                trobat = false;
+            if (pTipus != null && pTipus.equalsIgnoreCase(vi.getTipus())) {
+                continue;
             }
-            String pCollita = plantilla.getCollita();
-            if (pCollita != null) {
-                trobat = false;
-            }
-            if (trobat) {
-                return vi;
+            if (pCollita != null && pCollita.equalsIgnoreCase(vi.getCollita())) {
+                continue;
             }
         }
         return null;

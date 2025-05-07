@@ -279,4 +279,6 @@ public class Entorn {
         File fitxer = new File(nomFitxer);
         return fitxer.exists();
     }
+
+    
 }
