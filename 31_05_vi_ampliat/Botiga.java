@@ -81,46 +81,59 @@ public class Botiga {
             return null;
         }
         for (Vi vi : vins) {
-            if (vi == null || !vi.esValid()) {
+            if (vi == null) {
                 continue;
             }
-            boolean match = true;
+            boolean trobat = true;
             String pRef = plantilla.getRef();
-            if (pRef != null && !pRef.equalsIgnoreCase(vi.getRef())) {
-                match = false;
+            if (pRef != null) {
+                trobat = false;
             }
             String pNom = plantilla.getNom();
-            if (pNom != null && !pNom.equalsIgnoreCase(vi.getNom())) {
-                match = false;
+            if (pNom != null) {
+                trobat = false;
             }
             int pPreu = plantilla.getPreu();
-            if (pPreu != -1 && vi.getPreu() > pPreu) {
-                match = false;
+            if (pPreu != -1) {
+                trobat = false;
             }
             int pEstoc = plantilla.getEstoc();
-            if (pEstoc != -1 && vi.getEstoc() < pEstoc) {
-                match = false;
+            if (pEstoc != -1) {
+                trobat = false;
             }
             String pLloc = plantilla.getLloc();
-            if (pLloc != null && !pLloc.equalsIgnoreCase(vi.getLloc())) {
-                match = false;
+            if (pLloc != null) {
+                trobat = false;
             }
             String pOrigen = plantilla.getOrigen();
-            if (pOrigen != null && !pOrigen.equalsIgnoreCase(vi.getOrigen())) {
-                match = false;
+            if (pOrigen != null) {
+                trobat = false;
             }
             String pTipus = plantilla.getTipus();
-            if (pTipus != null && !pTipus.equalsIgnoreCase(vi.getTipus())) {
-                match = false;
+            if (pTipus != null) {
+                trobat = false;
             }
             String pCollita = plantilla.getCollita();
-            if (pCollita != null && !pCollita.equalsIgnoreCase(vi.getCollita())) {
-                match = false;
+            if (pCollita != null) {
+                trobat = false;
             }
-            if (match) {
+            if (trobat) {
                 return vi;
             }
         }
         return null;
     }
+
+    public static void main(String[] args) {
+        Botiga  b = new Botiga();
+        b.afegeix(new Vi("LLUMALBA20200001", "Llum d'Alba Blanc", 1750, 12, "P02E03N55D", "Priorat", "blanc", "2020"));
+
+        Vi vi = b.cerca(new Vi(
+           null , null, -1, -1, null, null, null, null));
+
+        System.out.println(vi);
+    }
+
+    
 }
+//CARPATHI20180021;Carpathia Negre;3450;6;P23E01N43D;Montsant;negre;2018
