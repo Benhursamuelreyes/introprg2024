@@ -20,14 +20,20 @@ public class EnvoltaString {
         this.valor = valor;
     }
 
-    public boolean equals(EnvoltaString altre) {
-        if (this == altre) return true;
-        if (altre == null) return false;
-        return this.valor != null && this.valor.equalsIgnoreCase(altre.valor);
-    }
-
-    public boolean equals(String altre) {
-        return this.valor != null && this.valor.equalsIgnoreCase(altre);
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null) return false;
+        String altreValor = null;
+        if (obj instanceof EnvoltaString) {
+            altreValor = ((EnvoltaString) obj).valor;
+        } else if (obj instanceof String) {
+            altreValor = (String) obj;
+        } else {
+            return false;
+        }
+        
+        return this.valor != null && this.valor.equalsIgnoreCase(altreValor);
     }
 
     @Override
