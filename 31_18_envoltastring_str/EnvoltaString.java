@@ -20,14 +20,12 @@ public class EnvoltaString {
         this.valor = valor;
     }
 
-    // Compara amb un altre EnvoltaString (ignorant majúscules/minúscules)
     public boolean equals(EnvoltaString altre) {
         if (this == altre) return true;
         if (altre == null) return false;
         return this.valor != null && this.valor.equalsIgnoreCase(altre.valor);
     }
 
-    // Sobrecàrrega per comparar directament amb un String (ignorant majúscules/minúscules)
     public boolean equals(String altre) {
         return this.valor != null && this.valor.equalsIgnoreCase(altre);
     }
@@ -35,11 +33,5 @@ public class EnvoltaString {
     @Override
     public String toString() {
         return "ENVOLTAT(\"" + valor + "\")";
-    }
-
-    
-    
-    public String getValor() {
-        return valor;
     }
 }
