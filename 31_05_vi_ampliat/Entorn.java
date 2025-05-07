@@ -150,7 +150,7 @@ public class Entorn {
         System.out.print("ref> ");
         String ref = Entrada.readLine().trim();
         if (ref.equals("!")) return;
-        if (ref.isEmpty()) {
+        if (ref.isBlank()) {
             System.out.print("nom> ");
             String nom = Entrada.readLine().trim();
             if (nom.equals("!")) nom = null;
