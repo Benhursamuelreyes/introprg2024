@@ -5,11 +5,9 @@ public class EnvoltaString {
         this.valor = valor;
     }
 
-    @Override
-    public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (obj == null || getClass() != obj.getClass()) return false;
-        EnvoltaString altre = (EnvoltaString) obj;
+    public boolean equals(EnvoltaString altre) {
+        if (this == altre) return true;
+        if (altre == null) return false;
         return this.valor != null && this.valor.equalsIgnoreCase(altre.valor);
     }
 
