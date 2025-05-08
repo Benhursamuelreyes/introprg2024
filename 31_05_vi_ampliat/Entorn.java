@@ -154,9 +154,10 @@ public class Entorn {
             System.out.print("nom> ");
             String nom = Entrada.readLine().strip();
             
-            if (nom.equals("!")){ nom = null; }
-
-            Vi plantilla = new Vi(null, null, -1, -1, null, null, null, null);
+            if (nom.equals("!")){ nom = null; 
+                Vi plantilla = new Vi(null, null, -1, -1, null, null, null, null);
+            }
+            Vi plantilla = new Vi("LLUMALBA20200001", "Llum d'Alba Blanc", 1750, 12, "P02E03N55D", "Priorat", "blanc", "2020");
             Vi trobat = botiga.cerca(plantilla);
             if (trobat != null) {
                 System.out.println("Trobat:");
