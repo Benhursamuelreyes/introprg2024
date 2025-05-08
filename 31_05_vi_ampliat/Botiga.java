@@ -99,9 +99,11 @@ public class Botiga {
                 continue;
             }
             int pPreu = plantilla.getPreu();
+            //massa  cara
             if (pPreu != -1 && pPreu > vi.getPreu()) {
                 continue;
             }
+            //no hay suficiente estoc
             int pEstoc = plantilla.getEstoc();
             if (pEstoc != -1 && pEstoc > vi.getEstoc()) {
                 continue;
