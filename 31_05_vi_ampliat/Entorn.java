@@ -157,8 +157,9 @@ public class Entorn {
             if (nom.equals("!")){ nom = null; 
                 Vi plantilla = new Vi(null, null, -1, -1, null, null, null, null);
             }
-            Vi plantilla = new Vi("LLUMALBA20200001", "Llum d'Alba Blanc", 1750, 12, "P02E03N55D", "Priorat", "blanc", "2020");
-            Vi trobat = botiga.cerca(plantilla);
+           // Vi plantilla = new Vi("LLUMALBA20200001", "Llum d'Alba Blanc", 1750, 12, "P02E03N55D", "Priorat", "blanc", "2020");
+            
+           Vi trobat = botiga.cerca(nom);
             if (trobat != null) {
                 System.out.println("Trobat:");
                 System.out.println("    Ref: " + trobat.getRef());
