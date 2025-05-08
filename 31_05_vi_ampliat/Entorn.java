@@ -153,7 +153,9 @@ public class Entorn {
         if (ref.isEmpty()) {
             System.out.print("nom> ");
             String nom = Entrada.readLine().strip();
-            if (nom.equals("!")) nom = null;
+            
+            if (nom.equals("!")){ nom = null; }
+
             Vi plantilla = new Vi(null, null, -1, -1, null, null, null, null);
             Vi trobat = botiga.cerca(plantilla);
             if (trobat != null) {
