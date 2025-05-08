@@ -105,19 +105,19 @@ public class Botiga {
             }
             //no hay suficiente estoc
             int pEstoc = plantilla.getEstoc();
-            if (pEstoc != -1 && pEstoc > vi.getEstoc()) {
+            if (pEstoc != -1 && pEstoc < vi.getEstoc()) {
                 continue;
             }
             if (pLloc != null && !pLloc.equalsIgnoreCase(vi.getLloc())) {
                 continue;
             }
-            if (pOrigen != null && pOrigen.equalsIgnoreCase(vi.getOrigen())) {
+            if (pOrigen != null && !pOrigen.equalsIgnoreCase(vi.getOrigen())) {
                 continue;
             }
-            if (pTipus != null && pTipus.equalsIgnoreCase(vi.getTipus())) {
+            if (pTipus != null && !pTipus.equalsIgnoreCase(vi.getTipus())) {
                 continue;
             }
-            if (pCollita != null && pCollita.equalsIgnoreCase(vi.getCollita())) {
+            if (pCollita != null && !pCollita.equalsIgnoreCase(vi.getCollita())) {
                 continue;
             }
         }
