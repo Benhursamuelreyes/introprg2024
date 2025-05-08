@@ -9,7 +9,7 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.util.List;
 
-public class RecopilaAdresses {
+public class RecopilaAdreces {
     public static void main(String[] args) {
         Recopilador recopilador = new Recopilador();
         for (String nomFitxer : args) {
