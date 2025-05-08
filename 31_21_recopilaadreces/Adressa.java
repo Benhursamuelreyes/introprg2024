@@ -9,6 +9,15 @@ public class Adressa implements Comparable<Adressa> {
         this.domini = domini;
     }
 
+    public String getIdentificador() {
+        return identificador;
+    }
+
+    public String getDomini() {
+        return domini;
+    }
+    
+
     public static Adressa fromString(String text) {
         if (!esValida(text)) {
             throw new IllegalArgumentException("Adreça no vàlida");
@@ -16,11 +25,8 @@ public class Adressa implements Comparable<Adressa> {
         String[] parts = text.split("@");
         return new Adressa(parts[0], parts[1]);
     }
-
     public static boolean esValida(String text) {
         if (text == null || text.isEmpty()) return false;
-
-        // Comprovar caràcters permesos
         for (int i = 0; i < text.length(); i++) {
             char c = text.charAt(i);
             if (!(Character.isLetterOrDigit(c) || c == '-' || c == '_' || c == '.' || c == '@' || c == '+')) {
@@ -51,7 +57,6 @@ public class Adressa implements Comparable<Adressa> {
                 return false;
             }
         }
-
         return true;
     }
 
