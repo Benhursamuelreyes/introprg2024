@@ -22,12 +22,7 @@ public class Adressa implements Comparable<Adressa> {
     }
 
     public void setDomini(String domini) {
-        if (domini != null && domini.contains(".") && !domini.startsWith(".") 
-            && !domini.endsWith(".") && !domini.contains("..")) {
-            this.domini = domini;
-        } else {
-            throw new IllegalArgumentException("Domini no vàlid");
-        }
+        this.domini = domini;
     }
 
     public static Adressa fromString(String text) {
@@ -37,6 +32,7 @@ public class Adressa implements Comparable<Adressa> {
         String[] parts = text.split("@");
         return new Adressa(parts[0], parts[1]);
     }
+
     public static boolean esValida(String text) {
         if (text == null || text.isEmpty()) return false;
         for (int i = 0; i < text.length(); i++) {
@@ -82,7 +78,8 @@ public class Adressa implements Comparable<Adressa> {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Adressa adressa = (Adressa) o;
-        return identificador.equals(adressa.identificador) && domini.equals(adressa.domini);
+        return Objects.equals(identificador, adressa.identificador) && 
+               Objects.equals(domini, adressa.domini);
     }
 
     @Override
