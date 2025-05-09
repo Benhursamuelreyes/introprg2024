@@ -41,5 +41,4 @@ class Recopilador {
         Collections.sort(noms);
         return noms;
     }
-
 }
