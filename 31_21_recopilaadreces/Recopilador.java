@@ -5,10 +5,10 @@ import java.util.List;
 import java.util.Map;
 
 class Recopilador {
-    private final Map<Adressa, List<String>> adreces = new HashMap<>();
+    private final Map<Adressa, List<String>> adreces = new HashMap<Adressa, List<String>>();
     private static final String SEPARADORS = "[\\s\\[{(<>})\\],;:'\"=|/\\!?]";
 
-    public int processaFitxer(String nomFitxer, String text) {
+    public int processa(String nomFitxer, String text) {
         int comptador = 0;
         String[] tokens = text.split(SEPARADORS);
 
@@ -16,10 +16,11 @@ class Recopilador {
             if (token.isEmpty()) continue;
             try {
                 Adressa addr = Adressa.fromString(token);
-                adreces.computeIfAbsent(addr, k -> new ArrayList<>());
-                List<String> noms = adreces.get(addr);
-                if (!noms.contains(nomFitxer)) {
-                    noms.add(nomFitxer);
+                if (!adreces.containsKey(addr)) {
+                    adreces.put(addr, new ArrayList<String>());
+                }
+                if (!adreces.get(addr).contains(nomFitxer)) {
+                    adreces.get(addr).add(nomFitxer);
                     comptador++;
                 }
             } catch (IllegalArgumentException e) {
@@ -29,15 +30,16 @@ class Recopilador {
         return comptador;
     }
 
-    public List<Adressa> getAdreces() {
-        List<Adressa> llista = new ArrayList<>(adreces.keySet());
+    public List<Adressa> getAdrecess() {
+        List<Adressa> llista = new ArrayList<Adressa>(adreces.keySet());
         Collections.sort(llista);
         return llista;
     }
 
-    public List<String> getFitxersOnApareix(Adressa addr) {
-        List<String> noms = new ArrayList<>(adreces.getOrDefault(addr, Collections.emptyList()));
+    public List<String> getNoms(Adressa addr) {
+        List<String> noms = new ArrayList<String>(adreces.get(addr));
         Collections.sort(noms);
         return noms;
     }
+
 }

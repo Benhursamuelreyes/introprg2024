@@ -9,15 +9,6 @@ public class Adressa implements Comparable<Adressa> {
         this.domini = domini;
     }
 
-    public String getIdentificador() {
-        return identificador;
-    }
-
-    public String getDomini() {
-        return domini;
-    }
-    
-
     public static Adressa fromString(String text) {
         if (!esValida(text)) {
             throw new IllegalArgumentException("Adreça no vàlida");
@@ -25,28 +16,42 @@ public class Adressa implements Comparable<Adressa> {
         String[] parts = text.split("@");
         return new Adressa(parts[0], parts[1]);
     }
+
     public static boolean esValida(String text) {
         if (text == null || text.isEmpty()) return false;
+
+        // Comprovar caràcters permesos
         for (int i = 0; i < text.length(); i++) {
             char c = text.charAt(i);
             if (!(Character.isLetterOrDigit(c) || c == '-' || c == '_' || c == '.' || c == '@' || c == '+')) {
                 return false;
             }
         }
+
+        // Comprovar un sol '@'
         int atIndex = text.indexOf('@');
         if (atIndex == -1 || atIndex != text.lastIndexOf('@')) {
             return false;
         }
+
+        // Comprovar que hi ha almenys un caràcter abans de '@'
         if (atIndex < 1) {
             return false;
         }
+
         String domini = text.substring(atIndex + 1);
+
+        // Comprovar que el domini té almenys un punt
         if (domini.indexOf('.') == -1) {
             return false;
         }
+
+        // Comprovar que el domini no comença ni acaba amb punt, ni té punts consecutius
         if (domini.startsWith(".") || domini.endsWith(".") || domini.contains("..")) {
             return false;
         }
+
+        // Comprovar l'extensió del domini (TLD)
         int lastDot = domini.lastIndexOf('.');
         String tld = domini.substring(lastDot + 1);
         if (tld.length() < 2) {
@@ -57,6 +62,7 @@ public class Adressa implements Comparable<Adressa> {
                 return false;
             }
         }
+
         return true;
     }
 
@@ -82,4 +88,5 @@ public class Adressa implements Comparable<Adressa> {
     public int compareTo(Adressa altra) {
         return this.toString().compareTo(altra.toString());
     }
+
 }

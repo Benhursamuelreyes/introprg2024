@@ -15,7 +15,7 @@ public class RecopilaAdreces {
         for (String nomFitxer : args) {
             String contingut = llegeixFitxer(nomFitxer);
             if (contingut != null) {
-                recopilador.processaFitxer(nomFitxer, contingut);
+                recopilador.processa(nomFitxer, contingut);
             }
         }
         mostraResultat(recopilador);
@@ -36,17 +36,18 @@ public class RecopilaAdreces {
     }
 
     public static void mostraResultat(Recopilador recopilador) {
-        List<Adressa> adreces = recopilador.getAdreces();
+        List<Adressa> adreces = recopilador.getAdrecess();
         if (adreces.isEmpty()) {
             System.out.println("No s'ha trobat cap adreça vàlida.");
             return;
         }
         for (Adressa addr : adreces) {
             System.out.println(addr);
-            List<String> noms = recopilador.getFitxersOnApareix(addr);
+            List<String> noms = recopilador.getNoms(addr);
             for (String nom : noms) {
                 System.out.println("- " + nom);
             }
         }
     }
+
 }
