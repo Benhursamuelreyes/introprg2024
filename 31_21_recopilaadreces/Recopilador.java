@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.Set;
 
 class Recopilador {
-    private final Map<Adressa, Set<String>> adreces = new HashMap<>();
+    private java.util.Map<Adressa, java.util.List<String>> adreces;
     private static final String SEPARADORS = "[\\s\\[{(<>})\\],;:'\"=|/\\!?]";
 
     public int processa(String nomFitxer, String text) {
@@ -18,10 +18,13 @@ class Recopilador {
             if (token.isEmpty()) continue;
             try {
                 Adressa addr = Adressa.fromString(token);
-                adreces.putIfAbsent(addr, new HashSet<>());
-                if (adreces.get(addr).add(nomFitxer)) {
+                adreces.putIfAbsent(addr, new ArrayList<>());
+                List<String> noms = adreces.get(addr);
+                if (!noms.contains(nomFitxer)) {
+                    noms.add(nomFitxer);
                     comptador++;
                 }
+
             } catch (IllegalArgumentException e) {
                 // Ignora tokens no vàlids
             }
@@ -35,11 +38,9 @@ class Recopilador {
         return llista;
     }
 
-    public List<String> getNoms(Adressa addr) {
-        Set<String> noms = adreces.get(addr);
-        if (noms == null) return new ArrayList<>();
-        List<String> llista = new ArrayList<>(noms);
-        Collections.sort(llista);
-        return llista;
+   public List<String> getNoms(Adressa addr) {
+        List<String> noms = new ArrayList<>(adreces.get(addr));
+        Collections.sort(noms);
+        return noms;
     }
 }
