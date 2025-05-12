@@ -1,14 +1,15 @@
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
-import java.util.Set;
 
 class Recopilador {
     private java.util.Map<Adressa, java.util.List<String>> adreces;
     private static final String SEPARADORS = "[\\s\\[{(<>})\\],;:'\"=|/\\!?]";
+
+    public Recopilador() {
+        adreces = new HashMap<>();
+    }
 
     public int processa(String nomFitxer, String text) {
         if (text == null) return 0;
