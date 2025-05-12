@@ -22,21 +22,36 @@ public class RecopilaAdreces {
     }
 
     public static String llegeixFitxer(String nomFitxer) {
-        try (BufferedReader br = new BufferedReader(new FileReader(nomFitxer))) {
-            StringBuilder sb = new StringBuilder();
+        FileReader fileReader;
+        try {
+            fileReader = new FileReader(nomFitxer);
+            BufferedReader input;
             try {
-                String linia;
-                while ((linia = br.readLine()) != null) {
-                    sb.append(linia).append('\n');
+                input = new BufferedReader(fileReader);
+                StringBuilder sb = new StringBuilder();
+                try {
+                    String linia;
+                    while ((linia = input.readLine()) != null) {
+                        sb.append(linia).append('\n');
+                    }
+                    fileReader.close();
+                    return sb.toString();
+
+                } catch (IOException e) {
+                    System.out.println("No s'ha pogut llegir el fitxer " + nomFitxer);
+                    return null;
                 }
-            } catch (IOException e) {
+            } catch (Exception e) {
                 System.out.println("No s'ha pogut llegir el fitxer " + nomFitxer);
+
+                return null;
             }
-            return sb.toString();
-        } catch (IOException e) {
+
+        } catch (Exception e) {
             System.out.println("No s'ha trobat el fitxer " + nomFitxer);
             return null;
         }
+
     }
 
     public static void mostraResultat(Recopilador recopilador) {
