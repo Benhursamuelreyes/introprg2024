@@ -36,9 +36,9 @@ public class RecopilaAdreces {
     }
 
     public static void mostraResultat(Recopilador recopilador) {
-        List<Adressa> adreces = recopilador.getAdreces(); // <<-- correcció aquí
+        List<Adressa> adreces = recopilador.getAdreces();
         if (adreces.isEmpty()) {
-            System.out.println("No s'ha trobat cap adreça vàlida.");
+            System.out.println("No s'han trobat adreces");
             return;
         }
         for (Adressa addr : adreces) {
