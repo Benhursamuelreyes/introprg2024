@@ -30,7 +30,7 @@ public class RecopilaAdreces {
             }
             return sb.toString();
         } catch (IOException e) {
-            System.out.println("No s'ha pogut llegir el fitxer " + nomFitxer);
+            System.out.println("No s'ha trobat el fitxer " + nomFitxer);
             return null;
         }
     }
