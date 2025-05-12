@@ -17,14 +17,6 @@ public class Adressa implements Comparable<Adressa> {
         return domini;
     }
 
-    public void setIdentificador(String identificador) {
-        this.identificador = identificador;
-    }
-
-    public void setDomini(String domini) {
-        this.domini = domini;
-    }
-
     public static Adressa fromString(String text) {
         if (!esValida(text)) {
             throw new IllegalArgumentException("Adreça no vàlida");
@@ -78,8 +70,7 @@ public class Adressa implements Comparable<Adressa> {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Adressa adressa = (Adressa) o;
-        return Objects.equals(identificador, adressa.identificador) && 
-               Objects.equals(domini, adressa.domini);
+        return Objects.equals(identificador, adressa.identificador) && Objects.equals(domini, adressa.domini);
     }
 
     @Override

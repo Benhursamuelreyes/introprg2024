@@ -30,13 +30,13 @@ public class RecopilaAdreces {
             }
             return sb.toString();
         } catch (IOException e) {
-            System.err.println("No s'ha pogut llegir el fitxer " + nomFitxer);
+            System.out.println("No s'ha pogut llegir el fitxer " + nomFitxer);
             return null;
         }
     }
 
     public static void mostraResultat(Recopilador recopilador) {
-        List<Adressa> adreces = recopilador.getAdrecess();
+        List<Adressa> adreces = recopilador.getAdreces(); // <<-- correcció aquí
         if (adreces.isEmpty()) {
             System.out.println("No s'ha trobat cap adreça vàlida.");
             return;
