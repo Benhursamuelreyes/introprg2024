@@ -24,13 +24,17 @@ public class RecopilaAdreces {
     public static String llegeixFitxer(String nomFitxer) {
         try (BufferedReader br = new BufferedReader(new FileReader(nomFitxer))) {
             StringBuilder sb = new StringBuilder();
-            String linia;
-            while ((linia = br.readLine()) != null) {
-                sb.append(linia).append('\n');
+            try {
+                String linia;
+                while ((linia = br.readLine()) != null) {
+                    sb.append(linia).append('\n');
+                }
+            } catch (Exception e) {
+                System.out.println("No s'ha pogut llegir el fitxer " + nomFitxer);
             }
             return sb.toString();
         } catch (IOException e) {
-            System.out.println("No s'ha pogut llegir el fitxer " + nomFitxer);
+            System.out.println("No s'ha trobat el fitxer " + nomFitxer);
             return null;
         }
     }
