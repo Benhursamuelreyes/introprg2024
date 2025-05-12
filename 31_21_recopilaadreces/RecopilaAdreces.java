@@ -29,7 +29,7 @@ public class RecopilaAdreces {
                 while ((linia = br.readLine()) != null) {
                     sb.append(linia).append('\n');
                 }
-            } catch (Exception e) {
+            } catch (IOException e) {
                 System.out.println("No s'ha pogut llegir el fitxer " + nomFitxer);
             }
             return sb.toString();
