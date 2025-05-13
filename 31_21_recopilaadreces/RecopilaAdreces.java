@@ -5,6 +5,7 @@ Finalment, el programa mostrarà les diferents adreces de correu recopilades, ju
 El programa, en cap moment abortarà per una excepció d'entrada/sortida, tant si un fitxer no existeix, o no es pot llegir. */
 
 import java.io.BufferedReader;
+import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.List;
@@ -22,36 +23,24 @@ public class RecopilaAdreces {
     }
 
     public static String llegeixFitxer(String nomFitxer) {
-        FileReader fileReader;
-        try {
-            fileReader = new FileReader(nomFitxer);
-            BufferedReader input;
-            try {
-                input = new BufferedReader(fileReader);
-                StringBuilder sb = new StringBuilder();
-                try {
-                    String linia;
-                    while ((linia = input.readLine()) != null) {
-                        sb.append(linia).append('\n');
-                    }
-                    fileReader.close();
-                    return sb.toString();
+        File fitxer = new File(nomFitxer);
 
-                } catch (IOException e) {
-                    System.out.println("No s'ha pogut llegir el fitxer " + nomFitxer);
-                    return null;
-                }
-            } catch (Exception e) {
-                System.out.println("No s'ha pogut llegir el fitxer " + nomFitxer);
-
-                return null;
-            }
-
-        } catch (Exception e) {
+        if (!fitxer.exists()) {
             System.out.println("No s'ha trobat el fitxer " + nomFitxer);
             return null;
         }
 
+        try (BufferedReader br = new BufferedReader(new FileReader(fitxer))) {
+            StringBuilder sb = new StringBuilder();
+            String linia;
+            while ((linia = br.readLine()) != null) {
+                sb.append(linia).append('\n');
+            }
+            return sb.toString();
+        } catch (IOException e) {
+            System.out.println("No s'ha pogut llegir el fitxer " + nomFitxer);
+            return null;
+        }
     }
 
     public static void mostraResultat(Recopilador recopilador) {
