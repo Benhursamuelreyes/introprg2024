@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>Resum de resultats</title>
+    <style>
+      div.title-container { display: flex; align-items: center; }
+      h1 { margin-left: 10px; }
+      img { height: 5em; vertical-align: middle; }
+
+      tr.exercise:hover { background-color: #f5f5f5; }
+      th, td { font-weight: normal; padding: 5px 2px; }
+      th { background-color: #1d96b2; color: white; }
+      td { border-bottom: 1px solid #ddd; }
+      tr.header th:first-child { border-top-left-radius: 5px; }
+      tr.header th:last-child { border-top-right-radius: 5px; }
+
+      .questionable { cursor: help; }
+      span.help { cursor: help; }
+      td.attributes { text-align: center; white-space: nowrap; font-size: .6em;}
+      td.result     { text-align: center; padding: .5em; }
+      span.activeattrib { color: blue; font-weight:bolder; text-shadow: 1px 1px 2px #000000; cursor: help;}
+      span.innactiveattrib { color: lightgrey; font-weight: lighter; cursor: help;}
+      a.discrete:link, a.discrete:visited { color: black; text-decoration: none; }
+
+      span.tooltip {
+          background-color: #fffffa;
+          padding: 10px;
+          box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+          border-radius: 5px;
+          position: absolute;
+          z-index: 1;
+      }
+      span.clickable { cursor: pointer; }
+      #entry1 { position: relative; }
+      td.overdue { color: grey; font-style: italic; }
+      div.important {
+          background-color: yellow;
+          border: 2px solid grey; /* You can adjust the border color as desired */
+          box-shadow: 0px 15px 10px rgba(0, 0, 0, 0.5); /* Adjust the shadow properties for desired effect */
+          padding: 10px; /* Adjust padding as needed */
+      }
+    </style>
+  </head>
+  <body>
+    <div class="title-container">
+        <a class="discrete" href="https://gatrenat.github.io/introprgdev/">
+            <img src="https://gatrenat.github.io/introprg//_static/logoprg.png" alt="logo" title="obre els apunts">
+        </a>
+        <h1>Resultats de la correcció automàtica</h1>
+    </div>
+    <p>Hola Ben-hur</p><p>Aquest és un resum dels resultats de la correcció automàtica dels exercicis del teu repositori: <tt>git@github.com:Benhursamuelreyes/introprg2024.git</b>.</tt><table>
+        <tr class="header">
+          <th colspan=2>Exercici</th>
+          <th class="questionable" title="Data límit del lliurament">data límit</th>
+          <th colspan=2>Resultat</th>
+        </tr>
+        <tr class="exercise">
+            <td><a class="discrete" target="_blank" title="obre l'enunciat" href="https://gatrenat.github.io/introprg/exercici_20_01_excepcional.html">20_01_excepcional</a></td>
+            <td class="attributes">
+              <span class="innactiveattrib" title="Exercici no optatiu">☼</span>
+              <span class="innactiveattrib" title="Exercici amb complexitat estàndard">☆</span>
+              <span class="innactiveattrib" title="Exercici sense proves automàtiques">✓</span>
+            </td>
+            <td duedate="2025-02-23T23:59:59.999999+01:00">dg 23 de febrer</td>
+            <td class="result">
+               <span class='help' title="lliurat">☑</span>
+            </td>
+            <td>
+              <span>Lliurat dins de termini</span>
+                              <span class="clickable"></span>
+                <span class="tooltip">Commit #24a1e9ba: 2025-02-17 10:18:28</span>
+                          </td>
+          </tr>
+        <tr class="exercise">
+            <td><a class="discrete" target="_blank" title="obre l'enunciat" href="https://gatrenat.github.io/introprg/exercici_20_02_vocal_inici_fi.html">20_02_vocal_inici_fi</a></td>
+            <td class="attributes">
+              <span class="innactiveattrib" title="Exercici no optatiu">☼</span>
+              <span class="innactiveattrib" title="Exercici amb complexitat estàndard">☆</span>
+              <span class="activeattrib" title="Exercici amb proves automàtiques">✓</span>
+            </td>
+            <td duedate="2025-02-23T23:59:59.999999+01:00">dg 23 de febrer</td>
+            <td class="result">
+               <span class='help' title="passa">✅</span>
+            </td>
+            <td>
+              <span>Passa totes les proves</span>
+                              <span class="clickable"></span>
+                <span class="tooltip">Commit #8f32fed4: 2025-02-19 13:22:21</span>
+                          </td>
+          </tr>
+        <tr class="exercise">
+            <td><a class="discrete" target="_blank" title="obre l'enunciat" href="https://gatrenat.github.io/introprg/exercici_20_03_csv.html">20_03_csv</a></td>
+            <td class="attributes">
+              <span class="innactiveattrib" title="Exercici no optatiu">☼</span>
+              <span class="innactiveattrib" title="Exercici amb complexitat estàndard">☆</span>
+              <span class="activeattrib" title="Exercici amb proves automàtiques">✓</span>
+            </td>
+            <td duedate="2025-02-23T23:59:59.999999+01:00">dg 23 de febrer</td>
+            <td class="result">
+               <span class='help' title="falla">❌</span>
+            </td>
+            <td>
+              <span>No passa les proves de prgtest</span>
+                              <span class="clickable"></span>
+                <span class="tooltip">Commit #e3ce0e81: 2025-02-23 12:24:29</span>
+                          </td>
+          </tr>
+        <tr class="exercise">
+            <td><a class="discrete" target="_blank" title="obre l'enunciat" href="https://gatrenat.github.io/introprg/exercici_20_04_lloro_memoria.html">20_04_lloro_memoria</a></td>
+            <td class="attributes">
+              <span class="innactiveattrib" title="Exercici no optatiu">☼</span>
+              <span class="innactiveattrib" title="Exercici amb complexitat estàndard">☆</span>
+              <span class="activeattrib" title="Exercici amb proves automàtiques">✓</span>
+            </td>
+            <td duedate="2025-02-23T23:59:59.999999+01:00">dg 23 de febrer</td>
+            <td class="result">
+               <span class='help' title="fora de termini">⏰</span>
+            </td>
+            <td>
+              <span>Lliurat fora de termini</span>
+                              <span class="clickable"></span>
+                <span class="tooltip">Commit #d7351f49: 2025-03-05 13:29:58</span>
+                          </td>
+          </tr>
+        <tr class="exercise">
+            <td><a class="discrete" target="_blank" title="obre l'enunciat" href="https://gatrenat.github.io/introprg/exercici_20_05_traduccio.html">20_05_traduccio</a></td>
+            <td class="attributes">
+              <span class="innactiveattrib" title="Exercici no optatiu">☼</span>
+              <span class="innactiveattrib" title="Exercici amb complexitat estàndard">☆</span>
+              <span class="activeattrib" title="Exercici amb proves automàtiques">✓</span>
+            </td>
+            <td duedate="2025-03-03T23:59:59.999999+01:00">dl 3 de març</td>
+            <td class="result">
+               <span class='help' title="NP">✖</span>
+            </td>
+            <td>
+              <span>No lliurat</span>
+                          </td>
+          </tr>
+        <tr class="exercise">
+            <td><a class="discrete" target="_blank" title="obre l'enunciat" href="https://gatrenat.github.io/introprg/exercici_20_06_log.html">20_06_log</a></td>
+            <td class="attributes">
+              <span class="innactiveattrib" title="Exercici no optatiu">☼</span>
+              <span class="innactiveattrib" title="Exercici amb complexitat estàndard">☆</span>
+              <span class="activeattrib" title="Exercici amb proves automàtiques">✓</span>
+            </td>
+            <td duedate="2025-03-03T23:59:59.999999+01:00">dl 3 de març</td>
+            <td class="result">
+               <span class='help' title="fora de termini">⏰</span>
+            </td>
+            <td>
+              <span>Lliurat fora de termini</span>
+                              <span class="clickable"></span>
+                <span class="tooltip">Commit #130ce588: 2025-03-09 19:03:27</span>
+                          </td>
+          </tr>
+        <tr class="exercise">
+            <td><a class="discrete" target="_blank" title="obre l'enunciat" href="https://gatrenat.github.io/introprg/exercici_20_07_nota.html">20_07_nota</a></td>
+            <td class="attributes">
+              <span class="innactiveattrib" title="Exercici no optatiu">☼</span>
+              <span class="innactiveattrib" title="Exercici amb complexitat estàndard">☆</span>
+              <span class="activeattrib" title="Exercici amb proves automàtiques">✓</span>
+            </td>
+            <td duedate="2025-03-06T23:59:59.999999+01:00">dj 6 de març</td>
+            <td class="result">
+               <span class='help' title="NP">✖</span>
+            </td>
+            <td>
+              <span>No lliurat</span>
+                          </td>
+          </tr>
+        <tr class="exercise">
+            <td><a class="discrete" target="_blank" title="obre l'enunciat" href="https://gatrenat.github.io/introprg/exercici_20_08_alumnes.html">20_08_alumnes</a></td>
+            <td class="attributes">
+              <span class="innactiveattrib" title="Exercici no optatiu">☼</span>
+              <span class="innactiveattrib" title="Exercici amb complexitat estàndard">☆</span>
+              <span class="activeattrib" title="Exercici amb proves automàtiques">✓</span>
+            </td>
+            <td duedate="2025-03-03T23:59:59.999999+01:00">dl 3 de març</td>
+            <td class="result">
+               <span class='help' title="fora de termini">⏰</span>
+            </td>
+            <td>
+              <span>Lliurat fora de termini</span>
+                              <span class="clickable"></span>
+                <span class="tooltip">Commit #edb60906: 2025-03-09 19:13:36</span>
+                          </td>
+          </tr>
+        <tr class="exercise">
+            <td><a class="discrete" target="_blank" title="obre l'enunciat" href="https://gatrenat.github.io/introprg/exercici_20_09_inspecciona.html">20_09_inspecciona</a></td>
+            <td class="attributes">
+              <span class="innactiveattrib" title="Exercici no optatiu">☼</span>
+              <span class="innactiveattrib" title="Exercici amb complexitat estàndard">☆</span>
+              <span class="activeattrib" title="Exercici amb proves automàtiques">✓</span>
+            </td>
+            <td duedate="2025-03-03T23:59:59.999999+01:00">dl 3 de març</td>
+            <td class="result">
+               <span class='help' title="fora de termini">⏰</span>
+            </td>
+            <td>
+              <span>Lliurat fora de termini</span>
+                              <span class="clickable"></span>
+                <span class="tooltip">Commit #e3b5ee7e: 2025-03-18 15:09:28</span>
+                          </td>
+          </tr>
+        <tr class="exercise">
+            <td><a class="discrete" target="_blank" title="obre l'enunciat" href="https://gatrenat.github.io/introprg/exercici_22_01_jdbc.html">22_01_jdbc</a></td>
+            <td class="attributes">
+              <span class="innactiveattrib" title="Exercici no optatiu">☼</span>
+              <span class="innactiveattrib" title="Exercici amb complexitat estàndard">☆</span>
+              <span class="innactiveattrib" title="Exercici sense proves automàtiques">✓</span>
+            </td>
+            <td>&nbsp;</td>
+            <td class="result">
+               <span class='help' title="NP">✖</span>
+            </td>
+            <td>
+              <span>No lliurat</span>
+                          </td>
+          </tr>
+        <tr class="exercise">
+            <td><a class="discrete" target="_blank" title="obre l'enunciat" href="https://gatrenat.github.io/introprg/exercici_22_02_drop.html">22_02_drop</a></td>
+            <td class="attributes">
+              <span class="innactiveattrib" title="Exercici no optatiu">☼</span>
+              <span class="innactiveattrib" title="Exercici amb complexitat estàndard">☆</span>
+              <span class="activeattrib" title="Exercici amb proves automàtiques">✓</span>
+            </td>
+            <td>&nbsp;</td>
+            <td class="result">
+               <span class='help' title="NP">✖</span>
+            </td>
+            <td>
+              <span>No lliurat</span>
+                          </td>
+          </tr>
+        <tr class="exercise">
+            <td><a class="discrete" target="_blank" title="obre l'enunciat" href="https://gatrenat.github.io/introprg/exercici_22_03_select.html">22_03_select</a></td>
+            <td class="attributes">
+              <span class="innactiveattrib" title="Exercici no optatiu">☼</span>
+              <span class="innactiveattrib" title="Exercici amb complexitat estàndard">☆</span>
+              <span class="activeattrib" title="Exercici amb proves automàtiques">✓</span>
+            </td>
+            <td>&nbsp;</td>
+            <td class="result">
+               <span class='help' title="NP">✖</span>
+            </td>
+            <td>
+              <span>No lliurat</span>
+                          </td>
+          </tr>
+        <tr class="exercise">
+            <td><a class="discrete" target="_blank" title="obre l'enunciat" href="https://gatrenat.github.io/introprg/exercici_22_04_id.html">22_04_id</a></td>
+            <td class="attributes">
+              <span class="innactiveattrib" title="Exercici no optatiu">☼</span>
+              <span class="innactiveattrib" title="Exercici amb complexitat estàndard">☆</span>
+              <span class="activeattrib" title="Exercici amb proves automàtiques">✓</span>
+            </td>
+            <td>&nbsp;</td>
+            <td class="result">
+               <span class='help' title="NP">✖</span>
+            </td>
+            <td>
+              <span>No lliurat</span>
+                          </td>
+          </tr>
+        <tr class="exercise">
+            <td><a class="discrete" target="_blank" title="obre l'enunciat" href="https://gatrenat.github.io/introprg/exercici_22_05_animals.html">22_05_animals</a></td>
+            <td class="attributes">
+              <span class="innactiveattrib" title="Exercici no optatiu">☼</span>
+              <span class="innactiveattrib" title="Exercici amb complexitat estàndard">☆</span>
+              <span class="activeattrib" title="Exercici amb proves automàtiques">✓</span>
+            </td>
+            <td>&nbsp;</td>
+            <td class="result">
+               <span class='help' title="NP">✖</span>
+            </td>
+            <td>
+              <span>No lliurat</span>
+                          </td>
+          </tr>
+        <tr class="exercise">
+            <td><a class="discrete" target="_blank" title="obre l'enunciat" href="https://gatrenat.github.io/introprg/exercici_22_06_insert.html">22_06_insert</a></td>
+            <td class="attributes">
+              <span class="innactiveattrib" title="Exercici no optatiu">☼</span>
+              <span class="innactiveattrib" title="Exercici amb complexitat estàndard">☆</span>
+              <span class="activeattrib" title="Exercici amb proves automàtiques">✓</span>
+            </td>
+            <td>&nbsp;</td>
+            <td class="result">
+               <span class='help' title="NP">✖</span>
+            </td>
+            <td>
+              <span>No lliurat</span>
+                          </td>
+          </tr>
+        <tr class="exercise">
+            <td><a class="discrete" target="_blank" title="obre l'enunciat" href="https://gatrenat.github.io/introprg/exercici_22_07_select.html">22_07_select</a></td>
+            <td class="attributes">
+              <span class="innactiveattrib" title="Exercici no optatiu">☼</span>
+              <span class="innactiveattrib" title="Exercici amb complexitat estàndard">☆</span>
+              <span class="activeattrib" title="Exercici amb proves automàtiques">✓</span>
+            </td>
+            <td>&nbsp;</td>
+            <td class="result">
+               <span class='help' title="NP">✖</span>
+            </td>
+            <td>
+              <span>No lliurat</span>
+                          </td>
+          </tr>
+        <tr class="exercise">
+            <td><a class="discrete" target="_blank" title="obre l'enunciat" href="https://gatrenat.github.io/introprg/exercici_22_08_update.html">22_08_update</a></td>
+            <td class="attributes">
+              <span class="innactiveattrib" title="Exercici no optatiu">☼</span>
+              <span class="innactiveattrib" title="Exercici amb complexitat estàndard">☆</span>
+              <span class="activeattrib" title="Exercici amb proves automàtiques">✓</span>
+            </td>
+            <td>&nbsp;</td>
+            <td class="result">
+               <span class='help' title="NP">✖</span>
+            </td>
+            <td>
+              <span>No lliurat</span>
+                          </td>
+          </tr>
+        <tr class="exercise">
+            <td><a class="discrete" target="_blank" title="obre l'enunciat" href="https://gatrenat.github.io/introprg/exercici_22_09_delete.html">22_09_delete</a></td>
+            <td class="attributes">
+              <span class="innactiveattrib" title="Exercici no optatiu">☼</span>
+              <span class="innactiveattrib" title="Exercici amb complexitat estàndard">☆</span>
+              <span class="activeattrib" title="Exercici amb proves automàtiques">✓</span>
+            </td>
+            <td>&nbsp;</td>
+            <td class="result">
+               <span class='help' title="NP">✖</span>
+            </td>
+            <td>
+              <span>No lliurat</span>
+                          </td>
+          </tr>
+        <tr class="exercise">
+            <td><a class="discrete" target="_blank" title="obre l'enunciat" href="https://gatrenat.github.io/introprg/exercici_22_10_botigabd_ineficient.html">22_10_botigabd_ineficient</a></td>
+            <td class="attributes">
+              <span class="innactiveattrib" title="Exercici no optatiu">☼</span>
+              <span class="innactiveattrib" title="Exercici amb complexitat estàndard">☆</span>
+              <span class="innactiveattrib" title="Exercici sense proves automàtiques">✓</span>
+            </td>
+            <td>&nbsp;</td>
+            <td class="result">
+               <span class='help' title="NP">✖</span>
+            </td>
+            <td>
+              <span>No lliurat</span>
+                          </td>
+          </tr>
+        <tr class="exercise">
+            <td><a class="discrete" target="_blank" title="obre l'enunciat" href="https://gatrenat.github.io/introprg/exercici_22_11_botigabd_eficient.html">22_11_botigabd_eficient</a></td>
+            <td class="attributes">
+              <span class="innactiveattrib" title="Exercici no optatiu">☼</span>
+              <span class="activeattrib" title="Exercici amb complexitat addicional">☆</span>
+              <span class="innactiveattrib" title="Exercici sense proves automàtiques">✓</span>
+            </td>
+            <td>&nbsp;</td>
+            <td class="result">
+               <span class='help' title="NP">✖</span>
+            </td>
+            <td>
+              <span>No lliurat</span>
+                          </td>
+          </tr>
+        <tr class="exercise">
+            <td><a class="discrete" target="_blank" title="obre l'enunciat" href="https://gatrenat.github.io/introprg/exercici_22_12_botigabd_fullbd.html">22_12_botigabd_fullbd</a></td>
+            <td class="attributes">
+              <span class="innactiveattrib" title="Exercici no optatiu">☼</span>
+              <span class="innactiveattrib" title="Exercici amb complexitat estàndard">☆</span>
+              <span class="innactiveattrib" title="Exercici sense proves automàtiques">✓</span>
+            </td>
+            <td>&nbsp;</td>
+            <td class="result">
+               <span class='help' title="NP">✖</span>
+            </td>
+            <td>
+              <span>No lliurat</span>
+                          </td>
+          </tr>
+        <tr class="exercise">
+            <td><a class="discrete" target="_blank" title="obre l'enunciat" href="https://gatrenat.github.io/introprg/exercici_22_13_botigabd_barata.html">22_13_botigabd_barata</a></td>
+            <td class="attributes">
+              <span class="activeattrib" title="Exercici optatiu">☼</span>
+              <span class="innactiveattrib" title="Exercici amb complexitat estàndard">☆</span>
+              <span class="innactiveattrib" title="Exercici sense proves automàtiques">✓</span>
+            </td>
+            <td>&nbsp;</td>
+            <td class="result">
+               <span class='help' title="NP">✖</span>
+            </td>
+            <td>
+              <span>No lliurat</span>
+                          </td>
+          </tr>
+              </table><p>Darrer commit avaluat #e3ce0e81 amb data 2025-02-23 12:24:29</p><script>
+      // connect results to tooltip
+      document.querySelectorAll('tr.exercise').forEach(function (tr) {
+          const button = tr.querySelector('span.clickable');
+          if (button != null) {
+              button.textContent = "…";
+              button.title = "Click per mostrar detalls";
+              const tooltip = tr.querySelector('span.tooltip');
+              tooltip.style.display = "none";
+              button.addEventListener("click", function () {
+                  if (tooltip.style.display == "inline") {
+                      hideTooltip(tr);
+                  } else {
+                      document.querySelectorAll('span.tooltip:not(hidden)').forEach(function (span) {
+                          hideTooltip(span.parentNode.parentNode);
+                      });
+                      showTooltip(tr);
+                  }
+              })
+          }
+      });
+      // mark due entries as overdue
+      document.querySelectorAll('td[duedate]').forEach(td => {
+          const dueDate = new Date(td.getAttribute('duedate'));
+          const currentDate = new Date();
+          if (dueDate < currentDate) {
+              td.classList.add('overdue');
+              td.classList.add('questionable');
+              td.title = "Superada la data límit de l'exercici";
+          }
+      });
+      function hideTooltip(tr) {
+          const button = tr.querySelector('span.clickable');
+          button.textContent = "…";
+          button.title = "Click per mostrar detalls";
+          const tooltip = tr.querySelector('span.tooltip');
+          tooltip.style.display = "none";
+      }
+      function showTooltip(tr) {
+          const button = tr.querySelector('span.clickable');
+          button.title = "Click per ocultar detalls";
+          button.textContent = "→";
+          const tooltip = tr.querySelector('span.tooltip');
+          tooltip.style.display = "inline";
+      }
+    </script>
+  </body>
+</html>
