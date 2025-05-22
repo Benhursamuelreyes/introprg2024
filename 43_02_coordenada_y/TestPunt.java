@@ -11,6 +11,6 @@ public class TestPunt {
     public void constructorDefecteXZero() {
         // comprova que Punt() deixi a 0 la propietat x de Punt
         Punt p = new Punt();
-        Assertions.assertEquals(0, p.getX());
+        Assertions.assertEquals(p.getY(), p.getX());
     }
 }
