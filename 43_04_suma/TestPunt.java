@@ -37,6 +37,14 @@ public class TestPunt {
     }
 
     @Test
+    public void constructorAmbParametres() {
+        Punt p = new Punt(5, 7);
+        Assertions.assertEquals(5, p.getX());
+        Assertions.assertEquals(7, p.getY());
+    }
+
+
+    @Test
     public void sumaPunts() {
         Punt p1 = new Punt(2, 3);
         Punt p2 = new Punt(4, 5);
