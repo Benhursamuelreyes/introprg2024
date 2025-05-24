@@ -23,9 +23,18 @@ public class TestPunt {
     }
 
     @Test
+    public void setX42() {
+        Punt p = new Punt();
+        p.setX(42);
+        Assertions.assertEquals(42, p.getX());
+    }
+
+    @Test
     public void setY42() {
         Punt p = new Punt();
         p.setY(42);
         Assertions.assertEquals(42, p.getY());
     }
+
+    
 }
