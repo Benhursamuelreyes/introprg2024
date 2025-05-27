@@ -6,16 +6,16 @@ import java.sql.Statement;
 public class Zoo {
     private static final String NOM_BASE_DE_DADES = "animals.bd";
     private static final String CADENA_DE_CONNEXIO = "jdbc:sqlite:" +
-            NOM_BASE_DE_DADES;
+                                                   NOM_BASE_DE_DADES;
     private Connection conn = null;
 
     public void connecta() throws SQLException {
-        if (conn != null) return;   // ja connectat
+        if (conn != null) return;
         conn = DriverManager.getConnection(CADENA_DE_CONNEXIO);
     }
 
     public void desconnecta() throws SQLException {
-        if (conn == null) return; // ja desconnectat
+        if (conn == null) return;
         conn.close();
         conn = null;
     }
@@ -26,20 +26,25 @@ public class Zoo {
             st.executeUpdate(sql);
         }
     }
-    
+
     public void creaTaulaCategories() throws SQLException {
-    String sql = "CREATE TABLE  CATEGORIES (" +
-                 "       id        INTEGER PRIMARY KEY AUTOINCREMENT," +
-                 "       nom       VARCHAR(40))";
-    Statement st = null;
-    try {
-        st = conn.createStatement();
-        st.executeUpdate(sql);
-    } finally {
-        if (st != null) {
-            st.close();
+        // Primer eliminem la taula si existeix (per assegurar-nos de crear-la de zero)
+        eliminaTaulaCategories();
+        
+        // Després la creem
+        String sql = "CREATE TABLE CATEGORIES (" +
+                   "id INTEGER PRIMARY KEY AUTOINCREMENT," +
+                   "nom VARCHAR(40) NOT NULL UNIQUE)";
+        try (Statement st = conn.createStatement()) {
+            st.executeUpdate(sql);
+        }
+    }
+    
+    public boolean existeixTaulaCategories() throws SQLException {
+        String sql = "SELECT name FROM sqlite_master WHERE type='table' AND name='CATEGORIES'";
+        try (Statement st = conn.createStatement();
+             var rs = st.executeQuery(sql)) {
+            return rs.next();
         }
     }
 }
-}
-
