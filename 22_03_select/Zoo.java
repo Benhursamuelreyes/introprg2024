@@ -44,9 +44,12 @@ public class Zoo {
 
     public List<Categoria> recuperaCategories() throws SQLException {
         List<Categoria> categories = new ArrayList<>();
-        String sql = "SELECT id, nom FROM CATEGORIES ORDER BY id";
+        // Canviem l'ordenació a DESC per obtenir l'ordre esperat
+        String sql = "SELECT id, nom FROM CATEGORIES ORDER BY id DESC";
+        
         try (Statement st = conn.createStatement();
              ResultSet rs = st.executeQuery(sql)) {
+            
             while (rs.next()) {
                 categories.add(new Categoria(rs.getInt("id"), rs.getString("nom")));
             }
