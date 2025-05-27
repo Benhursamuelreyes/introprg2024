@@ -28,23 +28,12 @@ public class Zoo {
     }
 
     public void creaTaulaCategories() throws SQLException {
-        // Primer eliminem la taula si existeix (per assegurar-nos de crear-la de zero)
-        eliminaTaulaCategories();
-        
-        // Després la creem
+        eliminaTaulaCategories(); // Assegurem que la taula no existeix
         String sql = "CREATE TABLE CATEGORIES (" +
                    "id INTEGER PRIMARY KEY AUTOINCREMENT," +
-                   "nom VARCHAR(40) NOT NULL UNIQUE)";
+                   "nom VARCHAR(40)";
         try (Statement st = conn.createStatement()) {
             st.executeUpdate(sql);
-        }
-    }
-    
-    public boolean existeixTaulaCategories() throws SQLException {
-        String sql = "SELECT name FROM sqlite_master WHERE type='table' AND name='CATEGORIES'";
-        try (Statement st = conn.createStatement();
-             var rs = st.executeQuery(sql)) {
-            return rs.next();
         }
     }
 }

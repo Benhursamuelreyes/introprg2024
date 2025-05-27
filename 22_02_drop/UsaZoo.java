@@ -21,11 +21,7 @@ public class UsaZoo {
         zoo.creaTaulaCategories();
 
         System.out.println("Creem la taula CATEGORIES (tercer cop)");
-        if (!zoo.existeixTaulaCategories()) {
-            zoo.creaTaulaCategories();
-        } else {
-            System.out.println("La taula CATEGORIES ja existeix, no cal crear-la");
-        }
+        zoo.creaTaulaCategories();
 
         System.out.print("Finalment tanquem la connexió amb la base de dades: ");
         zoo.desconnecta();
