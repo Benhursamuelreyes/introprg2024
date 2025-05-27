@@ -1,5 +1,5 @@
 public class Categoria {
-    private int id = -1;  // -1 indica no assignat/indefinit
+    private int id = -1;
     private String nom;
 
     public Categoria(String nom) {
@@ -28,8 +28,6 @@ public class Categoria {
 
     @Override
     public String toString() {
-        return "Categoria(id:" +
-            (id < 0 ? "indefinit" : id) +
-            ", " + nom + ")";
+        return "Categoria(id:" + (id < 0 ? "indefinit" : id) + ", " + nom + ")";
     }
 }
