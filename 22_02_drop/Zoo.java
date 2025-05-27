@@ -31,7 +31,7 @@ public class Zoo {
         eliminaTaulaCategories(); // Assegurem que la taula no existeix
         String sql = "CREATE TABLE CATEGORIES (" +
                    "id INTEGER PRIMARY KEY AUTOINCREMENT," +
-                   "nom VARCHAR(40)";
+                   "nom VARCHAR(40))";  // Fix: Parèntesi tancat afegit
         try (Statement st = conn.createStatement()) {
             st.executeUpdate(sql);
         }
