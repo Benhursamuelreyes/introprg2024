@@ -4,7 +4,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.util.LinkedList;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Zoo {
@@ -64,25 +64,16 @@ public class Zoo {
     }
 
     public List<Categoria> recuperaCategories() throws SQLException {
-        String sql = "SELECT * FROM CATEGORIES ORDER BY nom";
-        Statement st = null;
-        try {
-            st = conn.createStatement();
-            ResultSet rs = st.executeQuery(sql);
-            List<Categoria> categories = new LinkedList<>();
+        List<Categoria> categories = new ArrayList<>();
+        String sql = "SELECT id, nom FROM CATEGORIES ORDER BY id DESC";
+        try (Statement st = conn.createStatement();
+             ResultSet rs = st.executeQuery(sql)) {
             while (rs.next()) {
-                int bdId = rs.getInt("id");
-                String nom = rs.getString("nom");
-                Categoria categoria = new Categoria(bdId, nom);
-                categories.add(categoria);
-            }
-            rs.close();
-            return categories;
-        } finally {
-            if (st != null) {
-                st.close();
+                categories.add(new Categoria(rs.getInt("id"), rs.getString("nom")));
             }
         }
+        return categories;
+
     }
 
     public Categoria obteCategoriaPerNom(String nom) throws SQLException {
