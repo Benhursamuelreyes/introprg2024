@@ -8,30 +8,37 @@ public class UsaZoo {
         zoo.connecta();
         System.out.println("connectat");
 
-        System.out.println("Creem la taula CATEGORIES");
+        System.out.println();
+        System.out.println("Creació en l'ordre correcte");
+        System.out.println("===========================");
+        System.out.println("L'ordre correcte és primer eliminar ANIMALS, després CATEGORIES, a continuació crear CATEGORIES i finalment ANIMALS");
+        zoo.eliminaTaulaAnimals();
+        zoo.eliminaTaulaCategories();
         zoo.creaTaulaCategories();
+        zoo.creaTaulaAnimals();
+        System.out.println("Taules resultants: " + zoo.getNomTaules());
 
         System.out.println();
-        System.out.println("Mostrem les categories disponibles inicialment");
-        ZooUtils.mostraCategories(zoo.recuperaCategories());
-
-        Categoria ocell = new Categoria("ocell");
-        Categoria mamifer = new Categoria("mamífer");
-        System.out.println();
-        System.out.println("Inserim les categories: ");
-        System.out.println("\t"+ ocell);
-        System.out.println("\t"+ mamifer);
-        zoo.afegeixCategoria(ocell);
-        zoo.afegeixCategoria(mamifer);
+        System.out.println("Eliminació de ANIMALS");
+        System.out.println("=====================");
+        System.out.println("Eliminar la taula ANIMALS no ha d'afectar a CATEGORIES");
+        zoo.eliminaTaulaAnimals();
+        System.out.println("Taules resultants: " + zoo.getNomTaules());
 
         System.out.println();
-        System.out.println("Un cop inserides les categories queden:");
-        System.out.println("\t"+ ocell);
-        System.out.println("\t"+ mamifer);
+        System.out.println("Creació de ANIMALS");
+        System.out.println("==================");
+        System.out.println("Quan no hi ha la taula CATEGORIES, es crearà per poder crear ANIMALS");
+        zoo.eliminaTaulaCategories();
+        zoo.creaTaulaAnimals();
+        System.out.println("Taules resultants: " + zoo.getNomTaules());
 
         System.out.println();
-        System.out.println("Mostrem les categories disponibles finalment");
-        ZooUtils.mostraCategories(zoo.recuperaCategories());
+        System.out.println("Eliminació de CATEGORIES");
+        System.out.println("========================");
+        System.out.println("Quan hi són les taules CATEGORIES i ANIMALS, en eliminar CATEGORIES s'eliminarà ANIMALS");
+        zoo.eliminaTaulaCategories();
+        System.out.println("Taules resultants: " + zoo.getNomTaules());
 
         System.out.println();
         System.out.print("Finalment tanquem la connexió amb la base de dades: ");
