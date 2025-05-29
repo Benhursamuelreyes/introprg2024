@@ -26,7 +26,7 @@ public class Categoria {
     }
     public void setId(int id) {
         if (id < 0) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("L'identificador ha de ser positiu");
         }
         this.id = id;
     }
